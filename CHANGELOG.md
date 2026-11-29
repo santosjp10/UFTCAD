@@ -1,5 +1,28 @@
 # Changelog
 
+## v8.18 — Linhas visíveis sobre o mapa e cursor sem saltos
+
+### Linhas legíveis sobre a imagem de satélite
+- **Causa:** no Model, a espessura da linha ia para a tela em pixels. Uma linha de 0,50 mm virava meio pixel: visível no fundo escuro do CAD, mas quase invisível sobre a imagem. Por isso aumentar a espessura mal mudava algo.
+- **Correção:** com o mapa base visível, o EduCAD aplica três reforços.
+  - **Espessura mínima na tela:** 2 px por padrão. As linhas mais grossas continuam proporcionalmente mais grossas (1,0 mm = 4 px).
+  - **Contorno de contraste** em linhas e textos: escuro sob cores claras, claro sob cores escuras.
+  - **Linhas de construção** (o elástico do comando, guias, pré-visualizações e cursor) com no mínimo 1,6 px e contorno.
+- **No painel Mapa:**
+  - **Contorno nas linhas** (liga ou desliga);
+  - **Espessura na tela**: real, 1, 2, 3 ou 4 px.
+- **Onde vale:** só na tela e no PNG georreferenciado. A folha, o PDF e o DXF não mudam.
+
+### Cursor sem saltos sobre o mapa
+- **Causa:** o SNAP de grade (F9) continuava ligado com o mapa. No modelo topográfico o passo é de 1 m, e a grade fica escondida sob a imagem. Com zoom alto, o cursor saltava para o nó mais próximo, longe de onde o mouse apontava.
+- **Correção:** enquanto o mapa está visível, o **SNAP de grade fica suspenso**. O OSNAP (extremidade, ponto médio, interseção…), o ORTHO e o POLAR continuam funcionando.
+  - A opção **Suspender o SNAP de grade**, no painel Mapa, permite manter o salto se o usuário quiser.
+  - Sem o mapa, o SNAP volta a funcionar normalmente. O botão F9 não é alterado.
+- As três opções ficam gravadas no desenho.
+
+### Outros
+- Testes: `tests/test_mapa3.py` (20). Total de **1243 testes**, todos passando.
+
 ## v8.17 — Comando Arco como no AutoCAD; modo Didático desligado ao abrir
 
 ### Arco (`A`, `ARC`)

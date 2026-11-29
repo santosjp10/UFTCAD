@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EduCAD 2D v8.17</title>
+<title>EduCAD 2D v8.18</title>
 <!-- v6.5: aplicativo instalável (PWA). Ignorado ao abrir o arquivo direto do disco. -->
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0a0a1a">
@@ -707,7 +707,7 @@ body.clean #doctabs{display:none}
 <div id="titlebar">
   <div class="logo">Edu<b>CAD</b> 2D</div>
   <div class="ftitle" id="ftitle">Sem título — EduCAD 2D v6</div>
-  <span style="font-size:9px;color:var(--t2);margin-right:4px;">v8.17 · Uso Educacional</span>
+  <span style="font-size:9px;color:var(--t2);margin-right:4px;">v8.18 · Uso Educacional</span>
   <button class="tb-btn" id="btn-install" onclick="appInstall()" title="Instalar o EduCAD como aplicativo (janela própria, sem abas nem barra de endereços) — INSTALAR" data-cmd="INSTALAR" style="display:none">⬇ Instalar</button>
   <button class="tb-btn" id="btn-clean" onclick="toggleCleanScreen()" title="Tela limpa: oculta faixa de opções e painéis — LIMPA (Ctrl+0)" data-cmd="LIMPA">▭ Tela limpa</button>
   <button class="tb-btn" id="btn-fs" onclick="toggleFullscreen()" title="Tela cheia — TELACHEIA" data-cmd="TELACHEIA">⛶ Tela cheia</button>
@@ -1058,7 +1058,7 @@ body.clean #doctabs{display:none}
   <span>Camada: <span class="sv" id="slayer">0</span></span>
   <span class="ssep"></span>
   <span id="sortho" style="color:var(--t2)">ORTHO OFF</span>
-  <span style="margin-left:auto;color:var(--t2)">EduCAD 2D v8.17 · Software Educacional Livre · HELP = comandos</span>
+  <span style="margin-left:auto;color:var(--t2)">EduCAD 2D v8.18 · Software Educacional Livre · HELP = comandos</span>
 </div>
 
 <!-- MODALS -->
@@ -1466,7 +1466,7 @@ body.clean #doctabs{display:none}
 <div class="ov" id="ov-about"><div class="modal" style="min-width:480px;max-width:600px;">
   <h3 style="display:flex;align-items:center;gap:8px;">
     <span style="font-size:18px;color:var(--acc)">Edu<b style="color:var(--acc)">CAD</b> 2D</span>
-    <span style="font-size:10px;color:var(--t2);font-weight:normal;">v8.17 — Software Educacional</span>
+    <span style="font-size:10px;color:var(--t2);font-weight:normal;">v8.18 — Software Educacional</span>
   </h3>
   <div style="padding:10px 16px 14px;display:flex;flex-direction:column;gap:10px;font-size:11px;line-height:1.6;">
 
@@ -1659,7 +1659,7 @@ function fontMeasure(t,key,h){ t=String(t); if(!t) return 0; var k=fontKey(key),
 if(typeof document!=='undefined'&&document.fonts&&document.fonts.addEventListener) document.fonts.addEventListener('loadingdone',function(){ FONT_MW={}; });
 
 /* ═══════════════════════════════════════════════════════════
-   EduCAD 2D v8.17 — Software Educacional Livre (Licença MIT)
+   EduCAD 2D v8.18 — Software Educacional Livre (Licença MIT)
    Estado 100% global em objeto S (state)
    ═══════════════════════════════════════════════════════════ */
 
@@ -1733,7 +1733,7 @@ window.addEventListener('load', function() {
   }
   updLTSel();
   updDimStyleSel();
-  log('EduCAD 2D v8.17 — Software Educacional Livre (Licença MIT)','inf');
+  log('EduCAD 2D v8.18 — Software Educacional Livre (Licença MIT)','inf');
   log('Uso educacional | Não afiliado ao AutoCAD® ou qualquer software comercial','inf');
   log('Modo SELECT ativo. Clique para selecionar. HELP = lista de comandos.','inf');
   log('Novo desenho em branco. DDIM = estilos de cota  |  DEMO = desenho de exemplo','inf');
@@ -3948,7 +3948,7 @@ function onCmdKey(e){
     case 'open':openDoc();break;
     case 'ly':showAddLayer();break;
     case 'help':
-      log('═══ COMANDOS EduCAD v8.17 — digite e confirme com Enter ou Espaço ═══','inf');
+      log('═══ COMANDOS EduCAD v8.18 — digite e confirme com Enter ou Espaço ═══','inf');
       log('DESENHO: L=Linha  PL=Polilinha  REC=Retângulo  C=Círculo  A=Arco  EL=Elipse  POL=Polígono  SPL=Spline  H=Hachura','inf');
       log('PONTOS: PO=Ponto  PONTOS=Importar tabela de coordenadas (Excel/CSV)  |  durante PL/L/SPL, cole uma lista de coordenadas na linha de comando','inf');
       log('SCRIPTS: SCRIPT=Executar/editar .scr  GRAVARSCRIPT=Gravar  #SET #FOR #REPEAT #IF #END {expressão}  |  sem janela: -LAYER  -TEXT  -POLYGON  ZOOM E  |  variáveis: OSMODE ORTHOMODE CLAYER TEXTSIZE HPNAME HPSCALE HPANG','inf');
@@ -4327,7 +4327,7 @@ function delLayer(){if(S.curLy===0){log('Não é possível remover a camada 0.',
 function updStatus(){document.getElementById('scount').textContent=S.ents.length;var l=getLy(S.curLy);document.getElementById('slayer').textContent=l?l.nm:S.curLy;}
 
 // ── SAVE / LOAD / EXPORT ─────────────────────────────────────
-function buildDoc(){return {v:'8.17',annoScale:S.annoScale,layouts:layoutsForSave(),blocks:S.blocks,offDist:S.offDist,chamD1:S.chamD1,chamD2:S.chamD2,teMode:S.teMode,ts:new Date().toISOString(),ents:S.ents,layers:S.layers,vp:S.vp,dimStyles:S.dimStyles,dimCurrent:S.dimCurrent,filletR:S.filletR,filletTrim:S.filletTrim};}
+function buildDoc(){return {v:'8.18',annoScale:S.annoScale,layouts:layoutsForSave(),blocks:S.blocks,offDist:S.offDist,chamD1:S.chamD1,chamD2:S.chamD2,teMode:S.teMode,ts:new Date().toISOString(),ents:S.ents,layers:S.layers,vp:S.vp,dimStyles:S.dimStyles,dimCurrent:S.dimCurrent,filletR:S.filletR,filletTrim:S.filletTrim};}
 function saveDoc(){var d=buildDoc();downloadBlob(JSON.stringify(d,null,2),'application/json','educad.json');document.getElementById('ftitle').textContent='educad.json';S.dirty=false;log('Salvo.','ok');} // v8.9: passa por downloadBlob (janela Salvar como)
 // v6.1: validação mínima do JSON carregado
 var ENT_TYPES=['line','circ','arc','rect','ell','pl','spline','txt','hatch','dim','dimr','dimd','dima','mtext','insert','leader'];
@@ -5073,7 +5073,7 @@ function loadDemo(){
     {id:'d5',tp:'line',  x1:0,y1:-55,x2:0,y2:55,  col:'#556688',lw:.35,ld:'center',ly:1},
     {id:'d6',tp:'dim',   x1:-60,y1:-40,x2:60,y2:-40,off:-58,val:'120.00',unit:'mm',col:'#f0c040',lw:.5,ld:'solid',ly:2},
     {id:'d7',tp:'dimr',  cx:0,cy:0,ex:28,ey:0,val:'28.00',unit:'mm',col:'#f0c040',lw:.5,ld:'solid',ly:2},
-    {id:'d8',tp:'txt',   x:-55,y:-68,txt:'EduCAD 2D v8.17 — HELP = comandos. Enter=fim e clique na área de desenho',h:7,col:'#556688',lw:.35,ld:'solid',ly:0},
+    {id:'d8',tp:'txt',   x:-55,y:-68,txt:'EduCAD 2D v8.18 — HELP = comandos. Enter=fim e clique na área de desenho',h:7,col:'#556688',lw:.35,ld:'solid',ly:0},
   ];
   resetHistory();S.dirty=false;syncIdCounter();zoomFit();updStatus();
 }
@@ -7044,7 +7044,7 @@ function doSnap(sx,sy) {
     }
     objSnap = best.st!==null;
   }
-  if(!objSnap && !ovr && S.modes.snap && S.modes.grid){ var gs=S.modes.snapSz; tryP(Math.round(raw.x/gs)*gs, Math.round(raw.y/gs)*gs,'grid'); }
+  if(!objSnap && !ovr && S.modes.snap && S.modes.grid && !(typeof geoSnapSuspended==='function'&&geoSnapSuspended())){ /* v8.18: sem salto de grade invisível sob o mapa */ var gs=S.modes.snapSz; tryP(Math.round(raw.x/gs)*gs, Math.round(raw.y/gs)*gs,'grid'); }
   // ORTHO/POLAR não sobrepõem um OSNAP ativo (comportamento AutoCAD)
   if(!objSnap && S.modes.ortho && S.ds && S.ds.pts && S.ds.pts.length>0){
     var ref=S.ds.pts[S.ds.pts.length-1];
@@ -10450,7 +10450,7 @@ function pdfAssemble(pages,title){
   objs[fontId+1]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
   objs[fontId+2]='<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman /Encoding /WinAnsiEncoding >>';
   function pstr(s){ return '('+String(s).replace(/[\\()]/g,'\\$&').replace(/[^\x20-\x7e]/g,function(c){var b=cp1252Byte(c.charCodeAt(0));return b===undefined?'?':String.fromCharCode(b);})+')'; }
-  objs[infoId]='<< /Title '+pstr(title||'EduCAD')+' /Creator (EduCAD 2D) /Producer (EduCAD 2D v8.17) >>';
+  objs[infoId]='<< /Title '+pstr(title||'EduCAD')+' /Creator (EduCAD 2D) /Producer (EduCAD 2D v8.18) >>';
   var s='%PDF-1.4\n%\xe2\xe3\xcf\xd3\n',off=[];
   for(var i=1;i<objs.length;i++){ off[i]=s.length; s+=i+' 0 obj\n'+objs[i]+'\nendobj\n'; }
   var xref=s.length; s+='xref\n0 '+objs.length+'\n0000000000 65535 f \n';
@@ -13752,7 +13752,7 @@ var GEO_SRC={
  gter:{nome:'Google — Terreno',terceiro:true,tipo:'Serviço de terceiro (acesso direto, sem API oficial)',url:'https://mt{s}.google.com/vt/lyrs=p&x={x}&y={y}&z={z}',sub:'0123',max:20,attr:'Mapa © Google — serviço de terceiro usado por conta e responsabilidade do usuário'}
 };
 var GEO_OVL={url:'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}',url2:'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',max:19,attr:'Vias e rótulos: Esri'};
-function geoMapCfg(){ if(!S.geoMap) S.geoMap={src:'',op:1,gray:false,ovl:false,custom:'',cattr:'',wms:'',wlay:''}; return S.geoMap; }
+function geoMapCfg(){ if(!S.geoMap) S.geoMap={src:'',op:1,gray:false,ovl:false,custom:'',cattr:'',wms:'',wlay:''}; var M=S.geoMap; if(M.halo===undefined) M.halo=true; if(!(M.minw>=0)) M.minw=2; if(M.nosnap===undefined) M.nosnap=true; return M; }
 var GEO_TERC_KEY='educad-terceiros-aceito';
 function geoTercOk(){ try{ return !!localStorage.getItem(GEO_TERC_KEY); }catch(e){ return !!GEO.tercSess; } }
 function geoTercAccept(){ GEO.tercSess=true; try{ localStorage.setItem(GEO_TERC_KEY,new Date().toISOString()); }catch(e){} }
@@ -13833,6 +13833,7 @@ function geoQuad(ctx,img,sx,sy,ss,tx,ty,z,sw){
 }
 (function(){ var dg=drawGrid; drawGrid=function(){ dg.apply(this,arguments); var on=geoActive(),A=document.getElementById('geo-attr');
   if(on){ var W=cvW(),H=cvH(),r=geoDrawBase(S.gG,W,H); GEO.last=r; geoMetaSchedule(); }
+  var hal=on&&geoMapCfg().halo,flt=hal?'drop-shadow(0 0 1px rgba(0,0,0,.95)) drop-shadow(0 0 1px rgba(0,0,0,.95))':''; [S.cO,S.cD].forEach(function(cv){ if(cv&&cv.style.filter!==flt) cv.style.filter=flt; }); // v8.18: linhas de construção e cursor visíveis sobre a imagem
   if(A){ var s=on?geoSrc():null; A.style.display=on?'block':'none'; if(on){ var t=s.attr+(geoMapCfg().ovl&&!s.wms?' · '+GEO_OVL.attr:''); if(A.textContent!==t) A.textContent=t; } } }; })();
 // ── data, resolução e precisão da imagem no centro da vista (metadados da Esri) ──
 function geoMetaUrl(src,cb){
@@ -14114,6 +14115,38 @@ window.addEventListener('load',function(){
   document.getElementById('terc-chk').addEventListener('change',function(ev){ document.getElementById('terc-ok').disabled=!ev.target.checked; });
   document.getElementById('terc-ok').addEventListener('click',function(){ geoTercAnswer(true); });
   document.getElementById('terc-no').addEventListener('click',function(){ geoTercAnswer(false); });
+});
+
+// ── v8.18: linhas legíveis sobre o mapa e SNAP de grade suspenso ────────────
+// No Model a espessura vai para a tela em pixels (0,50 mm = meio pixel): some sobre a imagem.
+// Com o mapa visível: espessura mínima na tela (padrão 2 px, as mais grossas proporcionalmente) e
+// um contorno de contraste (escuro sob cores claras, claro sob cores escuras). Só na tela e no PNG.
+function geoLum(hex){ var m=/^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})/i.exec(hex||''); if(!m) return 1; return (0.2126*parseInt(m[1],16)+0.7152*parseInt(m[2],16)+0.0722*parseInt(m[3],16))/255; }
+function geoSnapSuspended(){ return geoActive()&&geoMapCfg().nosnap; }
+(function(){ var as=applyStyle; applyStyle=function(ctx,e,sel){ as.apply(this,arguments);
+  if(S.space!=='model'||S.printing||!geoActive()) return; var M=geoMapCfg();
+  if(M.minw>0) ctx.lineWidth=Math.max(M.minw,effLw(e)*M.minw*2);
+  if(M.halo&&!sel){ var dark=geoLum(effCol(e))<0.45; ctx.shadowColor=dark?'rgba(255,255,255,0.95)':'rgba(0,0,0,0.95)'; ctx.shadowBlur=3; ctx.shadowOffsetX=0; ctx.shadowOffsetY=0; } }; })();
+window.addEventListener('load',function(){
+  var nt=document.getElementById('geo-note'); if(!nt) return;
+  var row=document.createElement('div'); row.className='geo-row'; row.id='geo-lnrow';
+  row.innerHTML='<label title="Contorno de contraste em volta das linhas e textos, só na tela"><input type="checkbox" id="geo-halo"> Contorno nas linhas</label>'+
+   '<label title="Espessura mínima das linhas na tela enquanto o mapa estiver visível">Espessura na tela <select id="geo-minw"><option value="0">real</option><option value="1">1 px</option><option value="2">2 px</option><option value="3">3 px</option><option value="4">4 px</option></select></label>'+
+   '<label title="O SNAP de grade (F9) salta para os nós de uma grade que fica escondida sob a imagem; o OSNAP continua funcionando"><input type="checkbox" id="geo-nosnap"> Suspender o SNAP de grade</label>';
+  nt.parentNode.insertBefore(row,nt);
+  document.getElementById('geo-halo').addEventListener('change',function(ev){ geoMapCfg().halo=ev.target.checked; renderAll(); });
+  document.getElementById('geo-minw').addEventListener('change',function(ev){ geoMapCfg().minw=+ev.target.value; renderAll(); });
+  document.getElementById('geo-nosnap').addEventListener('change',function(ev){ geoMapCfg().nosnap=ev.target.checked; log(ev.target.checked?'SNAP de grade suspenso enquanto o mapa estiver visível (o OSNAP continua).':'SNAP de grade ativo também sobre o mapa (passo '+gNum(S.modes.snapSz)+').','inf'); });
+  var ps=geoPanelSync; geoPanelSync=function(){ ps.apply(this,arguments); var M=geoMapCfg(),h=document.getElementById('geo-halo'); if(!h) return; h.checked=!!M.halo; document.getElementById('geo-minw').value=String(M.minw); document.getElementById('geo-nosnap').checked=!!M.nosnap; };
+  geoPanelSync();
+});
+
+// linhas de construção (elástico, guias, pré-visualizações) com no mínimo 1,6 px sobre o mapa
+window.addEventListener('load',function(){
+  var P=Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype,'lineWidth'); if(!P||!P.set) return;
+  [S.gD,S.gO].forEach(function(ctx){ if(!ctx) return;
+    Object.defineProperty(ctx,'lineWidth',{configurable:true,get:function(){ return P.get.call(this); },
+      set:function(v){ P.set.call(this,(S.space==='model'&&!S.printing&&geoActive()&&geoMapCfg().minw>0)?Math.max(v,1.6):v); }}); });
 });
 /* ═══════════════════════════════════════════════════════════════════
    v8.17 — ARC COMO NO AUTOCAD

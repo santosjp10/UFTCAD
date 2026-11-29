@@ -75,7 +75,7 @@ var GEO_SRC={
  gter:{nome:'Google — Terreno',terceiro:true,tipo:'Serviço de terceiro (acesso direto, sem API oficial)',url:'https://mt{s}.google.com/vt/lyrs=p&x={x}&y={y}&z={z}',sub:'0123',max:20,attr:'Mapa © Google — serviço de terceiro usado por conta e responsabilidade do usuário'}
 };
 var GEO_OVL={url:'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}',url2:'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',max:19,attr:'Vias e rótulos: Esri'};
-function geoMapCfg(){ if(!S.geoMap) S.geoMap={src:'',op:1,gray:false,ovl:false,custom:'',cattr:'',wms:'',wlay:''}; return S.geoMap; }
+function geoMapCfg(){ if(!S.geoMap) S.geoMap={src:'',op:1,gray:false,ovl:false,custom:'',cattr:'',wms:'',wlay:''}; var M=S.geoMap; if(M.halo===undefined) M.halo=true; if(!(M.minw>=0)) M.minw=2; if(M.nosnap===undefined) M.nosnap=true; return M; }
 var GEO_TERC_KEY='educad-terceiros-aceito';
 function geoTercOk(){ try{ return !!localStorage.getItem(GEO_TERC_KEY); }catch(e){ return !!GEO.tercSess; } }
 function geoTercAccept(){ GEO.tercSess=true; try{ localStorage.setItem(GEO_TERC_KEY,new Date().toISOString()); }catch(e){} }
@@ -156,6 +156,7 @@ function geoQuad(ctx,img,sx,sy,ss,tx,ty,z,sw){
 }
 (function(){ var dg=drawGrid; drawGrid=function(){ dg.apply(this,arguments); var on=geoActive(),A=document.getElementById('geo-attr');
   if(on){ var W=cvW(),H=cvH(),r=geoDrawBase(S.gG,W,H); GEO.last=r; geoMetaSchedule(); }
+  var hal=on&&geoMapCfg().halo,flt=hal?'drop-shadow(0 0 1px rgba(0,0,0,.95)) drop-shadow(0 0 1px rgba(0,0,0,.95))':''; [S.cO,S.cD].forEach(function(cv){ if(cv&&cv.style.filter!==flt) cv.style.filter=flt; }); // v8.18: linhas de construção e cursor visíveis sobre a imagem
   if(A){ var s=on?geoSrc():null; A.style.display=on?'block':'none'; if(on){ var t=s.attr+(geoMapCfg().ovl&&!s.wms?' · '+GEO_OVL.attr:''); if(A.textContent!==t) A.textContent=t; } } }; })();
 // ── data, resolução e precisão da imagem no centro da vista (metadados da Esri) ──
 function geoMetaUrl(src,cb){
@@ -437,4 +438,36 @@ window.addEventListener('load',function(){
   document.getElementById('terc-chk').addEventListener('change',function(ev){ document.getElementById('terc-ok').disabled=!ev.target.checked; });
   document.getElementById('terc-ok').addEventListener('click',function(){ geoTercAnswer(true); });
   document.getElementById('terc-no').addEventListener('click',function(){ geoTercAnswer(false); });
+});
+
+// ── v8.18: linhas legíveis sobre o mapa e SNAP de grade suspenso ────────────
+// No Model a espessura vai para a tela em pixels (0,50 mm = meio pixel): some sobre a imagem.
+// Com o mapa visível: espessura mínima na tela (padrão 2 px, as mais grossas proporcionalmente) e
+// um contorno de contraste (escuro sob cores claras, claro sob cores escuras). Só na tela e no PNG.
+function geoLum(hex){ var m=/^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})/i.exec(hex||''); if(!m) return 1; return (0.2126*parseInt(m[1],16)+0.7152*parseInt(m[2],16)+0.0722*parseInt(m[3],16))/255; }
+function geoSnapSuspended(){ return geoActive()&&geoMapCfg().nosnap; }
+(function(){ var as=applyStyle; applyStyle=function(ctx,e,sel){ as.apply(this,arguments);
+  if(S.space!=='model'||S.printing||!geoActive()) return; var M=geoMapCfg();
+  if(M.minw>0) ctx.lineWidth=Math.max(M.minw,effLw(e)*M.minw*2);
+  if(M.halo&&!sel){ var dark=geoLum(effCol(e))<0.45; ctx.shadowColor=dark?'rgba(255,255,255,0.95)':'rgba(0,0,0,0.95)'; ctx.shadowBlur=3; ctx.shadowOffsetX=0; ctx.shadowOffsetY=0; } }; })();
+window.addEventListener('load',function(){
+  var nt=document.getElementById('geo-note'); if(!nt) return;
+  var row=document.createElement('div'); row.className='geo-row'; row.id='geo-lnrow';
+  row.innerHTML='<label title="Contorno de contraste em volta das linhas e textos, só na tela"><input type="checkbox" id="geo-halo"> Contorno nas linhas</label>'+
+   '<label title="Espessura mínima das linhas na tela enquanto o mapa estiver visível">Espessura na tela <select id="geo-minw"><option value="0">real</option><option value="1">1 px</option><option value="2">2 px</option><option value="3">3 px</option><option value="4">4 px</option></select></label>'+
+   '<label title="O SNAP de grade (F9) salta para os nós de uma grade que fica escondida sob a imagem; o OSNAP continua funcionando"><input type="checkbox" id="geo-nosnap"> Suspender o SNAP de grade</label>';
+  nt.parentNode.insertBefore(row,nt);
+  document.getElementById('geo-halo').addEventListener('change',function(ev){ geoMapCfg().halo=ev.target.checked; renderAll(); });
+  document.getElementById('geo-minw').addEventListener('change',function(ev){ geoMapCfg().minw=+ev.target.value; renderAll(); });
+  document.getElementById('geo-nosnap').addEventListener('change',function(ev){ geoMapCfg().nosnap=ev.target.checked; log(ev.target.checked?'SNAP de grade suspenso enquanto o mapa estiver visível (o OSNAP continua).':'SNAP de grade ativo também sobre o mapa (passo '+gNum(S.modes.snapSz)+').','inf'); });
+  var ps=geoPanelSync; geoPanelSync=function(){ ps.apply(this,arguments); var M=geoMapCfg(),h=document.getElementById('geo-halo'); if(!h) return; h.checked=!!M.halo; document.getElementById('geo-minw').value=String(M.minw); document.getElementById('geo-nosnap').checked=!!M.nosnap; };
+  geoPanelSync();
+});
+
+// linhas de construção (elástico, guias, pré-visualizações) com no mínimo 1,6 px sobre o mapa
+window.addEventListener('load',function(){
+  var P=Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype,'lineWidth'); if(!P||!P.set) return;
+  [S.gD,S.gO].forEach(function(ctx){ if(!ctx) return;
+    Object.defineProperty(ctx,'lineWidth',{configurable:true,get:function(){ return P.get.call(this); },
+      set:function(v){ P.set.call(this,(S.space==='model'&&!S.printing&&geoActive()&&geoMapCfg().minw>0)?Math.max(v,1.6):v); }}); });
 });

@@ -274,7 +274,7 @@ function doSnap(sx,sy) {
     }
     objSnap = best.st!==null;
   }
-  if(!objSnap && !ovr && S.modes.snap && S.modes.grid){ var gs=S.modes.snapSz; tryP(Math.round(raw.x/gs)*gs, Math.round(raw.y/gs)*gs,'grid'); }
+  if(!objSnap && !ovr && S.modes.snap && S.modes.grid && !(typeof geoSnapSuspended==='function'&&geoSnapSuspended())){ /* v8.18: sem salto de grade invisível sob o mapa */ var gs=S.modes.snapSz; tryP(Math.round(raw.x/gs)*gs, Math.round(raw.y/gs)*gs,'grid'); }
   // ORTHO/POLAR não sobrepõem um OSNAP ativo (comportamento AutoCAD)
   if(!objSnap && S.modes.ortho && S.ds && S.ds.pts && S.ds.pts.length>0){
     var ref=S.ds.pts[S.ds.pts.length-1];

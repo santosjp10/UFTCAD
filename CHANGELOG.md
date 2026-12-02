@@ -1,5 +1,52 @@
 # Changelog
 
+## v8.19 — Planta topográfica automática no layout (levantamento GNSS)
+
+### Comando `PLANTA` (aba Educacional → Topografia → Planta)
+- **Entrada:** tabela de vértices colada do Excel ou CSV, na ordem do levantamento, ou uma polilinha do desenho (a selecionada ou a maior fechada).
+  - Colunas: ID, E/N **ou** latitude/longitude (decimal ou GMS), altitude, código e precisão horizontal. As três últimas são opcionais. O cabeçalho é reconhecido; sem cabeçalho, as colunas são deduzidas.
+  - Metadados: método (RTK, PPP, estático), equipamento, data, responsável e precisão limite.
+  - Opcionais: escala, folha, orientação e os campos do carimbo.
+- **Sistema:** UTM / SIRGAS 2000.
+  - Latitude/longitude: fuso e hemisfério pela longitude e latitude médias. Pontos em dois fusos → fuso do centroide e nota.
+  - E/N: o fuso do desenho ou o informado na janela.
+- **Escala e folha automáticas** (série 1:250 a 1:25.000; A4 a A0, retrato ou paisagem, NBR 10068), sempre em **escala exata**:
+  - folha fixa → maior escala que cabe;
+  - escala fixa → menor folha que cabe;
+  - nada fixo → menor folha com escala ≥ 1:5.000 em que o quadro de coordenadas também cabe;
+  - nada cabe → várias folhas + folha de **articulação**.
+  - A área útil desconta margens, carimbo, quadro e notas, e a extensão recebe 10 % de folga.
+- **Desenho no papel (mm):**
+  - moldura com a **quadrícula UTM**: intervalo de 10 a 5.000 m que resulte em 30 a 60 mm no papel, cruzetas internas e coordenadas nas quatro bordas;
+  - polígono com preenchimento claro e limite contínuo; vértices com círculo de 1,5 mm;
+  - **rótulos fora do polígono, sem sobreposição**, com chamada quando ficam afastados. Se a planta estiver densa, só os vértices notáveis recebem rótulo e uma nota remete ao quadro;
+  - cotas dos lados com 15 mm ou mais no papel;
+  - seta **NQ** no canto livre; escala gráfica (cerca de 1/5 da largura, valores redondos) e escala numérica.
+- **Quadro** de coordenadas, distâncias e azimutes: Vértice, E, N, (altitude), Lado, Dist. (m) e Azimute em GMS, com vírgula decimal (coordenadas com 3 casas, distâncias com 2). Se não couber, continua em folha anexa e a planta avisa.
+- **Totais:** área em m² e ha, perímetro e nº de vértices. Para áreas de 10 ha ou mais, também a área no plano topográfico local (NBR 14166).
+- **Convenções, notas e carimbo:**
+  - notas com sistema, fuso, MC, datum, unidade, referência dos azimutes, método, equipamento, data e precisão média;
+  - carimbo **NBR 10582** no canto inferior direito: Instituição, Curso/Projeto, Disciplina, Título, Responsáveis, Unidade, Data, Escala, Formato, Sistema/Datum e Folha (nº/total).
+- **Alertas** (na janela, no log e nas notas):
+  - vértices a menos de 1 m, ex.: "P30–P1 = 0,90 m: verificar possível vértice duplicado";
+  - precisão pior que o limite;
+  - lados que se cruzam;
+  - polígono não fechado;
+  - mais de 30 folhas.
+- **Saída:** botões **📄 PDF** (vetorial, todas as folhas da planta) e **🖼 PNG 200 dpi** (um arquivo por folha). A janela mostra o relatório com a escala, a folha, o intervalo da quadrícula e os alertas.
+
+### Integração com o desenho
+- A planta usa uma viewport em escala exata e **travada**. As camadas de pontos e textos do Model (`Pontos`, `TOP-PONTOS`, `TOP-TEXTO`…) ficam congeladas nessa viewport.
+- O Model recebe:
+  - o preenchimento (camada `PLANTA-AREA`);
+  - quando a origem é a tabela, o limite (camada `PLANTA-LIMITE`).
+- Os textos do carimbo podem ser editados no papel. Ao reabrir a janela, eles voltam para os campos.
+- **Gerar de novo** substitui a planta anterior. Os layouts da planta e os dados da janela ficam gravados no desenho.
+- Teste com a planta de referência (30 vértices): **1:2.500, A3 paisagem, quadrícula de 100 m**, área 57.650,42 m², perímetro 1.290,07 m e o alerta P30–P1 = 0,90 m. Esses dados estão no menu **Exemplos** da janela.
+
+### Outros
+- Testes: `tests/test_planta.py` (51). Total de **1294 testes**, todos passando.
+
 ## v8.18 — Linhas visíveis sobre o mapa e cursor sem saltos
 
 ### Linhas legíveis sobre a imagem de satélite

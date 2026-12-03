@@ -1,5 +1,33 @@
 # Changelog
 
+## v8.20 — Memorial descritivo do perímetro
+
+### Comando `MEMORIAL` (aba Educacional → Topografia → Memorial, ou botão **📝 Memorial** na janela PLANTA)
+- Gera o memorial descritivo com os mesmos vértices, sistema e cálculos da planta topográfica.
+  - Funciona com a tabela colada na janela PLANTA ou com a planta já gravada no desenho.
+- **Texto no modelo usual de georreferenciamento:**
+  - identificação: imóvel, proprietário, município/UF, matrícula/cartório e finalidade;
+  - área (m² e ha), perímetro e sistema (UTM, fuso, MC, SIRGAS 2000);
+  - descrição vértice a vértice: "Inicia-se a descrição deste perímetro no vértice P1, de coordenadas N … m e E … m; deste, segue confrontando com …, com azimute de …°…'…" e distância de … m, até o vértice P30 …", até "ponto inicial da descrição deste perímetro";
+  - fecho com o Sistema Geodésico Brasileiro, o plano de cálculo (UTM), o método GNSS e a precisão média;
+  - local, data e assinatura com o registro profissional.
+- **Opções:**
+  - sentido **horário** (padrão) ou o do levantamento;
+  - vértice inicial à escolha;
+  - altitudes no texto (quando a tabela tem altitude);
+  - **confrontante por lado**. Lados seguidos com o mesmo confrontante são agrupados ("segue confrontando com o mesmo confrontante").
+- O texto pode ser ajustado na janela antes de sair.
+- **Saída:**
+  - 📋 copiar;
+  - **Word (.rtf)**, que abre no Word e no LibreOffice: Arial 11, título em negrito, parágrafos justificados;
+  - **.txt** (UTF-8);
+  - **folhas A4 no layout**, numeradas, que entram no PDF da janela PLANTA.
+- Os alertas da planta (vértice duplicado, lados cruzados, precisão) aparecem no topo da janela.
+- Os campos, os confrontantes e as folhas do memorial ficam gravados no desenho. Gerar a planta de novo não apaga o memorial.
+
+### Outros
+- Testes: `tests/test_memorial.py` (35). Total de **1329 testes**, todos passando.
+
 ## v8.19 — Planta topográfica automática no layout (levantamento GNSS)
 
 ### Comando `PLANTA` (aba Educacional → Topografia → Planta)

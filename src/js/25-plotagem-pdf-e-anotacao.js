@@ -1,3 +1,6 @@
+/* EduCAD 2D — Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT).
+   Software livre: GPL-3.0-or-later, com termos adicionais de preservação de autoria (seção 7).
+   Ver LICENSE e AUTORIA.md — https://github.com/santosjp10/UFTCAD */
 /* ═══════════════════════════════════════════════════════════════════
    v7.6 — LAYOUT, PACOTE L3: SAÍDA PROFISSIONAL
    • PDF VETORIAL gerado pelo próprio aplicativo, em escala exata (1 mm = 1 mm),
@@ -136,7 +139,7 @@ function pdfAssemble(pages,title){
   objs[fontId+1]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
   objs[fontId+2]='<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman /Encoding /WinAnsiEncoding >>';
   function pstr(s){ return '('+String(s).replace(/[\\()]/g,'\\$&').replace(/[^\x20-\x7e]/g,function(c){var b=cp1252Byte(c.charCodeAt(0));return b===undefined?'?':String.fromCharCode(b);})+')'; }
-  objs[infoId]='<< /Title '+pstr(title||'EduCAD')+' /Creator (EduCAD 2D) /Producer (EduCAD 2D v8.20) >>';
+  objs[infoId]='<< /Title '+pstr(title||'EduCAD')+' /Creator (EduCAD 2D) /Producer (EduCAD 2D v8.21) /Author (Gerado com EduCAD 2D - software de Jacinto Pereira Santos, UFT)'+(typeof educadCredito==='function'?' /Subject '+pstr(educadCredito())+' /Keywords '+pstr('EduCAD 2D; GPL-3.0-or-later; build '+educadBuildCurto()):'')+' >>';
   var s='%PDF-1.4\n%\xe2\xe3\xcf\xd3\n',off=[];
   for(var i=1;i<objs.length;i++){ off[i]=s.length; s+=i+' 0 obj\n'+objs[i]+'\nendobj\n'; }
   var xref=s.length; s+='xref\n0 '+objs.length+'\n0000000000 65535 f \n';

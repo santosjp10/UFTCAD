@@ -1,3 +1,6 @@
+/* EduCAD 2D — Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT).
+   Software livre: GPL-3.0-or-later, com termos adicionais de preservação de autoria (seção 7).
+   Ver LICENSE e AUTORIA.md — https://github.com/santosjp10/UFTCAD */
 /* ═══════════════════════════════════════════════════════════════════
    v6.8 — TRIM e EXTEND no estilo do AutoCAD 2021+ (modo Rápido)
    • Todos os objetos funcionam como arestas, sem seleção prévia.

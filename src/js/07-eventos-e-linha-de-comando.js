@@ -1,3 +1,6 @@
+/* EduCAD 2D — Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT).
+   Software livre: GPL-3.0-or-later, com termos adicionais de preservação de autoria (seção 7).
+   Ver LICENSE e AUTORIA.md — https://github.com/santosjp10/UFTCAD */
 // ── EVENTS ───────────────────────────────────────────────────
 function bindEv(){
   var w=S.wrap;
@@ -552,7 +555,7 @@ function onCmdKey(e){
     'AULA':'aula','EXERCICIOS':'aula','EXERCÍCIOS':'aula',
     'PO':'point','POINT':'point','PONTO':'point','PONTOS':'pontos','IMPORTARPONTOS':'pontos','COORDENADAS':'pontos','PTS':'pontos',
     'SCRIPT':'script','SCR':'script','GRAVARSCRIPT':'scrrec','ACTRECORD':'scrrec',
-    'POLIGONAL':'poligonal','POLIG':'poligonal','TRAVERSE':'poligonal','PLANTA':'planta','MEMORIAL':'memorial','MEMORIALDESCRITIVO':'memorial','PLANTATOPO':'planta','PLANTATOPOGRAFICA':'planta',
+    'POLIGONAL':'poligonal','POLIG':'poligonal','TRAVERSE':'poligonal','PLANTA':'planta','SOBRE':'sobre','CREDITOS':'sobre','CRÉDITOS':'sobre','AUTORIA':'sobre','LICENCA':'sobre','LICENÇA':'sobre','ABOUT':'sobre','MEMORIAL':'memorial','MEMORIALDESCRITIVO':'memorial','PLANTATOPO':'planta','PLANTATOPOGRAFICA':'planta',
     'ST':'style','STYLE':'style','ESTILO':'style','FONTE':'style',
     'CLOSE':'docclose','FECHAR':'docclose','CLOSEALL':'docclall','FECHARTODOS':'docclall','COPYCLIP':'copyclip','COPYBASE':'copybase','PASTECLIP':'pasteclip',
     'MAPA':'geo','GEO':'geo','GEOMAP':'geo','GEOGRAPHICLOCATION':'geo',
@@ -609,6 +612,7 @@ function onCmdKey(e){
     case 'style':styleOpen();break;
     case 'poligonal':poOpen();break;
     case 'planta':plOpen();break;
+    case 'sobre':showAbout();break;
     case 'memorial':mdOpen();break;
     case 'scrrec':scrRecToggle();break;
     case 'aula':aulaToggle();break;
@@ -654,7 +658,7 @@ function onCmdKey(e){
     case 'open':openDoc();break;
     case 'ly':showAddLayer();break;
     case 'help':
-      log('═══ COMANDOS EduCAD v8.20 — digite e confirme com Enter ou Espaço ═══','inf');
+      log('═══ COMANDOS EduCAD v8.21 — digite e confirme com Enter ou Espaço ═══','inf');
       log('DESENHO: L=Linha  PL=Polilinha  REC=Retângulo  C=Círculo  A=Arco  EL=Elipse  POL=Polígono  SPL=Spline  H=Hachura','inf');
       log('PONTOS: PO=Ponto  PONTOS=Importar tabela de coordenadas (Excel/CSV)  |  durante PL/L/SPL, cole uma lista de coordenadas na linha de comando','inf');
       log('SCRIPTS: SCRIPT=Executar/editar .scr  GRAVARSCRIPT=Gravar  #SET #FOR #REPEAT #IF #END {expressão}  |  sem janela: -LAYER  -TEXT  -POLYGON  ZOOM E  |  variáveis: OSMODE ORTHOMODE CLAYER TEXTSIZE HPNAME HPSCALE HPANG','inf');

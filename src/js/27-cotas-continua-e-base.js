@@ -1,3 +1,6 @@
+/* EduCAD 2D — Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT).
+   Software livre: GPL-3.0-or-later, com termos adicionais de preservação de autoria (seção 7).
+   Ver LICENSE e AUTORIA.md — https://github.com/santosjp10/UFTCAD */
 /* ═══════════════════════════════════════════════════════════════════
    v8.0 — COTAS EM SÉRIE (DIMCONTINUE) E DE BASE (DIMBASELINE) — R6 do parecer
    • DCO: cada nova cota começa na 2ª linha de extensão da anterior, na mesma

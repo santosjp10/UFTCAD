@@ -1,5 +1,40 @@
 # Changelog
 
+## v8.21 — Licença GPLv3, marcas de autoria e verificação de integridade
+
+### Licença
+- O EduCAD 2D passa da Licença MIT para a **GNU GPL versão 3 ou posterior** (GPL-3.0-or-later). O arquivo `LICENSE` traz o texto integral da GPLv3.
+- **Termos adicionais da seção 7 da GPLv3**, em `AUTORIA.md`:
+  - **alínea b:** preservar os créditos ao autor original nos arquivos-fonte, no `AUTORIA.md` e na janela "Sobre";
+  - **alínea c:** proibir a deturpação da origem; versões modificadas devem se identificar como diferentes da original;
+  - **alínea e:** não autorizar o uso do nome "EduCAD 2D", do autor ou da UFT para divulgar versões modificadas.
+- As versões até a 8.20 continuam regidas pela Licença MIT.
+
+### Janela "Sobre" (comandos `SOBRE`, `CREDITOS`, `AUTORIA`, `LICENCA`)
+- **Novos quadros:**
+  - Autoria, com instituição, repositório e site oficiais;
+  - Licença GPLv3 explicada em português, com o aviso de ausência de garantia;
+  - Termos adicionais;
+  - Como citar (ABNT).
+- **Uso e distribuição** compatível com a GPL. A linha "não deve ser comercializado" saiu: a GPL permite redistribuição, mas exige código aberto, mesma licença e créditos.
+- **Impressão digital do build:** o `build.py` grava no app o SHA-256 do código. A janela "Sobre" recalcula o hash do código em execução e mostra "✔ Código idêntico ao build publicado" ou "⚠ O código em execução foi modificado".
+
+### Marcas de autoria
+- **Fontes:** aviso de copyright e licença no início de cada módulo (`src/js/*.js`) e do CSS.
+- **Página:** comentário no topo; metas `author`, `copyright`, `description` e `generator`; `link rel=license`; dados estruturados schema.org `SoftwareApplication`.
+- **Interface:** barra de status (© J. P. Santos (UFT) · GPLv3), mensagem inicial e assinatura no console do navegador.
+- **Arquivos exportados:**
+  - **PDF:** Author, Subject (crédito, licença, build) e Keywords;
+  - **DXF** (2000 e R12): comentários `999` no início. Conferido com ezdxf (auditoria sem erros), dxf-parser e dxf;
+  - **SVG** e **KML:** comentário de autoria;
+  - **PNG:** campos `tEXt` Software, Author, Copyright e Comment, com CRC válido;
+  - **GeoJSON** e **.json** do desenho: objeto `generator`/`gerador`;
+  - **RTF** do memorial: propriedades do documento;
+  - CSV e TXT não são alterados.
+
+### Outros
+- Testes: `tests/test_autoria.py` (33). Total de **1362 testes**, todos passando.
+
 ## v8.20 — Memorial descritivo do perímetro
 
 ### Comando `MEMORIAL` (aba Educacional → Topografia → Memorial, ou botão **📝 Memorial** na janela PLANTA)

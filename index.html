@@ -3,7 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EduCAD 2D v8.20</title>
+<!-- EduCAD 2D — Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT), Câmpus de Gurupi.
+     Software livre: GNU GPL versão 3 ou posterior (GPL-3.0-or-later), com termos adicionais de preservação de autoria
+     (seção 7) — ver LICENSE e AUTORIA.md. Repositório oficial: https://github.com/santosjp10/UFTCAD -->
+<meta name="author" content="Jacinto Pereira Santos (UFT)">
+<meta name="copyright" content="Copyright (C) 2026 Jacinto Pereira Santos — GPL-3.0-or-later">
+<meta name="description" content="EduCAD 2D — CAD 2D educacional para o navegador, de Jacinto Pereira Santos (UFT). Software livre GPL-3.0-or-later.">
+<meta name="generator" content="EduCAD 2D">
+<link rel="license" href="https://www.gnu.org/licenses/gpl-3.0.html">
+<link rel="author" href="https://github.com/santosjp10">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"EduCAD 2D","applicationCategory":"EducationalApplication","operatingSystem":"Web","author":{"@type":"Person","name":"Jacinto Pereira Santos","affiliation":{"@type":"CollegeOrUniversity","name":"Universidade Federal do Tocantins"}},"copyrightHolder":{"@type":"Person","name":"Jacinto Pereira Santos"},"copyrightYear":2026,"license":"https://www.gnu.org/licenses/gpl-3.0.html","url":"https://santosjp10.github.io/UFTCAD/","codeRepository":"https://github.com/santosjp10/UFTCAD","isAccessibleForFree":true}</script>
+<title>EduCAD 2D v8.21</title>
 <!-- v6.5: aplicativo instalável (PWA). Ignorado ao abrir o arquivo direto do disco. -->
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0a0a1a">
@@ -12,7 +22,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<style>
+<style>/* EduCAD 2D — Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT).
+   Software livre: GPL-3.0-or-later, com termos adicionais de preservação de autoria (seção 7).
+   Ver LICENSE e AUTORIA.md — https://github.com/santosjp10/UFTCAD */
+
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
   --bg0:#1a1a2e;--bg1:#16213e;--bg2:#0f3460;--bg3:#1a1a40;
@@ -712,6 +725,9 @@ body.clean #doctabs{display:none}
 .md-row span{width:86px;flex:none}
 .md-row input{flex:1;margin:0}
 #md-warn{font-size:10.5px;margin-bottom:6px}
+/* v8.21 — links legíveis na janela Sobre */
+#ov-about a{color:var(--acc);text-decoration:underline}
+#ov-about a:hover{color:#fff}
 </style>
 </head>
 <body>
@@ -730,7 +746,7 @@ body.clean #doctabs{display:none}
 <div id="titlebar">
   <div class="logo">Edu<b>CAD</b> 2D</div>
   <div class="ftitle" id="ftitle">Sem título — EduCAD 2D v6</div>
-  <span style="font-size:9px;color:var(--t2);margin-right:4px;">v8.20 · Uso Educacional</span>
+  <span style="font-size:9px;color:var(--t2);margin-right:4px;">v8.21 · Uso Educacional</span>
   <button class="tb-btn" id="btn-install" onclick="appInstall()" title="Instalar o EduCAD como aplicativo (janela própria, sem abas nem barra de endereços) — INSTALAR" data-cmd="INSTALAR" style="display:none">⬇ Instalar</button>
   <button class="tb-btn" id="btn-clean" onclick="toggleCleanScreen()" title="Tela limpa: oculta faixa de opções e painéis — LIMPA (Ctrl+0)" data-cmd="LIMPA">▭ Tela limpa</button>
   <button class="tb-btn" id="btn-fs" onclick="toggleFullscreen()" title="Tela cheia — TELACHEIA" data-cmd="TELACHEIA">⛶ Tela cheia</button>
@@ -1083,7 +1099,7 @@ body.clean #doctabs{display:none}
   <span>Camada: <span class="sv" id="slayer">0</span></span>
   <span class="ssep"></span>
   <span id="sortho" style="color:var(--t2)">ORTHO OFF</span>
-  <span style="margin-left:auto;color:var(--t2)">EduCAD 2D v8.20 · Software Educacional Livre · HELP = comandos</span>
+  <span style="margin-left:auto;color:var(--t2)">EduCAD 2D v8.21 · Software Educacional Livre · © J. P. Santos (UFT) · GPLv3 · HELP = comandos</span>
 </div>
 
 <!-- MODALS -->
@@ -1488,32 +1504,55 @@ body.clean #doctabs{display:none}
 </div></div>
 
 <!-- ABOUT / LICENSE MODAL -->
-<div class="ov" id="ov-about"><div class="modal" style="min-width:480px;max-width:600px;">
+<div class="ov" id="ov-about"><div class="modal" style="min-width:480px;max-width:640px;">
   <h3 style="display:flex;align-items:center;gap:8px;">
     <span style="font-size:18px;color:var(--acc)">Edu<b style="color:var(--acc)">CAD</b> 2D</span>
-    <span style="font-size:10px;color:var(--t2);font-weight:normal;">v8.20 — Software Educacional</span>
+    <span style="font-size:10px;color:var(--t2);font-weight:normal;">v8.21 — Software Educacional Livre</span>
   </h3>
-  <div style="padding:10px 16px 14px;display:flex;flex-direction:column;gap:10px;font-size:11px;line-height:1.6;">
+  <div style="padding:10px 16px 14px;display:flex;flex-direction:column;gap:10px;font-size:11px;line-height:1.6;max-height:72vh;overflow:auto;">
+
+    <div style="background:var(--bg3);border-radius:4px;padding:10px 12px;border-left:3px solid var(--acc);">
+      <b style="color:var(--t0);">Autoria</b><br>
+      <span style="color:var(--t1);" id="ab-autoria">Copyright © 2026 <b>Jacinto Pereira Santos</b><br>
+      Universidade Federal do Tocantins (UFT) — Câmpus de Gurupi – TO<br>
+      Repositório oficial: <a href="https://github.com/santosjp10/UFTCAD" target="_blank" rel="noopener">github.com/santosjp10/UFTCAD</a><br>
+      Site oficial: <a href="https://santosjp10.github.io/UFTCAD/" target="_blank" rel="noopener">santosjp10.github.io/UFTCAD</a></span>
+    </div>
 
     <div style="background:var(--bg3);border-radius:4px;padding:10px 12px;border-left:3px solid var(--acc);">
       <b style="color:var(--t0);">Finalidade</b><br>
-      <span style="color:var(--t1);">Software desenvolvido exclusivamente para fins educacionais na disciplina de
+      <span style="color:var(--t1);">Software desenvolvido para fins educacionais na disciplina de
       <b>Desenho Técnico</b> — Ciências Agrárias e Agronomia. Permite que estudantes
       aprendam ferramentas CAD sem necessidade de computadores de alto desempenho
       ou licenças comerciais.</span>
     </div>
 
     <div style="background:var(--bg3);border-radius:4px;padding:10px 12px;border-left:3px solid #4ec87a;">
-      <b style="color:#4ec87a;">Licença — MIT License</b><br>
-      <span style="color:var(--t1);">Copyright © 2026 — EduCAD 2D<br><br>
-      É concedida permissão, gratuitamente, a qualquer pessoa que obtenha uma cópia
-      deste software, para utilizá-lo sem restrições, incluindo os direitos de usar,
-      copiar, modificar, mesclar, publicar, distribuir e sublicenciar, sujeito às
-      seguintes condições:<br><br>
-      O aviso de copyright acima e este aviso de permissão devem ser incluídos em
-      todas as cópias ou partes substanciais do software.<br><br>
-      <b>O SOFTWARE É FORNECIDO "NO ESTADO EM QUE SE ENCONTRA", SEM GARANTIA DE
-      QUALQUER TIPO.</b></span>
+      <b style="color:#4ec87a;">Licença — GNU GPL versão 3 ou posterior (GPL-3.0-or-later)</b><br>
+      <span style="color:var(--t1);">O EduCAD 2D é <b>software livre</b>: você pode usá-lo, estudá-lo, copiá-lo,
+      modificá-lo e redistribuí-lo nos termos da GNU General Public License publicada pela
+      Free Software Foundation, versão 3 ou (a seu critério) qualquer versão posterior. Quem
+      redistribuir o programa, original ou modificado, deve:<br>
+      • manter os avisos de autoria e de licença;<br>
+      • distribuí-lo sob a mesma licença GPL, com o código-fonte disponível;<br>
+      • identificar as modificações, com autor e data.<br><br>
+      <b>Este programa é distribuído na esperança de que seja útil, mas SEM QUALQUER GARANTIA</b>;
+      sem mesmo a garantia implícita de COMERCIABILIDADE ou de ADEQUAÇÃO A UM PROPÓSITO
+      ESPECÍFICO. Texto integral: arquivo <b>LICENSE</b> do repositório ou
+      <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener">gnu.org/licenses/gpl-3.0</a>.
+      As versões até a 8.20 foram publicadas sob a Licença MIT.</span>
+    </div>
+
+    <div style="background:var(--bg3);border-radius:4px;padding:10px 12px;border-left:3px solid #ff6b6b;">
+      <b style="color:#ff6b6b;">Termos adicionais (GPLv3, seção 7)</b><br>
+      <span style="color:var(--t1);">
+      <b>a)</b> Os créditos ao autor original nesta janela "Sobre", nos arquivos-fonte e no arquivo
+      AUTORIA.md devem ser preservados em qualquer cópia ou versão derivada. Quem modificar o
+      programa pode acrescentar os seus créditos, mas não pode remover nem ocultar os do autor original.<br>
+      <b>b)</b> É proibido deturpar a origem do programa. Versões modificadas devem ser identificadas
+      como diferentes da original e não podem ser apresentadas como a versão oficial nem como obra de outro autor.<br>
+      <b>c)</b> A licença não autoriza o uso do nome "EduCAD 2D", do nome do autor ou da UFT para divulgar
+      versões modificadas, exceto para indicar a origem ("baseado no EduCAD 2D, de Jacinto Pereira Santos").</span>
     </div>
 
     <div style="background:var(--bg3);border-radius:4px;padding:10px 12px;border-left:3px solid #f5a623;">
@@ -1526,11 +1565,24 @@ body.clean #doctabs{display:none}
     </div>
 
     <div style="background:var(--bg3);border-radius:4px;padding:10px 12px;border-left:3px solid var(--bdr);">
-      <b style="color:var(--t0);">Distribuição</b><br>
-      <span style="color:var(--t1);">✔ Pode ser distribuído gratuitamente para alunos<br>
-      ✔ Pode ser copiado, modificado e adaptado para fins educacionais<br>
+      <b style="color:var(--t0);">Uso e distribuição</b><br>
+      <span style="color:var(--t1);">✔ Uso livre e gratuito por alunos, professores e instituições<br>
+      ✔ Pode ser copiado, modificado e adaptado, mantendo a GPL e os créditos<br>
       ✔ Pode ser usado em laboratórios, aulas presenciais e remotas<br>
-      ✗ Não deve ser comercializado ou vendido</span>
+      ✗ Não é permitido remover a autoria, fechar o código de versões derivadas ou apresentá-las como obra própria</span>
+    </div>
+
+    <div style="background:var(--bg3);border-radius:4px;padding:10px 12px;border-left:3px solid #4ea8ff;">
+      <b style="color:#4ea8ff;">Como citar</b><br>
+      <span style="color:var(--t1);">SANTOS, Jacinto Pereira. <b>EduCAD 2D</b>: CAD 2D educacional para o navegador.
+      Gurupi: Universidade Federal do Tocantins, 2026. Software livre (GPL-3.0-or-later).
+      Disponível em: https://santosjp10.github.io/UFTCAD/.</span>
+    </div>
+
+    <div style="background:var(--bg3);border-radius:4px;padding:10px 12px;border-left:3px solid var(--bdr);">
+      <b style="color:var(--t0);">Impressão digital deste build</b><br>
+      <span style="color:var(--t1);font-family:Consolas,monospace;font-size:10px;word-break:break-all;" id="ab-build">—</span><br>
+      <span id="ab-integ" style="font-size:10.5px;">verificando…</span>
     </div>
 
     <div class="dev-card">
@@ -1630,7 +1682,10 @@ body.clean #doctabs{display:none}
   <div class="mact"><button class="btn s" onclick="mtEditorCancel()">Cancelar</button><button class="btn p" onclick="mtEditorOK()">OK</button></div>
 </div></div>
 
-<script>/* ═══════════════════════════════════════════════════════════════════
+<script>/* EduCAD 2D — Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT).
+   Software livre: GPL-3.0-or-later, com termos adicionais de preservação de autoria (seção 7).
+   Ver LICENSE e AUTORIA.md — https://github.com/santosjp10/UFTCAD */
+/* ═══════════════════════════════════════════════════════════════════
    v8.10 — CATÁLOGO DE FONTES (tela, PDF, SVG e DXF)
    Cada fonte tem: nome na tela (CSS, com alternativas livres quando a fonte
    não estiver instalada), arquivo para o estilo de texto do DXF (o AutoCAD
@@ -1682,9 +1737,12 @@ function fontMeasure(t,key,h){ t=String(t); if(!t) return 0; var k=fontKey(key),
   if(FONT_MW[ck]===undefined){ try{ if(!FONT_MC) FONT_MC=document.createElement('canvas').getContext('2d'); FONT_MC.font='100px '+fontCss(k); FONT_MW[ck]=FONT_MC.measureText(t).width/100; }catch(e){ FONT_MW[ck]=t.length*fontCW(k); } }
   return FONT_MW[ck]*h; }
 if(typeof document!=='undefined'&&document.fonts&&document.fonts.addEventListener) document.fonts.addEventListener('loadingdone',function(){ FONT_MW={}; });
+/* EduCAD 2D — Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT).
+   Software livre: GPL-3.0-or-later, com termos adicionais de preservação de autoria (seção 7).
+   Ver LICENSE e AUTORIA.md — https://github.com/santosjp10/UFTCAD */
 
 /* ═══════════════════════════════════════════════════════════
-   EduCAD 2D v8.20 — Software Educacional Livre (Licença MIT)
+   EduCAD 2D v8.21 — Software Educacional Livre (GPL-3.0-or-later)
    Estado 100% global em objeto S (state)
    ═══════════════════════════════════════════════════════════ */
 
@@ -1758,7 +1816,7 @@ window.addEventListener('load', function() {
   }
   updLTSel();
   updDimStyleSel();
-  log('EduCAD 2D v8.20 — Software Educacional Livre (Licença MIT)','inf');
+  log('EduCAD 2D v8.21 — © 2026 Jacinto Pereira Santos (UFT) — Software Livre GPL-3.0-or-later','inf');
   log('Uso educacional | Não afiliado ao AutoCAD® ou qualquer software comercial','inf');
   log('Modo SELECT ativo. Clique para selecionar. HELP = lista de comandos.','inf');
   log('Novo desenho em branco. DDIM = estilos de cota  |  DEMO = desenho de exemplo','inf');
@@ -1778,6 +1836,9 @@ function resize() {
   renderAll();
 }
 
+/* EduCAD 2D — Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT).
+   Software livre: GPL-3.0-or-later, com termos adicionais de preservação de autoria (seção 7).
+   Ver LICENSE e AUTORIA.md — https://github.com/santosjp10/UFTCAD */
 // ── COORD MATH ───────────────────────────────────────────────
 function w2s(wx,wy){ return {x: wx*S.vp.sc + S.vp.x, y: -wy*S.vp.sc + S.vp.y}; }
 function s2w(sx,sy){ return {x: (sx-S.vp.x)/S.vp.sc, y: -(sy-S.vp.y)/S.vp.sc}; }
@@ -1838,6 +1899,9 @@ function txtCorners(e){var w=String(e.txt).length*e.h*.6,h=e.h,r=e.rot||0,c=Math
 function ptsBox(pts){if(!pts.length)return null;var x0=1e18,y0=1e18,x1=-1e18,y1=-1e18;for(var i=0;i<pts.length;i++){var p=pts[i];if(p.x<x0)x0=p.x;if(p.y<y0)y0=p.y;if(p.x>x1)x1=p.x;if(p.y>y1)y1=p.y;}return{x:x0,y:y0,w:x1-x0,h:y1-y0};}
 function arcHas(a,sa,ea){var n=function(v){return((v%(Math.PI*2))+(Math.PI*2))%(Math.PI*2);};a=n(a);sa=n(sa);ea=n(ea);return sa<=ea?a>=sa&&a<=ea:a>=sa||a<=ea;}
 
+/* EduCAD 2D — Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT).
+   Software livre: GPL-3.0-or-later, com termos adicionais de preservação de autoria (seção 7).
+   Ver LICENSE e AUTORIA.md — https://github.com/santosjp10/UFTCAD */
 // ── CLICK HANDLER ────────────────────────────────────────────
 function handleClick(pt) {
   var ds=S.ds, tool=S.tool;
@@ -2311,6 +2375,9 @@ function handleClick(pt) {
   renderAll();
 }
 
+/* EduCAD 2D — Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT).
+   Software livre: GPL-3.0-or-later, com termos adicionais de preservação de autoria (seção 7).
+   Ver LICENSE e AUTORIA.md — https://github.com/santosjp10/UFTCAD */
 // ── ENTITY MANAGEMENT ────────────────────────────────────────
 var _id=1000;
 function uid(){ var id; do{ id='e'+(++_id); }while(findE(id)); return id; }
@@ -2526,6 +2593,9 @@ function offsetSide(e,mx,my,d){
 }
 function clon(e){var c=JSON.parse(JSON.stringify(e));c.id=uid();return c;}
 
+/* EduCAD 2D — Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT).
+   Software livre: GPL-3.0-or-later, com termos adicionais de preservação de autoria (seção 7).
+   Ver LICENSE e AUTORIA.md — https://github.com/santosjp10/UFTCAD */
 // ── UNDO / REDO ──────────────────────────────────────────────
 // v6.1: modelo único — snapshot() é chamado ANTES de cada mutação e guarda o estado anterior.
 // undo() troca o estado atual pelo topo da pilha; redo() faz o inverso.
@@ -2624,6 +2694,9 @@ function bbox(e){
   }
 }
 
+/* EduCAD 2D — Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT).
+   Software livre: GPL-3.0-or-later, com termos adicionais de preservação de autoria (seção 7).
+   Ver LICENSE e AUTORIA.md — https://github.com/santosjp10/UFTCAD */
 // ── RENDER ───────────────────────────────────────────────────
 function renderAll(){ drawGrid(); drawScene(); drawOver(); }
 
@@ -3319,6 +3392,9 @@ function drawWinSel(ctx){
   ctx.save();ctx.fillStyle=isR?'#4d9ef710':'#4ec87a10';ctx.strokeStyle=isR?'#4d9ef7':'#4ec87a';ctx.lineWidth=1;ctx.setLineDash(isR?[]:[4,3]);ctx.beginPath();ctx.rect(x,y,w,h);ctx.fill();ctx.stroke();ctx.restore();
 }
 
+/* EduCAD 2D — Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT).
+   Software livre: GPL-3.0-or-later, com termos adicionais de preservação de autoria (seção 7).
+   Ver LICENSE e AUTORIA.md — https://github.com/santosjp10/UFTCAD */
 // ── EVENTS ───────────────────────────────────────────────────
 function bindEv(){
   var w=S.wrap;
@@ -3873,7 +3949,7 @@ function onCmdKey(e){
     'AULA':'aula','EXERCICIOS':'aula','EXERCÍCIOS':'aula',
     'PO':'point','POINT':'point','PONTO':'point','PONTOS':'pontos','IMPORTARPONTOS':'pontos','COORDENADAS':'pontos','PTS':'pontos',
     'SCRIPT':'script','SCR':'script','GRAVARSCRIPT':'scrrec','ACTRECORD':'scrrec',
-    'POLIGONAL':'poligonal','POLIG':'poligonal','TRAVERSE':'poligonal','PLANTA':'planta','MEMORIAL':'memorial','MEMORIALDESCRITIVO':'memorial','PLANTATOPO':'planta','PLANTATOPOGRAFICA':'planta',
+    'POLIGONAL':'poligonal','POLIG':'poligonal','TRAVERSE':'poligonal','PLANTA':'planta','SOBRE':'sobre','CREDITOS':'sobre','CRÉDITOS':'sobre','AUTORIA':'sobre','LICENCA':'sobre','LICENÇA':'sobre','ABOUT':'sobre','MEMORIAL':'memorial','MEMORIALDESCRITIVO':'memorial','PLANTATOPO':'planta','PLANTATOPOGRAFICA':'planta',
     'ST':'style','STYLE':'style','ESTILO':'style','FONTE':'style',
     'CLOSE':'docclose','FECHAR':'docclose','CLOSEALL':'docclall','FECHARTODOS':'docclall','COPYCLIP':'copyclip','COPYBASE':'copybase','PASTECLIP':'pasteclip',
     'MAPA':'geo','GEO':'geo','GEOMAP':'geo','GEOGRAPHICLOCATION':'geo',
@@ -3930,6 +4006,7 @@ function onCmdKey(e){
     case 'style':styleOpen();break;
     case 'poligonal':poOpen();break;
     case 'planta':plOpen();break;
+    case 'sobre':showAbout();break;
     case 'memorial':mdOpen();break;
     case 'scrrec':scrRecToggle();break;
     case 'aula':aulaToggle();break;
@@ -3975,7 +4052,7 @@ function onCmdKey(e){
     case 'open':openDoc();break;
     case 'ly':showAddLayer();break;
     case 'help':
-      log('═══ COMANDOS EduCAD v8.20 — digite e confirme com Enter ou Espaço ═══','inf');
+      log('═══ COMANDOS EduCAD v8.21 — digite e confirme com Enter ou Espaço ═══','inf');
       log('DESENHO: L=Linha  PL=Polilinha  REC=Retângulo  C=Círculo  A=Arco  EL=Elipse  POL=Polígono  SPL=Spline  H=Hachura','inf');
       log('PONTOS: PO=Ponto  PONTOS=Importar tabela de coordenadas (Excel/CSV)  |  durante PL/L/SPL, cole uma lista de coordenadas na linha de comando','inf');
       log('SCRIPTS: SCRIPT=Executar/editar .scr  GRAVARSCRIPT=Gravar  #SET #FOR #REPEAT #IF #END {expressão}  |  sem janela: -LAYER  -TEXT  -POLYGON  ZOOM E  |  variáveis: OSMODE ORTHOMODE CLAYER TEXTSIZE HPNAME HPSCALE HPANG','inf');
@@ -4028,6 +4105,9 @@ function parseCoord(raw){
   return null;
 }
 
+/* EduCAD 2D — Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT).
+   Software livre: GPL-3.0-or-later, com termos adicionais de preservação de autoria (seção 7).
+   Ver LICENSE e AUTORIA.md — https://github.com/santosjp10/UFTCAD */
 // ── DYNAMIC INPUT ────────────────────────────────────────────
 var DI = {
   el:    null,   // container
@@ -4292,6 +4372,9 @@ function diHide(){
   }
 }
 
+/* EduCAD 2D — Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT).
+   Software livre: GPL-3.0-or-later, com termos adicionais de preservação de autoria (seção 7).
+   Ver LICENSE e AUTORIA.md — https://github.com/santosjp10/UFTCAD */
 // ── MODES ────────────────────────────────────────────────────
 function toggleMode(m){
   S.modes[m]=!S.modes[m];
@@ -4354,7 +4437,7 @@ function delLayer(){if(S.curLy===0){log('Não é possível remover a camada 0.',
 function updStatus(){document.getElementById('scount').textContent=S.ents.length;var l=getLy(S.curLy);document.getElementById('slayer').textContent=l?l.nm:S.curLy;}
 
 // ── SAVE / LOAD / EXPORT ─────────────────────────────────────
-function buildDoc(){return {v:'8.20',annoScale:S.annoScale,layouts:layoutsForSave(),blocks:S.blocks,offDist:S.offDist,chamD1:S.chamD1,chamD2:S.chamD2,teMode:S.teMode,ts:new Date().toISOString(),ents:S.ents,layers:S.layers,vp:S.vp,dimStyles:S.dimStyles,dimCurrent:S.dimCurrent,filletR:S.filletR,filletTrim:S.filletTrim};}
+function buildDoc(){return {v:'8.21',annoScale:S.annoScale,layouts:layoutsForSave(),blocks:S.blocks,offDist:S.offDist,chamD1:S.chamD1,chamD2:S.chamD2,teMode:S.teMode,ts:new Date().toISOString(),ents:S.ents,layers:S.layers,vp:S.vp,dimStyles:S.dimStyles,dimCurrent:S.dimCurrent,filletR:S.filletR,filletTrim:S.filletTrim};}
 function saveDoc(){var d=buildDoc();downloadBlob(JSON.stringify(d,null,2),'application/json','educad.json');document.getElementById('ftitle').textContent='educad.json';S.dirty=false;log('Salvo.','ok');} // v8.9: passa por downloadBlob (janela Salvar como)
 // v6.1: validação mínima do JSON carregado
 var ENT_TYPES=['line','circ','arc','rect','ell','pl','spline','txt','hatch','dim','dimr','dimd','dima','mtext','insert','leader'];
@@ -4406,6 +4489,9 @@ var EXP_NOTES={
   png:'Imagem da área de desenho atual.'
 };
 function expFmtChange(){var f=document.getElementById('ef').value;document.getElementById('ef-dxfopts').style.display=(f==='dxf'||f==='dwg')?'block':'none';var n=document.getElementById('ef-note');n.textContent=EXP_NOTES[f]||'';n.style.display='block';}
+/* EduCAD 2D — Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT).
+   Software livre: GPL-3.0-or-later, com termos adicionais de preservação de autoria (seção 7).
+   Ver LICENSE e AUTORIA.md — https://github.com/santosjp10/UFTCAD */
 /* ═══════════════════════════════════════════════════════════════════
    v6.1 — EXPORTAÇÃO
    Cada entidade é convertida em primitivas no MUNDO (mm):
@@ -5063,6 +5149,9 @@ function expPNG(){
   var du=cv.toDataURL('image/png'),bin=atob(du.split(',')[1]),u8=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);downloadBlob(u8,'image/png','educad.png');log('PNG exportado.','ok');
 }
 
+/* EduCAD 2D — Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT).
+   Software livre: GPL-3.0-or-later, com termos adicionais de preservação de autoria (seção 7).
+   Ver LICENSE e AUTORIA.md — https://github.com/santosjp10/UFTCAD */
 // ── TEMPLATE ─────────────────────────────────────────────────
 function showTemplate(){document.getElementById('ov-template').classList.add('show');}
 function doTemplate(){var fs=document.getElementById('tf').value.split(',').map(Number),sc=parseFloat(document.getElementById('ts').value)||1,w=fs[0]*sc,h=fs[1]*sc,lb=20*sc,m=10*sc;/* v8.8: margens NBR 16752:2020 */snapshot();S.ents.unshift({id:uid(),tp:'rect',x:-w/2,y:-h/2,w:w,h:h,col:'#dce4f5',lw:1,ld:'solid',ly:0},{id:uid(),tp:'rect',x:-w/2+lb,y:-h/2+m,w:w-lb-m,h:h-2*m,col:'#4d9ef7',lw:.35,ld:'solid',ly:0},{id:uid(),tp:'line',x1:-w/2+lb,y1:-h/2+m+30,x2:w/2-m,y2:-h/2+m+30,col:'#4d9ef7',lw:.35,ld:'solid',ly:0},{id:uid(),tp:'txt',x:-w/2+lb+5,y:-h/2+m+20,txt:'EduCAD 2D | '+fs[0]+'×'+fs[1]+'mm | ABNT NBR 16752',h:6,col:'#8b97b8',lw:.35,ld:'solid',ly:0});zoomFit();closeOv('ov-template');log('Template '+fs[0]+'×'+fs[1]+'mm inserido.','ok');}
@@ -5100,7 +5189,7 @@ function loadDemo(){
     {id:'d5',tp:'line',  x1:0,y1:-55,x2:0,y2:55,  col:'#556688',lw:.35,ld:'center',ly:1},
     {id:'d6',tp:'dim',   x1:-60,y1:-40,x2:60,y2:-40,off:-58,val:'120.00',unit:'mm',col:'#f0c040',lw:.5,ld:'solid',ly:2},
     {id:'d7',tp:'dimr',  cx:0,cy:0,ex:28,ey:0,val:'28.00',unit:'mm',col:'#f0c040',lw:.5,ld:'solid',ly:2},
-    {id:'d8',tp:'txt',   x:-55,y:-68,txt:'EduCAD 2D v8.20 — HELP = comandos. Enter=fim e clique na área de desenho',h:7,col:'#556688',lw:.35,ld:'solid',ly:0},
+    {id:'d8',tp:'txt',   x:-55,y:-68,txt:'EduCAD 2D v8.21 — HELP = comandos. Enter=fim e clique na área de desenho',h:7,col:'#556688',lw:.35,ld:'solid',ly:0},
   ];
   resetHistory();S.dirty=false;syncIdCounter();zoomFit();updStatus();
 }
@@ -5166,6 +5255,9 @@ function polyBuild(center,r,sides,method,startAng){
 
 // ── DIM HELPERS ──────────────────────────────────────────────
 
+/* EduCAD 2D — Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT).
+   Software livre: GPL-3.0-or-later, com termos adicionais de preservação de autoria (seção 7).
+   Ver LICENSE e AUTORIA.md — https://github.com/santosjp10/UFTCAD */
 // ── TRIM / EXTEND GEOMETRY ────────────────────────────────────
 
 // Line-line intersection (parametric)
@@ -6051,6 +6143,9 @@ function confirmFillet(){
 
 
 // ═══════════════════════════════════════════════════════════════════════════
+/* EduCAD 2D — Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT).
+   Software livre: GPL-3.0-or-later, com termos adicionais de preservação de autoria (seção 7).
+   Ver LICENSE e AUTORIA.md — https://github.com/santosjp10/UFTCAD */
 // v6.2 — MOTOR DE COTAS + DIMSTYLE (DDIM)
 // Um único gerador de geometria (dimPrims) alimenta: tela, pré-visualização,
 // Layout, seleção, DXF e SVG. Assim, qualquer ajuste no estilo aparece igual
@@ -6795,6 +6890,9 @@ function propDimStyleChange(v){
 }
 
 
+/* EduCAD 2D — Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT).
+   Software livre: GPL-3.0-or-later, com termos adicionais de preservação de autoria (seção 7).
+   Ver LICENSE e AUTORIA.md — https://github.com/santosjp10/UFTCAD */
 /* ═══════════════════════════════════════════════════════════════════
    v6.4 — EDIÇÃO E PRECISÃO
    1) ByLayer: cor, espessura e tipo de linha nulos = herdados da camada.
@@ -7295,6 +7393,9 @@ function layerColorEdit(id){
 
 
 
+/* EduCAD 2D — Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT).
+   Software livre: GPL-3.0-or-later, com termos adicionais de preservação de autoria (seção 7).
+   Ver LICENSE e AUTORIA.md — https://github.com/santosjp10/UFTCAD */
 /* ═══════════════════════════════════════════════════════════════════
    v6.5 — TELA CHEIA, TELA LIMPA E APLICATIVO INSTALÁVEL
    Por segurança, nenhum navegador permite que uma página entre em tela cheia
@@ -7380,6 +7481,9 @@ function registerSW(){
   }
 }
 
+/* EduCAD 2D — Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT).
+   Software livre: GPL-3.0-or-later, com termos adicionais de preservação de autoria (seção 7).
+   Ver LICENSE e AUTORIA.md — https://github.com/santosjp10/UFTCAD */
 /* ═══════════════════════════════════════════════════════════════════
    v6.7 — FILLET (CONCORDÂNCIA) NO ESTILO AUTOCAD
    Sequência: "Selecione o primeiro objeto ou [Desfazer/Polilinha/Raio/Aparar/Múltiplo]"
@@ -7666,6 +7770,9 @@ var _setTool_v67=setTool;
 setTool=function(tool){ _setTool_v67(tool); if(tool==='fillet') filletStart(); };
 
 
+/* EduCAD 2D — Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT).
+   Software livre: GPL-3.0-or-later, com termos adicionais de preservação de autoria (seção 7).
+   Ver LICENSE e AUTORIA.md — https://github.com/santosjp10/UFTCAD */
 /* ═══════════════════════════════════════════════════════════════════
    v6.8 — TRIM e EXTEND no estilo do AutoCAD 2021+ (modo Rápido)
    • Todos os objetos funcionam como arestas, sem seleção prévia.
@@ -7882,6 +7989,9 @@ var _setTool_v68=setTool;
 setTool=function(tool){ S.teFence=null; _setTool_v68(tool); if(tool==='trim'||tool==='extend') teStart(tool); };
 
 
+/* EduCAD 2D — Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT).
+   Software livre: GPL-3.0-or-later, com termos adicionais de preservação de autoria (seção 7).
+   Ver LICENSE e AUTORIA.md — https://github.com/santosjp10/UFTCAD */
 /* ═══════════════════════════════════════════════════════════════════
    v7.0 — MOTOR DE COMANDOS NO ESTILO AUTOCAD
    Cada comando é uma máquina de fases com prompt "[opções] <padrão>",
@@ -8322,6 +8432,9 @@ var _setTool_v70=setTool;
 setTool=function(tool){ _setTool_v70(tool); if(ncIs(tool)) ncStart(tool); };
 
 
+/* EduCAD 2D — Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT).
+   Software livre: GPL-3.0-or-later, com termos adicionais de preservação de autoria (seção 7).
+   Ver LICENSE e AUTORIA.md — https://github.com/santosjp10/UFTCAD */
 /* ═══════════════════════════════════════════════════════════════════
    v7.1 — PACOTE 2: POLILINHAS COM ARCOS, PEDIT, JOIN, BREAK, STRETCH
    Convenção (igual ao DXF/AutoCAD): pts[i].b = bulge do segmento i→i+1
@@ -8867,6 +8980,9 @@ function drawPlinePreview(ctx,hp){
 }
 
 
+/* EduCAD 2D — Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT).
+   Software livre: GPL-3.0-or-later, com termos adicionais de preservação de autoria (seção 7).
+   Ver LICENSE e AUTORIA.md — https://github.com/santosjp10/UFTCAD */
 /* ═══════════════════════════════════════════════════════════════════
    v7.2 — PACOTE 3: HACHURA POR CONTORNO, BLOCOS, MTEXT, LEADER,
    IMPORTAÇÃO DE DXF E SELEÇÃO CRUZANDO PELA GEOMETRIA REAL
@@ -9137,6 +9253,9 @@ buildDXF2000=function(o){ return withFlat(function(){ return _p3.buildDXF2000(o)
 buildDXF=function(){ return withFlat(function(){ return _p3.buildDXF(); }); };
 buildSVG=function(){ return withFlat(function(){ return _p3.buildSVG(); }); };
 
+/* EduCAD 2D — Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT).
+   Software livre: GPL-3.0-or-later, com termos adicionais de preservação de autoria (seção 7).
+   Ver LICENSE e AUTORIA.md — https://github.com/santosjp10/UFTCAD */
 // ── Editor de texto (MTEXT, LEADER, edição de textos) ───────────────────────
 var MTED={cb:null};
 function mtEditorOpen(opts,cb){
@@ -9487,6 +9606,9 @@ function dxfIn(merge){ S.dxfMerge=!!merge; var fi=document.getElementById('fileI
 // ── v7.9: EXPLODE com seleção dentro do comando (como no AutoCAD) ──────────
 NC.explode={needSel:true,prompt:function(){return '';},click:function(){},input:function(){return true;},
   afterSel:function(ds){ S.sel=ds.ids.slice(); explodeSel(); ncEnd(false); }};
+/* EduCAD 2D — Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT).
+   Software livre: GPL-3.0-or-later, com termos adicionais de preservação de autoria (seção 7).
+   Ver LICENSE e AUTORIA.md — https://github.com/santosjp10/UFTCAD */
 /* ═══════════════════════════════════════════════════════════════════
    v7.3 — PACOTE 4: ALTA RESOLUÇÃO, TOQUE E TELAS PEQUENAS
    • Canvas na resolução física da tela (devicePixelRatio): linhas e textos nítidos.
@@ -9576,6 +9698,9 @@ window.addEventListener('load',function(){
 });
 
 
+/* EduCAD 2D — Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT).
+   Software livre: GPL-3.0-or-later, com termos adicionais de preservação de autoria (seção 7).
+   Ver LICENSE e AUTORIA.md — https://github.com/santosjp10/UFTCAD */
 // ── UNITS ENGINE ─────────────────────────────────────────────────────────────
 // Estado global de unidades do desenho
 if(!S.units) S.units = {
@@ -9888,6 +10013,9 @@ function ltQuickApply(id){
 }
 
 
+/* EduCAD 2D — Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT).
+   Software livre: GPL-3.0-or-later, com termos adicionais de preservação de autoria (seção 7).
+   Ver LICENSE e AUTORIA.md — https://github.com/santosjp10/UFTCAD */
 /* ═══════════════════════════════════════════════════════════════════
    v7.4 — ESPAÇO DO PAPEL (LAYOUT) NO ESTILO AUTOCAD / ZWCAD — pacote L1
    • Vários layouts em abas (criar, renomear, duplicar, excluir), salvos no arquivo.
@@ -10339,6 +10467,9 @@ NC.mview={
     ctx.restore();
   }
 };
+/* EduCAD 2D — Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT).
+   Software livre: GPL-3.0-or-later, com termos adicionais de preservação de autoria (seção 7).
+   Ver LICENSE e AUTORIA.md — https://github.com/santosjp10/UFTCAD */
 /* ═══════════════════════════════════════════════════════════════════
    v7.6 — LAYOUT, PACOTE L3: SAÍDA PROFISSIONAL
    • PDF VETORIAL gerado pelo próprio aplicativo, em escala exata (1 mm = 1 mm),
@@ -10477,7 +10608,7 @@ function pdfAssemble(pages,title){
   objs[fontId+1]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
   objs[fontId+2]='<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman /Encoding /WinAnsiEncoding >>';
   function pstr(s){ return '('+String(s).replace(/[\\()]/g,'\\$&').replace(/[^\x20-\x7e]/g,function(c){var b=cp1252Byte(c.charCodeAt(0));return b===undefined?'?':String.fromCharCode(b);})+')'; }
-  objs[infoId]='<< /Title '+pstr(title||'EduCAD')+' /Creator (EduCAD 2D) /Producer (EduCAD 2D v8.20) >>';
+  objs[infoId]='<< /Title '+pstr(title||'EduCAD')+' /Creator (EduCAD 2D) /Producer (EduCAD 2D v8.21) /Author (Gerado com EduCAD 2D - software de Jacinto Pereira Santos, UFT)'+(typeof educadCredito==='function'?' /Subject '+pstr(educadCredito())+' /Keywords '+pstr('EduCAD 2D; GPL-3.0-or-later; build '+educadBuildCurto()):'')+' >>';
   var s='%PDF-1.4\n%\xe2\xe3\xcf\xd3\n',off=[];
   for(var i=1;i<objs.length;i++){ off[i]=s.length; s+=i+' 0 obj\n'+objs[i]+'\nendobj\n'; }
   var xref=s.length; s+='xref\n0 '+objs.length+'\n0000000000 65535 f \n';
@@ -10573,6 +10704,9 @@ function dxfPaperLayouts(){
     return {name:nm,fmt:L.fmt,paper:L.paper,vps:ents.filter(function(e){return e.tp==='viewport';}),ents:flattenEnts(ents.filter(function(e){return e.tp!=='viewport';})).map(annoClone)};
   });
 }
+/* EduCAD 2D — Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT).
+   Software livre: GPL-3.0-or-later, com termos adicionais de preservação de autoria (seção 7).
+   Ver LICENSE e AUTORIA.md — https://github.com/santosjp10/UFTCAD */
 /* ═══════════════════════════════════════════════════════════════════
    v7.7 — SALVAMENTO AUTOMÁTICO E RECUPERAÇÃO (R1 do parecer técnico)
    • Uma cópia do desenho (modelo + layouts + blocos + estilos) é gravada no
@@ -10726,6 +10860,9 @@ window.addEventListener('load',function(){
   asRestartInterval(); asStatus();
   setTimeout(asCheckOnStart,500);
 });
+/* EduCAD 2D — Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT).
+   Software livre: GPL-3.0-or-later, com termos adicionais de preservação de autoria (seção 7).
+   Ver LICENSE e AUTORIA.md — https://github.com/santosjp10/UFTCAD */
 /* ═══════════════════════════════════════════════════════════════════
    v8.0 — COTAS EM SÉRIE (DIMCONTINUE) E DE BASE (DIMBASELINE) — R6 do parecer
    • DCO: cada nova cota começa na 2ª linha de extensão da anterior, na mesma
@@ -10821,6 +10958,9 @@ NC.dimbaseline=dcCommand('DIMBASELINE');
   NC.dimcontinue.init=function(ds){ i0.call(this,ds); ds.root0=ds.base; };
   NC.dimbaseline.init=function(ds){ i1.call(this,ds); ds.root0=ds.base; };
 })();
+/* EduCAD 2D — Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT).
+   Software livre: GPL-3.0-or-later, com termos adicionais de preservação de autoria (seção 7).
+   Ver LICENSE e AUTORIA.md — https://github.com/santosjp10/UFTCAD */
 /* ═══════════════════════════════════════════════════════════════════
    v8.1 — AULA GUIADA (R8 do parecer técnico)
    Exercícios passo a passo na aba Educacional, com verificação automática
@@ -11040,6 +11180,9 @@ window.addEventListener('load',function(){
   P.querySelector('.aula-x').addEventListener('click',aulaClose);
   ['keydown','mousedown','mouseup','mousemove','click','dblclick','wheel','pointerdown','pointermove','pointerup','contextmenu'].forEach(function(t){ P.addEventListener(t,function(ev){ ev.stopPropagation(); }); });
 });
+/* EduCAD 2D — Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT).
+   Software livre: GPL-3.0-or-later, com termos adicionais de preservação de autoria (seção 7).
+   Ver LICENSE e AUTORIA.md — https://github.com/santosjp10/UFTCAD */
 /* ═══════════════════════════════════════════════════════════════════
    v8.2 — CATÁLOGO DE PADRÕES DE HACHURA
    Motor genérico no formato das famílias de linhas do AutoCAD (.pat):
@@ -11264,6 +11407,9 @@ function hpMark(){ var v=document.getElementById('hpat-sel').value; Array.protot
     e.htype='pat'; e.pname=nm||'Importado'; e.pdef=fams; e.ang=0; e.sp=1; return e;
   };
 })();
+/* EduCAD 2D — Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT).
+   Software livre: GPL-3.0-or-later, com termos adicionais de preservação de autoria (seção 7).
+   Ver LICENSE e AUTORIA.md — https://github.com/santosjp10/UFTCAD */
 /* ═══════════════════════════════════════════════════════════════════
    v8.3 — ENTRADA DE MUITOS PONTOS (etapa 1)
    1. Entidade PONTO (POINT / PO), exportada como POINT no DXF.
@@ -11506,6 +11652,9 @@ window.addEventListener('load',function(){
   document.getElementById('pt-file').addEventListener('change',ptLoadFile);
   ['keydown','keyup','keypress'].forEach(function(k){ ov.addEventListener(k,function(ev){ ev.stopPropagation(); }); });
 });
+/* EduCAD 2D — Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT).
+   Software livre: GPL-3.0-or-later, com termos adicionais de preservação de autoria (seção 7).
+   Ver LICENSE e AUTORIA.md — https://github.com/santosjp10/UFTCAD */
 /* ═══════════════════════════════════════════════════════════════════
    v8.4 — SCRIPTS (.scr), como no AutoCAD (etapa 2)
    • SCRIPT: executa uma sequência de comandos digitados. Cada espaço ou
@@ -11893,6 +12042,9 @@ window.addEventListener('load',function(){
   var sb=document.getElementById('sbar')||document.body,bd=document.createElement('span'); bd.id='scr-rec'; bd.className='scr-rec'; bd.textContent='● GRAVANDO SCRIPT — clique para concluir'; bd.style.display='none';
   bd.addEventListener('click',function(){ if(SCRREC.on) scrRecToggle(); }); sb.appendChild(bd);
 });
+/* EduCAD 2D — Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT).
+   Software livre: GPL-3.0-or-later, com termos adicionais de preservação de autoria (seção 7).
+   Ver LICENSE e AUTORIA.md — https://github.com/santosjp10/UFTCAD */
 /* ═══════════════════════════════════════════════════════════════════
    v8.5 — TOPOGRAFIA E SCRIPTS COM VARIÁVEIS (etapa 3)
    1. Ângulos em graus, minutos e segundos; azimutes e rumos (NE, SE, SO, NO).
@@ -12260,6 +12412,9 @@ EX_LIST.push(
   ]});
 // modo Didático: sem medidas sobre as linhas da tabela do quadro de coordenadas
 (function(){ var dd=drawDidactic; drawDidactic=function(ctx,e){ var l=getLy(e.ly); if(l&&l.nm==='Quadro') return; return dd.apply(this,arguments); }; })();
+/* EduCAD 2D — Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT).
+   Software livre: GPL-3.0-or-later, com termos adicionais de preservação de autoria (seção 7).
+   Ver LICENSE e AUTORIA.md — https://github.com/santosjp10/UFTCAD */
 /* ═══════════════════════════════════════════════════════════════════
    v8.6 — ZOOM COM OPÇÕES E HISTÓRICO DE VISTAS (R5 do parecer técnico)
    ZOOM / Z: [Tudo/Centro/Extensão/Anterior/Escala/Janela/Objeto], ponto =
@@ -12380,6 +12535,9 @@ window.addEventListener('load',function(){
   collectExport=function(){ var nb=S._nb; S._nb=false; try{ return ce.apply(this,arguments); } finally { S._nb=nb; } };
   buildDXF2000=function(o){ o=o||{}; if(o.blocks==='exploded') return bd(o); var nb=S._nb; S._nb=true; try{ return bd(o); } finally { S._nb=nb; } };
 })();
+/* EduCAD 2D — Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT).
+   Software livre: GPL-3.0-or-later, com termos adicionais de preservação de autoria (seção 7).
+   Ver LICENSE e AUTORIA.md — https://github.com/santosjp10/UFTCAD */
 /* ═══════════════════════════════════════════════════════════════════
    v8.7 — TEXTO COM VÁRIAS LINHAS E VÁRIOS TAMANHOS
    • A ferramenta Texto (DT) e o MTEXT usam o mesmo editor: Enter quebra a
@@ -12586,6 +12744,9 @@ window.addEventListener('load',function(){
 
 // ── v8.7: ponto digitado na linha de comando é marcado (a cota linear usa a posição digitada, não a do mouse) ──
 (function(){ var ok0=onCmdKey; onCmdKey=function(e){ if(e&&e.key==='Enter'){ var was=S._typedPt; S._typedPt=true; try{ return ok0.apply(this,arguments); } finally { S._typedPt=was; } } return ok0.apply(this,arguments); }; })();
+/* EduCAD 2D — Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT).
+   Software livre: GPL-3.0-or-later, com termos adicionais de preservação de autoria (seção 7).
+   Ver LICENSE e AUTORIA.md — https://github.com/santosjp10/UFTCAD */
 /* ═══════════════════════════════════════════════════════════════════
    v8.9 — SALVAR E EXPORTAR COM JANELA (nome, formato, pasta, confirmação)
    • Salvar (SAVE/SAVEAS) e Exportar (EXPORT) abrem a mesma janela: nome do
@@ -12717,6 +12878,9 @@ window.addEventListener('load',function(){
   document.getElementById('sv-name').addEventListener('keydown',function(ev){ if(ev.key==='Enter'){ ev.preventDefault(); svGo(); } else if(ev.key==='Escape'){ closeOv('ov-export'); } ev.stopPropagation(); });
   document.getElementById('sv-replace').addEventListener('click',function(){ closeOv('ov-export'); qsaveCmd(); });
 });
+/* EduCAD 2D — Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT).
+   Software livre: GPL-3.0-or-later, com termos adicionais de preservação de autoria (seção 7).
+   Ver LICENSE e AUTORIA.md — https://github.com/santosjp10/UFTCAD */
 /* ═══════════════════════════════════════════════════════════════════
    v8.9 — COTA COM DISTÂNCIA DIGITADA (DLI e DAL)
    Depois dos dois pontos da medida, em vez de clicar a posição da linha de
@@ -12755,6 +12919,9 @@ function dimDistPoint(tool,ds,n){
     return ok0.apply(this,arguments);
   };
 })();
+/* EduCAD 2D — Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT).
+   Software livre: GPL-3.0-or-later, com termos adicionais de preservação de autoria (seção 7).
+   Ver LICENSE e AUTORIA.md — https://github.com/santosjp10/UFTCAD */
 /* ═══════════════════════════════════════════════════════════════════
    v8.10 — FONTES DOS TEXTOS E ESPESSURAS DE LINHA (compatibilidade com o AutoCAD)
    • Fonte por texto (TEXT/MTEXT) no editor e no painel de propriedades; fonte
@@ -12870,6 +13037,9 @@ window.addEventListener('load',function(){
 });
 (function(){ var sync=function(){ var s=document.getElementById('propLW'); if(!s) return; var o=Array.prototype.some.call(s.options,function(x){return x.value===s.value;}); if(!o&&s.value!==''){ var v=parseFloat(s.value); if(v>0) s.value=String(v); } };
   if(typeof updPropsPanel==='function'){ var up=updPropsPanel; updPropsPanel=function(){ var r=up.apply(this,arguments); sync(); return r; }; } })();
+/* EduCAD 2D — Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT).
+   Software livre: GPL-3.0-or-later, com termos adicionais de preservação de autoria (seção 7).
+   Ver LICENSE e AUTORIA.md — https://github.com/santosjp10/UFTCAD */
 /* ═══════════════════════════════════════════════════════════════════
    v8.11 — CARIMBO (LEGENDA) AJUSTADO À LARGURA ÚTIL DA FOLHA
    • Folhas estreitas (A4 retrato: 210 − 20 − 10 = 180 mm úteis): a legenda
@@ -12952,6 +13122,9 @@ function cbRefit(msg){ if(S.space==='model') return false; var L=curLayout(); if
   layoutApply=function(){ var r=la.apply(this,arguments); cbRefit(false); return r; };
   switchSpace=function(t){ var r=sw.apply(this,arguments); if(S.space!=='model') setTimeout(function(){ cbRefit(true); },0); return r; };
 })();
+/* EduCAD 2D — Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT).
+   Software livre: GPL-3.0-or-later, com termos adicionais de preservação de autoria (seção 7).
+   Ver LICENSE e AUTORIA.md — https://github.com/santosjp10/UFTCAD */
 /* ═══════════════════════════════════════════════════════════════════
    v8.12 — TEMPLATES (MODELOS DE DESENHO)
    Novo (NEW, Ctrl+N) abre a biblioteca: Padrão (o desenho inicial de sempre),
@@ -13105,6 +13278,9 @@ window.addEventListener('load',function(){
   document.getElementById('tpl-file').addEventListener('change',tplFile);
   ['keydown','keyup','keypress'].forEach(function(k){ ov.addEventListener(k,function(ev){ if(ev.key!=='Escape') ev.stopPropagation(); }); });
 });
+/* EduCAD 2D — Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT).
+   Software livre: GPL-3.0-or-later, com termos adicionais de preservação de autoria (seção 7).
+   Ver LICENSE e AUTORIA.md — https://github.com/santosjp10/UFTCAD */
 /* ═══════════════════════════════════════════════════════════════════
    v8.13 — BIBLIOTECA DE BLOCOS (paleta visual, como as Tool Palettes do AutoCAD)
    • Catálogo por grupo (Arquitetura, Topografia, Mecânico) e categoria, com
@@ -13464,6 +13640,9 @@ window.addEventListener('load',function(){
   H.addEventListener('pointerup',function(){ drag=null; });
   document.addEventListener('keydown',function(ev){ if(ev.ctrlKey&&!ev.shiftKey&&!ev.altKey&&ev.key==='3'){ ev.preventDefault(); bibToggle(); } });
 });
+/* EduCAD 2D — Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT).
+   Software livre: GPL-3.0-or-later, com termos adicionais de preservação de autoria (seção 7).
+   Ver LICENSE e AUTORIA.md — https://github.com/santosjp10/UFTCAD */
 /* ═══════════════════════════════════════════════════════════════════
    v8.14 — ABAS DE DESENHOS (vários desenhos abertos, como no AutoCAD)
    • Barra de abas acima da área de desenho: uma aba por desenho, com o nome,
@@ -13702,6 +13881,9 @@ window.addEventListener('load',function(){
     DOCS.fresh.S.ents=[]; DOCS.fresh.S.undos=[]; DOCS.fresh.S.redos=[]; DOCS.fresh.S.dirty=false; DOCS.fresh.S.sel=[];
     DOCS.list=[{id:++DOCS.seq,st:null}]; DOCS.cur=0; docTabsRender(); if(typeof resize==='function') resize(); renderAll(); setInterval(docTick,400); },0);
 });
+/* EduCAD 2D — Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT).
+   Software livre: GPL-3.0-or-later, com termos adicionais de preservação de autoria (seção 7).
+   Ver LICENSE e AUTORIA.md — https://github.com/santosjp10/UFTCAD */
 /* ═══════════════════════════════════════════════════════════════════
    v8.15 — MAPA BASE E GEORREFERENCIAMENTO (como o GEOMAP do AutoCAD / QGIS)
    Arquitetura: não é um ambiente à parte. O desenho ganha um sistema de
@@ -14175,6 +14357,9 @@ window.addEventListener('load',function(){
     Object.defineProperty(ctx,'lineWidth',{configurable:true,get:function(){ return P.get.call(this); },
       set:function(v){ P.set.call(this,(S.space==='model'&&!S.printing&&geoActive()&&geoMapCfg().minw>0)?Math.max(v,1.6):v); }}); });
 });
+/* EduCAD 2D — Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT).
+   Software livre: GPL-3.0-or-later, com termos adicionais de preservação de autoria (seção 7).
+   Ver LICENSE e AUTORIA.md — https://github.com/santosjp10/UFTCAD */
 /* ═══════════════════════════════════════════════════════════════════
    v8.17 — ARC COMO NO AUTOCAD
    Sequência e opções iguais às do AutoCAD (inglês ou português):
@@ -14317,6 +14502,9 @@ function arcNormDeg(d){ d%=360; return d<=0?d+360:d; }
 // o modo didático começa desligado (o usuário liga na aba Educacional); botões refletem o estado ao abrir
 S.modes.didactic=false;
 window.addEventListener('load',function(){ ['didactic','showcoords','showangles'].forEach(function(m){ var el=document.getElementById('rb-'+m); if(el) el.classList.toggle('on',!!S.modes[m]); }); });
+/* EduCAD 2D — Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT).
+   Software livre: GPL-3.0-or-later, com termos adicionais de preservação de autoria (seção 7).
+   Ver LICENSE e AUTORIA.md — https://github.com/santosjp10/UFTCAD */
 /* ═══════════════════════════════════════════════════════════════════
    v8.19 — PLANTA TOPOGRÁFICA AUTOMÁTICA (levantamento GNSS) NO LAYOUT
    • Comando PLANTA (Educacional › Topografia › Planta): lê os vértices de
@@ -14854,6 +15042,9 @@ window.addEventListener('load',function(){
   var ad=applyDoc; applyDoc=function(d){ var r=ad.apply(this,arguments); if(!r) S.planta=(d&&d.planta&&typeof d.planta==='object')?d.planta:null; return r; };
   var nd=newDoc; newDoc=function(){ var n0=S.ents.length,r=nd.apply(this,arguments); if(!(n0&&S.ents.length)) S.planta=null; return r; };
 })();
+/* EduCAD 2D — Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT).
+   Software livre: GPL-3.0-or-later, com termos adicionais de preservação de autoria (seção 7).
+   Ver LICENSE e AUTORIA.md — https://github.com/santosjp10/UFTCAD */
 /* ═══════════════════════════════════════════════════════════════════
    v8.20 — MEMORIAL DESCRITIVO DO PERÍMETRO
    • Comando MEMORIAL (Educacional › Topografia › Memorial, ou botão
@@ -15033,6 +15224,114 @@ window.addEventListener('load',function(){
   var lfs=layoutsForSave; layoutsForSave=function(){ var r=lfs.apply(this,arguments); r.forEach(function(o,i){ if(S.layouts[i]&&S.layouts[i].memorial) o.memorial=true; }); return r; };
   var ll=loadLayouts; loadLayouts=function(d){ var r=ll.apply(this,arguments); if(d&&Array.isArray(d.layouts)) d.layouts.forEach(function(o){ if(o&&o.memorial){ var L=S.layouts.filter(function(x){ return x.id===String(o.id); })[0]; if(L) L.memorial=true; } }); return r; };
 })();
+/* EduCAD 2D — Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT).
+   Software livre: GPL-3.0-or-later, com termos adicionais de preservação de autoria (seção 7).
+   Ver LICENSE e AUTORIA.md — https://github.com/santosjp10/UFTCAD */
+/* ═══════════════════════════════════════════════════════════════════
+   v8.21 — AUTORIA, LICENÇA E INTEGRIDADE
+   • Créditos únicos (EDUCAD_AUT), usados na janela Sobre, no console e
+     nos metadados de todos os arquivos exportados.
+   • Impressão digital do build: o build.py grava em EDUCAD_BUILD o
+     SHA-256 do código; a janela Sobre recalcula o hash do código em
+     execução e diz se ele é idêntico ao build publicado.
+   • Marcas nos arquivos exportados: PDF (Author/Creator/Subject/
+     Keywords), DXF e SVG/KML (comentários), PNG (campos tEXt),
+     GeoJSON e .json do desenho ("generator"), RTF (propriedades).
+   • Comandos SOBRE / CREDITOS / AUTORIA / LICENCA.
+   ═══════════════════════════════════════════════════════════════════ */
+var EDUCAD_BUILD='b30385b2831b4d8c7d74dbbe4dd9dfaea33e24bb5aebf89be186ebea908ccdc0';
+var EDUCAD_AUT={app:'EduCAD 2D',autor:'Jacinto Pereira Santos',inst:'Universidade Federal do Tocantins (UFT), Câmpus de Gurupi – TO',ano:'2026',
+  licenca:'GPL-3.0-or-later',repo:'https://github.com/santosjp10/UFTCAD',site:'https://santosjp10.github.io/UFTCAD/',email:'santosjp10@gmail.com'};
+function educadVersao(){ try{ var m=String(document.title).match(/v(\d+\.\d+)/); return m?m[1]:''; }catch(e){ return ''; } }
+function educadDev(){ return EDUCAD_BUILD.indexOf('BUILD')>=0; }
+function educadBuildCurto(){ return educadDev()?'dev':EDUCAD_BUILD.slice(0,12); }
+// linha de crédito em ASCII (serve para PDF, DXF, PNG e comentários)
+function educadCredito(){ return 'EduCAD 2D v'+educadVersao()+' - (C) '+EDUCAD_AUT.ano+' Jacinto Pereira Santos (UFT) - '+EDUCAD_AUT.licenca+' - github.com/santosjp10/UFTCAD - build '+educadBuildCurto(); }
+function educadGerador(){ return {app:EDUCAD_AUT.app,versao:educadVersao(),autor:EDUCAD_AUT.autor,instituicao:EDUCAD_AUT.inst,licenca:EDUCAD_AUT.licenca,repositorio:EDUCAD_AUT.repo,build:educadDev()?'dev':EDUCAD_BUILD}; }
+
+// ── SHA-256 (fallback quando crypto.subtle não existe, ex.: http sem TLS) ────
+function educadSHA256(str){
+  var K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  var b=new TextEncoder().encode(str),l=b.length,n=((l+9+63)>>6)<<6,m=new Uint8Array(n); m.set(b); m[l]=0x80;
+  var bits=l*8; for(var i=0;i<8;i++) m[n-1-i]=Math.floor(bits/Math.pow(2,8*i))&255;
+  var H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19],W=new Array(64);
+  function r(x,c){ return (x>>>c)|(x<<(32-c)); }
+  for(var o=0;o<n;o+=64){
+    for(var t=0;t<16;t++) W[t]=(m[o+4*t]<<24)|(m[o+4*t+1]<<16)|(m[o+4*t+2]<<8)|m[o+4*t+3];
+    for(t=16;t<64;t++){ var s0=r(W[t-15],7)^r(W[t-15],18)^(W[t-15]>>>3),s1=r(W[t-2],17)^r(W[t-2],19)^(W[t-2]>>>10); W[t]=(W[t-16]+s0+W[t-7]+s1)|0; }
+    var a=H[0],bb=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+    for(t=0;t<64;t++){ var S1=r(e,6)^r(e,11)^r(e,25),ch=(e&f)^(~e&g),t1=(h+S1+ch+K[t]+W[t])|0,S0=r(a,2)^r(a,13)^r(a,22),mj=(a&bb)^(a&c)^(bb&c),t2=(S0+mj)|0;
+      h=g; g=f; f=e; e=(d+t1)|0; d=c; c=bb; bb=a; a=(t1+t2)|0; }
+    H[0]=(H[0]+a)|0; H[1]=(H[1]+bb)|0; H[2]=(H[2]+c)|0; H[3]=(H[3]+d)|0; H[4]=(H[4]+e)|0; H[5]=(H[5]+f)|0; H[6]=(H[6]+g)|0; H[7]=(H[7]+h)|0; }
+  return H.map(function(x){ return ('00000000'+(x>>>0).toString(16)).slice(-8); }).join('');
+}
+// recalcula o hash do código em execução (com o marcador no lugar da impressão) e compara
+function educadVerificar(){
+  var res={build:EDUCAD_BUILD,dev:educadDev(),hash:null,ok:null};
+  if(res.dev) return Promise.resolve(res);
+  var sc=Array.prototype.filter.call(document.scripts,function(s){ return !s.src&&s.text.indexOf('var EDUCAD_BUILD=')>=0; })[0];
+  if(!sc){ res.ok=false; return Promise.resolve(res); }
+  var src=sc.text.split(EDUCAD_BUILD).join('@@'+'BUILD@@');
+  function fin(h){ res.hash=h; res.ok=(h===EDUCAD_BUILD); return res; }
+  try{ if(window.crypto&&crypto.subtle&&crypto.subtle.digest) return crypto.subtle.digest('SHA-256',new TextEncoder().encode(src)).then(function(buf){ return fin(Array.prototype.map.call(new Uint8Array(buf),function(x){ return ('0'+x.toString(16)).slice(-2); }).join('')); }).catch(function(){ return fin(educadSHA256(src)); }); }catch(e){}
+  return Promise.resolve(fin(educadSHA256(src)));
+}
+function educadSobreAtualiza(){
+  var b=document.getElementById('ab-build'),g=document.getElementById('ab-integ'); if(!b||!g) return;
+  b.textContent=educadDev()?'modo desenvolvimento (src/dev.html) — sem impressão digital':EDUCAD_BUILD;
+  g.textContent='verificando…'; g.style.color='';
+  educadVerificar().then(function(r){
+    if(r.dev){ g.textContent='Código carregado dos módulos de src/.'; g.style.color='var(--t2)'; }
+    else if(r.ok){ g.textContent='✔ Código idêntico ao build publicado (SHA-256 confere).'; g.style.color='#4ec87a'; }
+    else { g.textContent='⚠ O código em execução foi modificado em relação a este build. A versão oficial está em '+EDUCAD_AUT.site; g.style.color='#ff6b6b'; }
+  });
+}
+
+// ── MARCAS NOS ARQUIVOS EXPORTADOS ──────────────────────────────────────────
+var EDUCAD_CRC=null;
+function educadCRC(u8){ if(!EDUCAD_CRC){ EDUCAD_CRC=new Int32Array(256); for(var n=0;n<256;n++){ var c=n; for(var k=0;k<8;k++) c=c&1?0xedb88320^(c>>>1):c>>>1; EDUCAD_CRC[n]=c; } }
+  var crc=-1; for(var i=0;i<u8.length;i++) crc=EDUCAD_CRC[(crc^u8[i])&255]^(crc>>>8); return (crc^-1)>>>0; }
+// insere campos tEXt (Software, Author, Copyright, Comment) logo após o IHDR
+function educadPNGMarca(u8){
+  if(!(u8&&u8.length>33&&u8[0]===0x89&&u8[1]===0x50&&u8[12]===0x49&&u8[13]===0x48)) return u8;
+  var hasTxt=false; for(var i=8;i<u8.length-8;){ var len=(u8[i]<<24|u8[i+1]<<16|u8[i+2]<<8|u8[i+3])>>>0,tp=String.fromCharCode(u8[i+4],u8[i+5],u8[i+6],u8[i+7]); if(tp==='tEXt'){ var kw=''; for(var j=i+8;j<i+8+len&&u8[j];j++) kw+=String.fromCharCode(u8[j]); if(kw==='Software') hasTxt=true; } if(tp==='IDAT'||tp==='IEND') break; i+=12+len; }
+  if(hasTxt) return u8;
+  function chunk(key,val){ var t=key+'\0'+val,d=new Uint8Array(t.length); for(var i=0;i<t.length;i++) d[i]=t.charCodeAt(i)&255;
+    var out=new Uint8Array(12+d.length),L=d.length; out[0]=L>>>24&255; out[1]=L>>>16&255; out[2]=L>>>8&255; out[3]=L&255; out.set([116,69,88,116],4); out.set(d,8);
+    var c=educadCRC(out.subarray(4,8+L)); out[8+L]=c>>>24&255; out[9+L]=c>>>16&255; out[10+L]=c>>>8&255; out[11+L]=c&255; return out; }
+  var parts=[chunk('Software','EduCAD 2D v'+educadVersao()+' (build '+educadBuildCurto()+')'),chunk('Author','Jacinto Pereira Santos (UFT) - autor do EduCAD 2D'),chunk('Copyright','(C) '+EDUCAD_AUT.ano+' Jacinto Pereira Santos - '+EDUCAD_AUT.licenca),chunk('Comment',educadCredito())];
+  var add=parts.reduce(function(s,p){ return s+p.length; },0),res=new Uint8Array(u8.length+add),pos=33; res.set(u8.subarray(0,33),0);
+  parts.forEach(function(p){ res.set(p,pos); pos+=p.length; }); res.set(u8.subarray(33),pos); return res;
+}
+function educadTextoMarca(content,type,name){
+  var nm=String(name||'').toLowerCase(),cr=educadCredito();
+  if(typeof content!=='string') return content;
+  if(/\.dxf$/.test(nm)&&content.indexOf('EduCAD 2D v')<0){ var nl=content.indexOf('\r\n')>=0?'\r\n':'\n'; return '999'+nl+cr+nl+'999'+nl+'Autor do software: Jacinto Pereira Santos - Universidade Federal do Tocantins'+nl+content; }
+  if(/\.(svg|kml)$/.test(nm)&&content.indexOf('<!-- EduCAD')<0){ var cm='<!-- '+cr.replace(/--/g,'-')+' -->\n'; var x=content.match(/^<\?xml[^>]*\?>\s*/); return x?x[0]+cm+content.slice(x[0].length):cm+content; }
+  if(/\.geojson$/.test(nm)&&/^\s*\{/.test(content)&&content.indexOf('"generator"')<0){ var i=content.indexOf('{'); return content.slice(0,i+1)+'"generator":'+JSON.stringify(educadGerador())+','+content.slice(i+1); }
+  if(/\.rtf$/.test(nm)&&content.indexOf('{\\info')<0&&content.indexOf('\\paperw')>0){ var j=content.indexOf('\\paperw'); return content.slice(0,j)+'{\\info{\\doccomm Gerado com '+cr+'}{\\operator EduCAD 2D}}'+content.slice(j); }
+  return content;
+}
+(function(){
+  var dlb=downloadBlob;
+  downloadBlob=function(content,type,name){
+    try{
+      if(/\.png$/i.test(String(name||''))||type==='image/png'){
+        if(content instanceof Uint8Array) return dlb(educadPNGMarca(content),type,name);
+        if(content instanceof ArrayBuffer) return dlb(educadPNGMarca(new Uint8Array(content)),type,name);
+        if(typeof Blob!=='undefined'&&content instanceof Blob&&content.arrayBuffer){ content.arrayBuffer().then(function(ab){ dlb(educadPNGMarca(new Uint8Array(ab)),type,name); },function(){ dlb(content,type,name); }); return; }
+      }
+      if(/\.dxf$/i.test(String(name||''))&&content instanceof Uint8Array){ var head=''; for(var q=0;q<Math.min(content.length,4000);q++) head+=String.fromCharCode(content[q]);
+        if(head.indexOf('EduCAD 2D v')<0){ var pre=educadTextoMarca('',type,name),nl=head.indexOf('\r\n')>=0?'\r\n':'\n'; pre=pre.split('\n').join(nl); var pb=new Uint8Array(pre.length); for(var z=0;z<pre.length;z++) pb[z]=pre.charCodeAt(z)&255; var nu=new Uint8Array(pb.length+content.length); nu.set(pb,0); nu.set(content,pb.length); content=nu; } }
+      content=educadTextoMarca(content,type,name);
+    }catch(e){}
+    return dlb(content,type,name);
+  };
+  var bd=buildDoc; buildDoc=function(){ var d=bd.apply(this,arguments); if(d&&typeof d==='object') d.gerador=educadGerador(); return d; };
+  var sa=showAbout; showAbout=function(){ var r=sa.apply(this,arguments); educadSobreAtualiza(); return r; };
+})();
+// console: assinatura visível para quem inspecionar a página
+try{ console.log('%cEduCAD 2D%c v'+educadVersao()+'\n© '+EDUCAD_AUT.ano+' Jacinto Pereira Santos — '+EDUCAD_AUT.inst+'\nSoftware livre GPL-3.0-or-later, com termos adicionais de preservação de autoria (AUTORIA.md).\nRepositório oficial: '+EDUCAD_AUT.repo+'\nBuild: '+(educadDev()?'dev':EDUCAD_BUILD),'font-weight:bold;font-size:14px;color:#4ea8ff','color:inherit'); }catch(e){}
 </script>
 </body>
 </html>

@@ -13,7 +13,7 @@ Uso:
 
 Requer apenas Python 3 (sem dependências).
 """
-import os, sys, glob
+import os, sys, glob, hashlib
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, 'src')
@@ -30,6 +30,11 @@ def build_single():
     css = read(os.path.join(SRC, 'css', 'app.css'))
     js = ''.join(read(m) for m in modules())
     assert tpl.count('@@CSS@@') == 1 and tpl.count('@@JS@@') == 1, 'marcadores ausentes em src/app.html'
+    # v8.21: impressão digital do código (SHA-256 do JavaScript com o marcador @@BUILD@@);
+    # o app recalcula no navegador e mostra, na janela Sobre, se o código é o publicado.
+    if js.count('@@BUILD@@') == 1:
+        h = hashlib.sha256(js.encode('utf8')).hexdigest()
+        js = js.replace('@@BUILD@@', h)
     return tpl.replace('@@CSS@@', css).replace('@@JS@@', js)
 
 def build_dev():

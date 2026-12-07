@@ -3,7 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EduCAD 2D v8.20</title>
+<!-- EduCAD 2D — Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT), Câmpus de Gurupi.
+     Software livre: GNU GPL versão 3 ou posterior (GPL-3.0-or-later), com termos adicionais de preservação de autoria
+     (seção 7) — ver LICENSE e AUTORIA.md. Repositório oficial: https://github.com/santosjp10/UFTCAD -->
+<meta name="author" content="Jacinto Pereira Santos (UFT)">
+<meta name="copyright" content="Copyright (C) 2026 Jacinto Pereira Santos — GPL-3.0-or-later">
+<meta name="description" content="EduCAD 2D — CAD 2D educacional para o navegador, de Jacinto Pereira Santos (UFT). Software livre GPL-3.0-or-later.">
+<meta name="generator" content="EduCAD 2D">
+<link rel="license" href="https://www.gnu.org/licenses/gpl-3.0.html">
+<link rel="author" href="https://github.com/santosjp10">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"EduCAD 2D","applicationCategory":"EducationalApplication","operatingSystem":"Web","author":{"@type":"Person","name":"Jacinto Pereira Santos","affiliation":{"@type":"CollegeOrUniversity","name":"Universidade Federal do Tocantins"}},"copyrightHolder":{"@type":"Person","name":"Jacinto Pereira Santos"},"copyrightYear":2026,"license":"https://www.gnu.org/licenses/gpl-3.0.html","url":"https://santosjp10.github.io/UFTCAD/","codeRepository":"https://github.com/santosjp10/UFTCAD","isAccessibleForFree":true}</script>
+<title>EduCAD 2D v8.21</title>
 <!-- v6.5: aplicativo instalável (PWA). Ignorado ao abrir o arquivo direto do disco. -->
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0a0a1a">
@@ -30,7 +40,7 @@
 <div id="titlebar">
   <div class="logo">Edu<b>CAD</b> 2D</div>
   <div class="ftitle" id="ftitle">Sem título — EduCAD 2D v6</div>
-  <span style="font-size:9px;color:var(--t2);margin-right:4px;">v8.20 · Uso Educacional</span>
+  <span style="font-size:9px;color:var(--t2);margin-right:4px;">v8.21 · Uso Educacional</span>
   <button class="tb-btn" id="btn-install" onclick="appInstall()" title="Instalar o EduCAD como aplicativo (janela própria, sem abas nem barra de endereços) — INSTALAR" data-cmd="INSTALAR" style="display:none">⬇ Instalar</button>
   <button class="tb-btn" id="btn-clean" onclick="toggleCleanScreen()" title="Tela limpa: oculta faixa de opções e painéis — LIMPA (Ctrl+0)" data-cmd="LIMPA">▭ Tela limpa</button>
   <button class="tb-btn" id="btn-fs" onclick="toggleFullscreen()" title="Tela cheia — TELACHEIA" data-cmd="TELACHEIA">⛶ Tela cheia</button>
@@ -383,7 +393,7 @@
   <span>Camada: <span class="sv" id="slayer">0</span></span>
   <span class="ssep"></span>
   <span id="sortho" style="color:var(--t2)">ORTHO OFF</span>
-  <span style="margin-left:auto;color:var(--t2)">EduCAD 2D v8.20 · Software Educacional Livre · HELP = comandos</span>
+  <span style="margin-left:auto;color:var(--t2)">EduCAD 2D v8.21 · Software Educacional Livre · © J. P. Santos (UFT) · GPLv3 · HELP = comandos</span>
 </div>
 
 <!-- MODALS -->
@@ -788,32 +798,55 @@
 </div></div>
 
 <!-- ABOUT / LICENSE MODAL -->
-<div class="ov" id="ov-about"><div class="modal" style="min-width:480px;max-width:600px;">
+<div class="ov" id="ov-about"><div class="modal" style="min-width:480px;max-width:640px;">
   <h3 style="display:flex;align-items:center;gap:8px;">
     <span style="font-size:18px;color:var(--acc)">Edu<b style="color:var(--acc)">CAD</b> 2D</span>
-    <span style="font-size:10px;color:var(--t2);font-weight:normal;">v8.20 — Software Educacional</span>
+    <span style="font-size:10px;color:var(--t2);font-weight:normal;">v8.21 — Software Educacional Livre</span>
   </h3>
-  <div style="padding:10px 16px 14px;display:flex;flex-direction:column;gap:10px;font-size:11px;line-height:1.6;">
+  <div style="padding:10px 16px 14px;display:flex;flex-direction:column;gap:10px;font-size:11px;line-height:1.6;max-height:72vh;overflow:auto;">
+
+    <div style="background:var(--bg3);border-radius:4px;padding:10px 12px;border-left:3px solid var(--acc);">
+      <b style="color:var(--t0);">Autoria</b><br>
+      <span style="color:var(--t1);" id="ab-autoria">Copyright © 2026 <b>Jacinto Pereira Santos</b><br>
+      Universidade Federal do Tocantins (UFT) — Câmpus de Gurupi – TO<br>
+      Repositório oficial: <a href="https://github.com/santosjp10/UFTCAD" target="_blank" rel="noopener">github.com/santosjp10/UFTCAD</a><br>
+      Site oficial: <a href="https://santosjp10.github.io/UFTCAD/" target="_blank" rel="noopener">santosjp10.github.io/UFTCAD</a></span>
+    </div>
 
     <div style="background:var(--bg3);border-radius:4px;padding:10px 12px;border-left:3px solid var(--acc);">
       <b style="color:var(--t0);">Finalidade</b><br>
-      <span style="color:var(--t1);">Software desenvolvido exclusivamente para fins educacionais na disciplina de
+      <span style="color:var(--t1);">Software desenvolvido para fins educacionais na disciplina de
       <b>Desenho Técnico</b> — Ciências Agrárias e Agronomia. Permite que estudantes
       aprendam ferramentas CAD sem necessidade de computadores de alto desempenho
       ou licenças comerciais.</span>
     </div>
 
     <div style="background:var(--bg3);border-radius:4px;padding:10px 12px;border-left:3px solid #4ec87a;">
-      <b style="color:#4ec87a;">Licença — MIT License</b><br>
-      <span style="color:var(--t1);">Copyright © 2026 — EduCAD 2D<br><br>
-      É concedida permissão, gratuitamente, a qualquer pessoa que obtenha uma cópia
-      deste software, para utilizá-lo sem restrições, incluindo os direitos de usar,
-      copiar, modificar, mesclar, publicar, distribuir e sublicenciar, sujeito às
-      seguintes condições:<br><br>
-      O aviso de copyright acima e este aviso de permissão devem ser incluídos em
-      todas as cópias ou partes substanciais do software.<br><br>
-      <b>O SOFTWARE É FORNECIDO "NO ESTADO EM QUE SE ENCONTRA", SEM GARANTIA DE
-      QUALQUER TIPO.</b></span>
+      <b style="color:#4ec87a;">Licença — GNU GPL versão 3 ou posterior (GPL-3.0-or-later)</b><br>
+      <span style="color:var(--t1);">O EduCAD 2D é <b>software livre</b>: você pode usá-lo, estudá-lo, copiá-lo,
+      modificá-lo e redistribuí-lo nos termos da GNU General Public License publicada pela
+      Free Software Foundation, versão 3 ou (a seu critério) qualquer versão posterior. Quem
+      redistribuir o programa, original ou modificado, deve:<br>
+      • manter os avisos de autoria e de licença;<br>
+      • distribuí-lo sob a mesma licença GPL, com o código-fonte disponível;<br>
+      • identificar as modificações, com autor e data.<br><br>
+      <b>Este programa é distribuído na esperança de que seja útil, mas SEM QUALQUER GARANTIA</b>;
+      sem mesmo a garantia implícita de COMERCIABILIDADE ou de ADEQUAÇÃO A UM PROPÓSITO
+      ESPECÍFICO. Texto integral: arquivo <b>LICENSE</b> do repositório ou
+      <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener">gnu.org/licenses/gpl-3.0</a>.
+      As versões até a 8.20 foram publicadas sob a Licença MIT.</span>
+    </div>
+
+    <div style="background:var(--bg3);border-radius:4px;padding:10px 12px;border-left:3px solid #ff6b6b;">
+      <b style="color:#ff6b6b;">Termos adicionais (GPLv3, seção 7)</b><br>
+      <span style="color:var(--t1);">
+      <b>a)</b> Os créditos ao autor original nesta janela "Sobre", nos arquivos-fonte e no arquivo
+      AUTORIA.md devem ser preservados em qualquer cópia ou versão derivada. Quem modificar o
+      programa pode acrescentar os seus créditos, mas não pode remover nem ocultar os do autor original.<br>
+      <b>b)</b> É proibido deturpar a origem do programa. Versões modificadas devem ser identificadas
+      como diferentes da original e não podem ser apresentadas como a versão oficial nem como obra de outro autor.<br>
+      <b>c)</b> A licença não autoriza o uso do nome "EduCAD 2D", do nome do autor ou da UFT para divulgar
+      versões modificadas, exceto para indicar a origem ("baseado no EduCAD 2D, de Jacinto Pereira Santos").</span>
     </div>
 
     <div style="background:var(--bg3);border-radius:4px;padding:10px 12px;border-left:3px solid #f5a623;">
@@ -826,11 +859,24 @@
     </div>
 
     <div style="background:var(--bg3);border-radius:4px;padding:10px 12px;border-left:3px solid var(--bdr);">
-      <b style="color:var(--t0);">Distribuição</b><br>
-      <span style="color:var(--t1);">✔ Pode ser distribuído gratuitamente para alunos<br>
-      ✔ Pode ser copiado, modificado e adaptado para fins educacionais<br>
+      <b style="color:var(--t0);">Uso e distribuição</b><br>
+      <span style="color:var(--t1);">✔ Uso livre e gratuito por alunos, professores e instituições<br>
+      ✔ Pode ser copiado, modificado e adaptado, mantendo a GPL e os créditos<br>
       ✔ Pode ser usado em laboratórios, aulas presenciais e remotas<br>
-      ✗ Não deve ser comercializado ou vendido</span>
+      ✗ Não é permitido remover a autoria, fechar o código de versões derivadas ou apresentá-las como obra própria</span>
+    </div>
+
+    <div style="background:var(--bg3);border-radius:4px;padding:10px 12px;border-left:3px solid #4ea8ff;">
+      <b style="color:#4ea8ff;">Como citar</b><br>
+      <span style="color:var(--t1);">SANTOS, Jacinto Pereira. <b>EduCAD 2D</b>: CAD 2D educacional para o navegador.
+      Gurupi: Universidade Federal do Tocantins, 2026. Software livre (GPL-3.0-or-later).
+      Disponível em: https://santosjp10.github.io/UFTCAD/.</span>
+    </div>
+
+    <div style="background:var(--bg3);border-radius:4px;padding:10px 12px;border-left:3px solid var(--bdr);">
+      <b style="color:var(--t0);">Impressão digital deste build</b><br>
+      <span style="color:var(--t1);font-family:Consolas,monospace;font-size:10px;word-break:break-all;" id="ab-build">—</span><br>
+      <span id="ab-integ" style="font-size:10.5px;">verificando…</span>
     </div>
 
     <div class="dev-card">

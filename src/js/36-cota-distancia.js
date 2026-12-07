@@ -1,3 +1,6 @@
+/* EduCAD 2D — Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT).
+   Software livre: GPL-3.0-or-later, com termos adicionais de preservação de autoria (seção 7).
+   Ver LICENSE e AUTORIA.md — https://github.com/santosjp10/UFTCAD */
 /* ═══════════════════════════════════════════════════════════════════
    v8.9 — COTA COM DISTÂNCIA DIGITADA (DLI e DAL)
    Depois dos dois pontos da medida, em vez de clicar a posição da linha de

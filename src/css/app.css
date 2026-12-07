@@ -1,3 +1,6 @@
+/* EduCAD 2D — Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT).
+   Software livre: GPL-3.0-or-later, com termos adicionais de preservação de autoria (seção 7).
+   Ver LICENSE e AUTORIA.md — https://github.com/santosjp10/UFTCAD */
 
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
@@ -698,3 +701,6 @@ body.clean #doctabs{display:none}
 .md-row span{width:86px;flex:none}
 .md-row input{flex:1;margin:0}
 #md-warn{font-size:10.5px;margin-bottom:6px}
+/* v8.21 — links legíveis na janela Sobre */
+#ov-about a{color:var(--acc);text-decoration:underline}
+#ov-about a:hover{color:#fff}

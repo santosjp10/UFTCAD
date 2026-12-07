@@ -1,3 +1,6 @@
+/* EduCAD 2D — Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT).
+   Software livre: GPL-3.0-or-later, com termos adicionais de preservação de autoria (seção 7).
+   Ver LICENSE e AUTORIA.md — https://github.com/santosjp10/UFTCAD */
 /* ═══════════════════════════════════════════════════════════════════
    v8.11 — CARIMBO (LEGENDA) AJUSTADO À LARGURA ÚTIL DA FOLHA
    • Folhas estreitas (A4 retrato: 210 − 20 − 10 = 180 mm úteis): a legenda

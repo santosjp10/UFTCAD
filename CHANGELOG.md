@@ -1,5 +1,16 @@
 # Changelog
 
+## v8.24 — Ícone novo aparece também em quem já tinha o app
+
+- **Problema:** depois da v8.23, o app reinstalado ainda mostrava o ícone antigo. Os ícones novos tinham o mesmo nome de arquivo dos antigos, e o navegador reaproveitava a cópia guardada. O GitHub Pages manda guardar cada arquivo por 10 minutos, e o Chrome tem um cache próprio de ícones de apps instalados.
+- **Endereços versionados:** o manifesto, os ícones do manifesto, o favicon e o ícone da Apple passam a ser pedidos com `?v=8.24`. Cada nova versão gera um endereço novo, que o navegador não tem como confundir com o antigo.
+- **Service worker:**
+  - revalida cada arquivo no servidor (`cache: 'no-cache'`) em vez de aceitar a cópia de 10 minutos do navegador;
+  - baixa o pacote offline ignorando o cache HTTP (`cache: 'reload'`);
+  - sem internet, encontra os ícones mesmo com o `?v=` no endereço.
+- Conferido com o app servido por HTTP: o service worker fica ativo, o manifesto aponta para os ícones versionados e, offline, os ícones, o favicon e o manifesto continuam respondendo (200).
+- Testes: `tests/test_icone.py` agora tem 20 testes. Total de **1401 testes**, todos passando.
+
 ## v8.23 — Novo ícone: "Talhão georreferenciado"
 
 - **O novo ícone** é um talhão desenhado como polígono, com os vértices marcados em laranja, as cruzetas da quadrícula UTM e um broto no centro. Ele reúne as três frentes do EduCAD:

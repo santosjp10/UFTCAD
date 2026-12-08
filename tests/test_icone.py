@@ -17,12 +17,14 @@ for f in ['icon.svg','favicon.svg','icon-maskable.svg']:
 man=json.load(open(os.path.join(ROOT,'manifest.webmanifest'),encoding='utf8'))
 ok('Manifesto com 192, 512 e maskable',sorted((i['sizes'],i['purpose']) for i in man['icons'])==[('192x192','any'),('512x512','any'),('512x512','maskable')])
 sw=open(os.path.join(ROOT,'sw.js'),encoding='utf8').read()
+ok('Manifesto e ícones com endereço versionado (?v=) para furar o cache do navegador',all(i['src'].endswith('?v='+man['icons'][0]['src'].split('?v=')[1]) and '?v=8.' in i['src'] for i in man['icons']))
+ok('Service worker revalida no servidor e acha o ícone offline mesmo com ?v=',"cache: 'no-cache'" in sw and "cache: 'reload'" in sw and 'ignoreSearch: true' in sw)
 ok('Ícones novos no cache offline',all(x in sw for x in ['icons/icon.svg','icons/favicon.svg','icons/favicon-32.png','icons/apple-touch-icon.png']))
 with sync_playwright() as p:
     b=p.chromium.launch(); pg=b.new_page(); errs=[]; pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.goto('file://'+path); pg.wait_for_timeout(500); E=pg.evaluate
-    ok('Favicon SVG e PNG 32 no <head>',E("!!document.querySelector('link[rel=icon][type=\"image/svg+xml\"][href=\"icons/favicon.svg\"]')&&!!document.querySelector('link[rel=icon][sizes=\"32x32\"]')"))
-    ok('Ícone da Apple 180 px',E("document.querySelector('link[rel=apple-touch-icon]').getAttribute('href')")=='icons/apple-touch-icon.png')
+    ok('Favicon SVG e PNG 32 no <head>',E("!!document.querySelector('link[rel=icon][type=\"image/svg+xml\"][href^=\"icons/favicon.svg?v=\"]')&&!!document.querySelector('link[rel=icon][sizes=\"32x32\"]')"))
+    ok('Ícone da Apple 180 px',E("document.querySelector('link[rel=apple-touch-icon]').getAttribute('href')").startswith('icons/apple-touch-icon.png?v='))
     ok('Logotipo ao lado do nome no topo, carregado',E("(()=>{var i=document.querySelector('.logo .logo-ic');return !!i&&i.complete&&i.naturalWidth>0})()"))
     ok('Nome "EduCAD 2D" sem espaços extras',E("document.querySelector('.logo').textContent.trim()")=='EduCAD 2D')
     ok('Ícone na tela de abertura e na janela Sobre',E("!!document.querySelector('.ss-logo .ss-ic')&&!!document.querySelector('#ov-about h3 img')"))

@@ -704,3 +704,6 @@ body.clean #doctabs{display:none}
 /* v8.21 — links legíveis na janela Sobre */
 #ov-about a{color:var(--acc);text-decoration:underline}
 #ov-about a:hover{color:#fff}
+/* v8.23 — ícone ao lado do nome */
+.logo{display:flex;align-items:center;gap:6px}.logo-ic{border-radius:4px;flex:none}
+.ss-ic{border-radius:12px;display:block;margin:0 auto 8px}

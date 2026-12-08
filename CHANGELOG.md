@@ -1,5 +1,27 @@
 # Changelog
 
+## v8.23 — Novo ícone: "Talhão georreferenciado"
+
+- **O novo ícone** é um talhão desenhado como polígono, com os vértices marcados em laranja, as cruzetas da quadrícula UTM e um broto no centro. Ele reúne as três frentes do EduCAD:
+  - desenho técnico assistido por computador;
+  - topografia e georreferenciamento;
+  - Agronomia.
+- Ele substitui o ícone anterior, uma peça mecânica genérica. Foi escolhido entre três alternativas por continuar reconhecível a 16 px.
+- **Arquivos** em `icons/`:
+  - `icon.svg` (vetorial);
+  - `icon-192.png` e `icon-512.png`, com cantos transparentes;
+  - `icon-maskable.svg` e `icon-maskable-512.png`: fundo cheio e conteúdo na área segura, para Android;
+  - `apple-touch-icon.png`, 180 px, para iPhone e iPad;
+  - `favicon.svg` e `favicon-32.png`: versão simplificada, sem cruzetas e com traço mais grosso, para a aba do navegador.
+- **Onde aparece:**
+  - na aba do navegador (favicon SVG e PNG 32);
+  - no atalho de instalação;
+  - ao lado do nome "EduCAD 2D" no topo da tela;
+  - na tela de abertura;
+  - na janela "Sobre".
+- Os ícones novos entram no cache offline do aplicativo instalado.
+- Testes: `tests/test_icone.py` (18). Total de **1399 testes**, todos passando.
+
 ## v8.22 — TRIM em círculos e arcos com interseções reais
 
 ### Diagnóstico

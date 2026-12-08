@@ -1,8 +1,9 @@
 // EduCAD 2D — service worker (v6.5)
 // Rede primeiro (sempre a versão mais nova publicada); sem internet, usa a cópia guardada.
-const CACHE = 'educad-v8.22';
+const CACHE = 'educad-v8.23';
 const ARQUIVOS = ['./', './index.html', './manifest.webmanifest',
-  './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png'];
+  './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png',
+  './icons/icon.svg', './icons/favicon.svg', './icons/favicon-32.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', ev => {
   ev.waitUntil(caches.open(CACHE).then(c => c.addAll(ARQUIVOS)).then(() => self.skipWaiting()));

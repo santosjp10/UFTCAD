@@ -202,8 +202,10 @@ function entIntersectSnap(e1,e2){
 
   // POLYLINE vs qualquer — tratar cada segmento
   function plVsEnt(pl,other){
-    for(var s=0;s<pl.pts.length-1;s++){
-      var seg={tp:'line',x1:pl.pts[s].x,y1:pl.pts[s].y,x2:pl.pts[s+1].x,y2:pl.pts[s+1].y};
+    var np=pl.pts.length,nseg=np-1;
+    if(pl.closed&&np>2&&Math.hypot(pl.pts[0].x-pl.pts[np-1].x,pl.pts[0].y-pl.pts[np-1].y)>1e-9) nseg=np; /* v8.22: lado de fechamento */
+    for(var s=0;s<nseg;s++){
+      var seg={tp:'line',x1:pl.pts[s].x,y1:pl.pts[s].y,x2:pl.pts[(s+1)%np].x,y2:pl.pts[(s+1)%np].y};
       var sub=entIntersectSnap(seg,other);
       for(var k=0;k<sub.length;k++) pts.push(sub[k]);
     }

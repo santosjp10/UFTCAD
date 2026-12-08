@@ -1,5 +1,24 @@
 # Changelog
 
+## v8.22 — TRIM em círculos e arcos com interseções reais
+
+### Diagnóstico
+- Círculos e arcos **já eram entidades geométricas verdadeiras**: `circ` guarda centro e raio; `arc` guarda centro, raio e ângulos inicial e final. Não são polilinhas segmentadas.
+- O problema estava no cálculo das interseções usado pelo TRIM e pelo EXTEND:
+  - com o círculo ou arco como objeto a aparar e uma reta como limite, a reta era tratada como **infinita**. Surgiam cortes falsos nos prolongamentos das linhas, e o trecho desejado saía em vários pedaços;
+  - polilinhas (inclusive retângulos), elipses e splines eram **ignoradas** como limite de círculos e arcos;
+  - um arco com **um único corte** não podia ser aparado entre a ponta e o corte. No modo Rápido, o arco inteiro era apagado.
+
+### Correção (comportamento do AutoCAD/ZWCAD)
+- O objeto de corte vale só onde existe. Só o objeto que está sendo aparado ou estendido é prolongado.
+- Limites aceitos para círculos e arcos: retas, arcos, círculos, polilinhas abertas e fechadas (com arcos de bulge), retângulos, elipses e splines.
+- Arcos são aparados entre cortes consecutivos ou entre a ponta e o corte. Basta um corte.
+- Um clique remove o trecho inteiro entre os limites, com pré-visualização e um único Ctrl+Z.
+- O OSNAP de interseção passa a considerar o lado de fechamento das polilinhas fechadas.
+
+### Outros
+- Testes: `tests/test_trim_circulo.py` (19). Inclui a cena relatada: arco com retângulo-polilinha, retângulo interno e linha central. Total de **1381 testes**, todos passando.
+
 ## v8.21 — Licença GPLv3, marcas de autoria e verificação de integridade
 
 ### Licença

@@ -501,6 +501,7 @@ function buildDXF2000(opt){
         var hs={col:sty.col,lw:0.18,lt:'Continuous'};
         // contorno (linha) como no EduCAD
         if(!e.loops) primToDxf({k:'poly',closed:true,pts:[{x:e.x,y:e.y},{x:e.x+e.w,y:e.y},{x:e.x+e.w,y:e.y+e.h},{x:e.x,y:e.y+e.h}]},OW,lay,{col:sty.col,lw:sty.lw,lt:'Continuous'});
+        if(ht==='grad'&&e.loops&&typeof gradDxf==='function'){ ent('HATCH',OW,lay,'AcDbHatch',hs); gradDxf(e,g,n); break; } /* v8.30: gradiente nativo, como o sólido */
         // v8.2: padrões do catálogo e importados → HATCH nativo com as linhas do padrão
         if(ht==='pat'&&e.loops&&typeof HPAT_BY!=='undefined'&&(HPAT_BY[e.pname]||e.pdef)&&(hatchNative||e.pname==='SOLID')){
           var PP=HPAT_BY[e.pname],isSol=e.pname==='SOLID'&&!e.pdef,FAM=isSol?[]:hpFamilies(e,1);
@@ -641,7 +642,8 @@ function buildSVG(){
         b.push('<path d="M'+f(x1)+' '+f(-y1)+' A'+f(p.r)+' '+f(p.r)+' 0 '+(d>Math.PI?1:0)+' 0 '+f(x2)+' '+f(-y2)+'" '+st+'/>');}break;
       case 'poly': if(p.b&&p.b.some(function(x){return Math.abs(x||0)>1e-12;})){ b.push('<path d="'+plSvgPath(p,f)+'" '+st+'/>'); break; }
         b.push('<'+(p.closed?'polygon':'polyline')+' points="'+p.pts.map(function(v){return f(v.x)+','+f(-v.y);}).join(' ')+'" '+st+'/>');break;
-      case 'fillpath': b.push('<path d="'+p.loops.map(function(L){return 'M'+L.map(function(v){return f(v.x)+' '+f(-v.y);}).join(' L')+' Z';}).join(' ')+'" fill="'+escHTML(safeCol(it.col))+'" fill-rule="evenodd" stroke="none"/>');break;
+      case 'fillpath':{ var fpc=escHTML(safeCol(it.col)); if(p.grad&&typeof gradSvgDef==='function'){ var gdf=gradSvgDef(p.grad,f); b.push(gdf.def); fpc='url(#'+gdf.id+')'; } /* v8.30: gradiente */
+        b.push('<path d="'+p.loops.map(function(L){return 'M'+L.map(function(v){return f(v.x)+' '+f(-v.y);}).join(' L')+' Z';}).join(' ')+'" fill="'+fpc+'" fill-rule="evenodd" stroke="none"/>');}break;
       case 'solid': b.push('<polygon points="'+p.pts.map(function(v){return f(v.x)+','+f(-v.y);}).join(' ')+'" fill="'+escHTML(safeCol(it.col))+'" stroke="none"/>');break;
       case 'fillbox': b.push('<polygon points="'+p.pts.map(function(v){return f(v.x)+','+f(-v.y);}).join(' ')+'" fill="#0a0a1a" stroke="none"/>');break;
       case 'point': b.push('<circle cx="'+f(p.x)+'" cy="'+f(-p.y)+'" r="0.3" fill="'+escHTML(safeCol(it.col))+'"/>');break;

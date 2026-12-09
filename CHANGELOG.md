@@ -1,5 +1,50 @@
 # Changelog
 
+## v8.30 — Contorno, Gradiente, Alongar e Alinhar (Lote 4)
+
+### Contorno (`BO`/`BOUNDARY`, novo)
+- Clique dentro de uma área fechada: o contorno vira uma **polilinha fechada**. Vale para áreas formadas por linhas, arcos, círculos e polilinhas que se cruzam.
+- Os arcos do contorno saem como **arcos de verdade** (bulge), não como segmentos. As junções reta-arco e arco-arco ficam na interseção exata.
+- Vértices colineares são fundidos.
+- **Ilhas:** com `I` (Sim/Não), os contornos internos também viram polilinhas.
+- Informa a **área líquida** e o **perímetro**. Útil para delimitar talhões e canteiros e para medir a área de uma região desenhada com linhas soltas.
+- Cada área clicada é um passo de desfazer.
+
+### Gradiente (`GD`/`GRADIENT`, novo)
+- Preenchimento em **degradê** de duas cores. Tipos: Linear, Cilíndrico, Cilíndrico invertido, Esférico e Esférico invertido.
+- Opções: ângulo e Centralizado.
+- Janela com miniaturas. Depois do OK, você clica dentro das áreas como na hachura; as ilhas são respeitadas.
+- Aparece na tela, no Layout, no PDF e no PNG. No SVG sai com `linearGradient`/`radialGradient`. No DXF 2000 sai como `HATCH` com gradiente nativo, na exportação e na importação.
+- Girar e espelhar acompanham o ângulo.
+- Nas propriedades: tipo, cores, ângulo, centralizado e área.
+
+### Alongar (`LEN`/`LENGTHEN`, novo)
+- Funciona em linhas, arcos e polilinhas abertas, na ponta mais próxima do clique.
+- Um clique sem opção **mede** o objeto: comprimento e, no arco, o ângulo incluído.
+- Modos:
+  - **DElta:** soma ou tira um comprimento (`[Ângulo]` no arco);
+  - **Percentual:** 150 = +50%;
+  - **Total:** novo comprimento total (`[Ângulo]` no arco);
+  - **DInâmico:** a ponta segue o cursor.
+- Na polilinha, altera só o trecho da ponta, seja reto ou em arco.
+- `U` desfaz dentro do comando. Se o resultado ficar nulo, negativo ou fechar um círculo, o comando recusa e nada é alterado.
+
+### Alinhar (`AL`/`ALIGN`, novo)
+- Pares de pontos origem → destino.
+- **1 par:** move.
+- **2 pares:** move e gira. O comando pergunta se deve **escalar** para que a distância de origem vire a de destino.
+- O 3º par (3D) é ignorado.
+- Pré-visualização do resultado durante os cliques.
+
+### Botões com seta ▾
+- **Hachura ▾:** Hachura, Gradiente e Contorno.
+- **Mover ▾:** Mover e Alinhar.
+- **Esticar ▾:** Esticar e Alongar.
+
+### Outros
+- HELP cita `GD`, `BO`, `LEN` e `AL`. O gravador de scripts conhece BOUNDARY, LENGTHEN e ALIGN.
+- Testes: `tests/test_contorno_alongar.py` (64). Total de **1724 testes**, todos passando.
+
 ## v8.29 — Cotas e menus agrupados (Lote 3)
 
 ### Cotas ▾ (como no AutoCAD e no ZWCAD)

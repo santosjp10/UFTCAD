@@ -156,7 +156,7 @@ NC.hatch={
     if(u===''){
       if(!ds.regions.length){ ncEnd(); return true; }
       var p=S.hatchPat||{ang:45,sp:5,type:'lines'},loops=[].concat.apply([],ds.regions);
-      var e={tp:'hatch',loops:loops,ang:p.ang,sp:p.sp,htype:p.type,col:S.style.col}; if(p.type==='pat') e.pname=p.pname; hatchSync(e);
+      var e={tp:'hatch',loops:loops,ang:p.ang,sp:p.sp,htype:p.type,col:S.style.col}; if(p.type==='pat') e.pname=p.pname; if(p.type==='grad'){ e.gt=p.gt; e.gc1=p.gc1; e.gc2=p.gc2; e.gang=p.gang; e.gcen=p.gcen; } /* v8.30: gradiente */ hatchSync(e);
       snapshot(); addE(e,true); log('Hachura criada ('+ds.regions.length+' área(s)).','ok'); ncEnd(); return true; }
     if(u==='S'||u==='O'||u==='SELECIONAR'){ ds.phase='objs'; return true; }
     if(u==='C'||u==='T'||u==='CONFIGURACOES'||u==='CONFIGURAÇÕES'){ S.hatchPending=ds.regions; showHatchDlg(); return true; }
@@ -164,7 +164,7 @@ NC.hatch={
     return false;
   },
   preview:function(ctx,ds,hp){
-    ds.regions.forEach(function(L){ var tmp={loops:L,htype:(S.hatchPat||{}).type||'lines',ang:(S.hatchPat||{}).ang,sp:(S.hatchPat||{}).sp,pname:(S.hatchPat||{}).pname}; drawHatchLoops(ctx,tmp,w2s,S.vp.sc,'#4ec87a'); });
+    ds.regions.forEach(function(L){ var hp0=S.hatchPat||{},tmp={loops:L,htype:hp0.type||'lines',ang:hp0.ang,sp:hp0.sp,pname:hp0.pname,gt:hp0.gt,gc1:hp0.gc1,gc2:hp0.gc2,gang:hp0.gang,gcen:hp0.gcen}; drawHatchLoops(ctx,tmp,w2s,S.vp.sc,'#4ec87a'); });
   }
 };
 

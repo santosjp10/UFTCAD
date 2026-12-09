@@ -87,7 +87,7 @@ function arcRun(id){
 function arcBtnSync(){
   var b=document.getElementById('rb-arc'); if(!b) return; var m=arcMetodo(ARC_LAST);
   var ic=b.querySelector('svg.arc-ic'); if(ic){ var tmp=document.createElement('div'); tmp.innerHTML=arcMetIcon(ARC_LAST); var n=tmp.firstChild; n.setAttribute('class','arc-ic'); ic.parentNode.replaceChild(n,ic); }
-  b.title='Arco — '+m.nm+' (clique). A seta ▾ mostra os 11 métodos: 3 pontos, início-centro-fim, início-centro-ângulo, início-fim-raio, centro-início-fim… — A';
+  b.title='Arco — '+m.nm+' (clique); na seta ▾, os 11 métodos: 3 pontos, início-centro-fim, início-centro-ângulo, início-fim-raio, centro-início-fim… — A';
 }
 function arcMenuClose(){ var m=document.getElementById('arc-menu'); if(m) m.classList.remove('show'); var c=document.getElementById('rb-arc-dd'); if(c) c.classList.remove('on'); }
 function arcMenuOpen(){

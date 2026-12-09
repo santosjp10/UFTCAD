@@ -1,5 +1,25 @@
 # Changelog
 
+## v8.26 — Métodos de construção do Círculo
+
+### Botão Círculo com seta ▾ (como no AutoCAD e no ZWCAD)
+- **Os 6 métodos de construção**, com ícone e dica em cada item:
+  - **Centro, Raio:** o comando clássico `C`, inalterado;
+  - **Centro, Diâmetro:** digite o diâmetro (12,5 e 12.5 valem) ou clique a distância;
+  - **2 Pontos:** as pontas de um diâmetro;
+  - **3 Pontos:** círculo que passa pelos três pontos. Se estiverem alinhados, o app avisa e não cria;
+  - **Tangente, Tangente, Raio (TTR):** clique dois objetos perto de onde o círculo deve tocá-los e digite o raio (Enter repete o último). Também aceita clicar dois pontos para medir o raio. Se o raio for impossível, o app avisa e pede outro;
+  - **Tangente, Tangente, Tangente (TTT):** clique três objetos. Resolve o problema de Apolônio para retas, círculos e arcos.
+- **Tangência (TTR e TTT):** aceita linhas, tratadas como retas, como no AutoCAD; círculos; arcos, tratados como círculos; e lados de polilinhas e retângulos. Entre as soluções possíveis, vale a de pontos de tangência mais próximos dos cliques. Exemplos: o círculo inscrito ou um exinscrito de um triângulo, conforme onde se clica. Entre duas retas paralelas, a posição sai dos cliques.
+- **O botão** repete o último método, lembrado entre sessões. O menu marca o atual com ✓. Ele abre também com o botão direito e responde ao teclado (↑/↓, Enter, Esc). Abrir o menu do Círculo fecha o do Arco e vice-versa.
+- **`C` digitado** aceita as opções do AutoCAD: `3P`, `2P` e `TTR` (ou `T`) no lugar do centro; depois do centro, `D` passa ao diâmetro.
+
+### Correção
+- O clique sobre o **lado de fechamento** de uma polilinha fechada de segmentos retos passa a ser reconhecido, na seleção e nos comandos que pedem um objeto.
+
+### Outros
+- Testes: `tests/test_circulo_menu.py` (38). Total de **1472 testes**, todos passando.
+
 ## v8.25 — Menu de métodos do Arco
 
 ### Botão Arco com seta ▾ (como no AutoCAD e no ZWCAD)

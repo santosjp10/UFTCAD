@@ -1,4 +1,4 @@
-# Roteiro de validação externa — EduCAD 2D v8.25
+# Roteiro de validação externa — EduCAD 2D v8.26
 
 Este roteiro confere, em programas de CAD de mercado, os arquivos que o EduCAD gera (R9 do parecer técnico). Leva cerca de 40 minutos por programa.
 

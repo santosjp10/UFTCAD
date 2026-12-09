@@ -1,5 +1,25 @@
 # Changelog
 
+## v8.25 — Menu de métodos do Arco
+
+### Botão Arco com seta ▾ (como no AutoCAD e no ZWCAD)
+- **Abrir o menu:** a seta do botão Arco (ou o botão direito sobre ele) abre os **11 métodos de construção**, em grupos:
+  - 3 Pontos;
+  - Início, Centro, Fim · Início, Centro, Ângulo · Início, Centro, Comprimento;
+  - Início, Fim, Ângulo · Início, Fim, Direção · Início, Fim, Raio;
+  - Centro, Início, Fim · Centro, Início, Ângulo · Centro, Início, Comprimento;
+  - Continuar (tangente à última linha ou arco).
+- **Cada item** tem um ícone com os dados de entrada marcados (pontos, centro, ângulo, corda, direção, raio) e uma dica do que clicar.
+- **Escolher um método** inicia o ARC já no caminho certo, sem digitar opções. O prompt mostra o método, por exemplo "ARC (Centro, Início, Ângulo)", e o log explica a sequência.
+- **O botão** passa a repetir o último método usado, como no AutoCAD. Ícone e dica do botão mudam conforme o método. O último método fica guardado entre sessões, e o menu o marca com ✓.
+- **Teclado:** ↑/↓ e Enter navegam pelo menu, Esc fecha. Clicar fora também fecha. Em telas de toque, os itens são maiores.
+- **ARC (ou A) digitado** continua como antes: 3 pontos com as opções [Centro/Fim/Ângulo/comprimento da Corda/Direção/Raio].
+- Valores negativos seguem a convenção do AutoCAD: ângulo negativo = sentido horário; raio ou corda negativos = arco maior.
+
+### Outros
+- O teste da altura da faixa de opções (`test_botoes`) espera a faixa se acomodar antes de medir. Isso elimina a falha intermitente vista no GitHub na v8.24.
+- Testes: `tests/test_arco_menu.py` (33). Total de **1434 testes**, todos passando.
+
 ## v8.24 — Ícone novo aparece também em quem já tinha o app
 
 - **Problema:** depois da v8.23, o app reinstalado ainda mostrava o ícone antigo. Os ícones novos tinham o mesmo nome de arquivo dos antigos, e o navegador reaproveitava a cópia guardada. O GitHub Pages manda guardar cada arquivo por 10 minutos, e o Chrome tem um cache próprio de ícones de apps instalados.

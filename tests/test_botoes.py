@@ -32,7 +32,13 @@ with sync_playwright() as p:
     hs={}
     for w in (1920,1600,1440,1366,1280,1024):
         pg.set_viewport_size({'width':w,'height':768}); pg.wait_for_timeout(80)
-        hs[w]=round(E("document.getElementById('ribbon').getBoundingClientRect().height"))
+        # v8.25: espera a faixa se acomodar (duas leituras iguais seguidas), para não medir no meio do redimensionamento
+        last=None
+        for _ in range(25):
+            h=round(E("new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(document.getElementById('ribbon').getBoundingClientRect().height))))"))
+            if h==last: break
+            last=h; pg.wait_for_timeout(40)
+        hs[w]=h
     pg.set_viewport_size({'width':1366,'height':768}); pg.wait_for_timeout(80); box=pg.locator('#cw').bounding_box()
     ok('Faixa de opções com no máximo duas linhas de botões (≤ 160 px) de 1024 a 1920 px',all(h<=160 for h in hs.values()),hs)
     # ── MTEXT pelo botão

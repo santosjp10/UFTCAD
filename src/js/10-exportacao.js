@@ -466,6 +466,11 @@ function buildDXF2000(opt){
         entPrims(e).forEach(function(p){primToDxf(p,OW,lay,sty);}); break;
       case 'rect': case 'pl':
         entPrims(e).forEach(function(p){primToDxf(p,OW,lay,sty);}); break;
+      case 'xline': case 'ray':{ /* v8.28: linha de construção e semirreta (AcDbXline / AcDbRay) */
+        var L=Math.hypot(e.x2-e.x1,e.y2-e.y1)||1;
+        ent(e.tp==='xline'?'XLINE':'RAY',OW,lay,e.tp==='xline'?'AcDbXline':'AcDbRay',sty);
+        g(10,n(e.x1));g(20,n(e.y1));g(30,'0.0');g(11,n((e.x2-e.x1)/L));g(21,n((e.y2-e.y1)/L));g(31,'0.0');
+      } break;
       case 'ell':{
         var rx=e.rx,ry=e.ry,rot=e.rot||0,p0=ellIsArc(e)?e.sp:0,p1=ellIsArc(e)?e.sp+ellSpan(e):Math.PI*2;
         if(ry>rx){var t=rx;rx=ry;ry=t;rot+=Math.PI/2;p0-=Math.PI/2;p1-=Math.PI/2;}

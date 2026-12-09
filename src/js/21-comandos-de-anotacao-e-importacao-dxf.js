@@ -234,6 +234,7 @@ function dxfImport(text,merge){
     var t=E.t,o=null,pr=props(E),D=Math.PI/180;
     switch(t){
       case 'LINE': o={tp:'line',x1:gn(E,10,0),y1:gn(E,20,0),x2:gn(E,11,0),y2:gn(E,21,0)}; break;
+      case 'XLINE': case 'RAY': { var bx=gn(E,10,0),by=gn(E,20,0),ux=gn(E,11,1),uy=gn(E,21,0); if(Math.hypot(ux,uy)<1e-12) return null; o={tp:E.t==='XLINE'?'xline':'ray',x1:bx,y1:by,x2:bx+ux,y2:by+uy}; break; }
       case 'CIRCLE': o={tp:'circ',cx:gn(E,10,0),cy:gn(E,20,0),r:gn(E,40,1)}; break;
       case 'ARC': o={tp:'arc',cx:gn(E,10,0),cy:gn(E,20,0),r:gn(E,40,1),sa:gn(E,50,0)*D,ea:gn(E,51,0)*D}; break;
       case 'LWPOLYLINE': { var pts=[],cur=null; E.c.forEach(function(q){ if(q[0]===10){ cur={x:parseFloat(q[1]),y:0}; pts.push(cur); } else if(q[0]===20&&cur) cur.y=parseFloat(q[1]); else if(q[0]===42&&cur){ var b=parseFloat(q[1]); if(Math.abs(b)>1e-12) cur.b=b; } });

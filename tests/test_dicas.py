@@ -84,7 +84,7 @@ with sync_playwright() as p:
     ok('Todo botão de ferramenta com comando digitável mostra o comando',not nodecl,nodecl)
     # ── as quatro dicas corrigidas no R2
     # v8.27: botões com seta ▾ (Arco, Círculo, Elipse, Ponto) não têm onclick; localiza-se pelo id
-    SPLIT={"setTool('ellipse')":'rb-ellipse'}
+    SPLIT={"setTool('ellipse')":'rb-ellipse',"setTool('rectangle')":'rb-rectangle'}
     def find(onc): return next((x for x in BTN if x['onclick']==onc or (onc in SPLIT and x['id']==SPLIT[onc])),None)
     for onc,cmd in [("setTool('rectangle')",'REC'),("setTool('ellipse')",'EL'),("setTool('text')",'DT'),("setTool('select')",'SELECT'),("setTool('erase')",'E')]:
         x=find(onc); ok(f'Botão {onc} mostra {cmd}',x and x['cmd']==cmd and 'S/' not in x['title'],x and x['title'])

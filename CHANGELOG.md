@@ -1,5 +1,47 @@
 # Changelog
 
+## v8.28 — Retângulo e Linhas de construção (Lote 2)
+
+### Retângulo ▾ (como no AutoCAD e no ZWCAD)
+- **2 Cantos:** o comando `REC` de sempre.
+- **Dimensões:** 1º canto, comprimento e largura. Um clique escolhe o lado (quadrante) para onde o retângulo vai.
+- **Área:** 1º canto, área e o comprimento ou a largura. A outra medida é calculada.
+- **Rotacionado:** 1º canto, ângulo (digitado ou clicado) e canto oposto. O resultado é uma polilinha fechada.
+- **Cantos chanfrados:** duas distâncias (Enter repete a primeira). Os cantos são cortados como no CHAMFER.
+- **Cantos arredondados:** raio de concordância. Os cantos viram arcos (polilinha com bulge). Se o raio não couber, o app avisa e espera outro canto.
+- As opções combinam dentro do comando. Exemplo: concordância + `R` (rotação), ou `A`/`D` depois do 1º canto.
+- **`REC` digitado:**
+  - antes do 1º retângulo: `CH` (chanfro) e `CO` (concordância);
+  - depois do 1º canto: `A` (área), `D` (dimensões) e `R` (rotação);
+  - como o REC clássico repete, depois de um retângulo pronto `C`, `CO` etc. voltam a ser os comandos CIRCLE, COPY…
+- Retângulo simples continua sendo entidade retângulo. Girado ou com cantos tratados, vira polilinha fechada.
+
+### Linha ▾
+- **Linha:** o comando `L` de sempre.
+- **Linha de construção** (`XLINE`/`XL`, nova): linha infinita por um ponto e pontos de passagem, várias por execução. Opções:
+  - **Hor** e **Ver**;
+  - **Ângulo**, com [Referência] a uma linha existente;
+  - **Bissetriz**: vértice e um ponto em cada lado;
+  - **Paralela**: distância, ou [Através] de um ponto.
+- **Semirreta** (`RAY`, nova): infinita para um lado só.
+- No menu, cada modo da linha de construção tem seu próprio item.
+- **Entidades infinitas no app inteiro:**
+  - desenhadas recortadas na tela;
+  - selecionáveis em toda a extensão;
+  - OSNAP: base como ponto médio (linha de construção) ou extremidade (semirreta), e interseções;
+  - servem de limite no TRIM. Aparadas, viram semirretas ou linha, como no AutoCAD;
+  - aceitam OFFSET, mover, girar, espelhar, escalar, grips e propriedades;
+  - o ZOOM Extensão as ignora;
+  - DXF 2000: `XLINE` e `RAY` nativos, na exportação e na importação. DXF R12, PDF e PNG: segmentos na extensão do desenho.
+- Um único Ctrl+Z desfaz todas as linhas de construção de uma execução.
+
+### Regra da vírgula
+- Nos passos que pedem um **ângulo** (rotação do retângulo), "a,b" é ponto, como no ARC desde a v8.17.
+- Nos que pedem **distância**, "12,5" é número decimal.
+
+### Outros
+- Testes: `tests/test_retangulo_linhas.py` (59). O teste de dicas reconhece o Retângulo como botão com seta. Total de **1580 testes**, todos passando.
+
 ## v8.27 — Elipse e Ponto com métodos (Lote 1)
 
 ### Elipse ▾ (como no AutoCAD e no ZWCAD)

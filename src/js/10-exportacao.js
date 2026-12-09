@@ -34,7 +34,7 @@ function entPrims(e){
     case 'circ': o.push({k:'circle',cx:e.cx,cy:e.cy,r:e.r}); break;
     case 'arc':  o.push({k:'arc',cx:e.cx,cy:e.cy,r:e.r,sa:e.sa,ea:e.ea}); break;
     case 'rect': o.push({k:'poly',closed:true,pts:[{x:e.x,y:e.y},{x:e.x+e.w,y:e.y},{x:e.x+e.w,y:e.y+e.h},{x:e.x,y:e.y+e.h}]}); break;
-    case 'ell':  var ep=ellPoints(e,72);ep.pop(); o.push({k:'poly',closed:true,pts:ep}); break;
+    case 'ell':  if(ellIsArc(e)){ o.push({k:'poly',closed:false,pts:ellPoints(e,Math.max(24,Math.round(72*ellSpan(e)/(2*Math.PI))))}); break; } var ep=ellPoints(e,72);ep.pop(); o.push({k:'poly',closed:true,pts:ep}); break;
     case 'pl':{
       var P=e.pts.map(function(p){return{x:p.x,y:p.y};});
       if(e.closed&&P.length>2&&Math.hypot(P[0].x-P[P.length-1].x,P[0].y-P[P.length-1].y)<1e-9) P.pop();
@@ -467,11 +467,11 @@ function buildDXF2000(opt){
       case 'rect': case 'pl':
         entPrims(e).forEach(function(p){primToDxf(p,OW,lay,sty);}); break;
       case 'ell':{
-        var rx=e.rx,ry=e.ry,rot=e.rot||0;
-        if(ry>rx){var t=rx;rx=ry;ry=t;rot+=Math.PI/2;}
+        var rx=e.rx,ry=e.ry,rot=e.rot||0,p0=ellIsArc(e)?e.sp:0,p1=ellIsArc(e)?e.sp+ellSpan(e):Math.PI*2;
+        if(ry>rx){var t=rx;rx=ry;ry=t;rot+=Math.PI/2;p0-=Math.PI/2;p1-=Math.PI/2;}
         ent('ELLIPSE',OW,lay,'AcDbEllipse',sty);
         g(10,n(e.cx));g(20,n(e.cy));g(30,'0.0');g(11,n(rx*Math.cos(rot)));g(21,n(rx*Math.sin(rot)));g(31,'0.0');
-        g(40,n(rx>0?ry/rx:1));g(41,'0.0');g(42,n(Math.PI*2));
+        g(40,n(rx>0?ry/rx:1));g(41,n(p0));g(42,n(p1));
       } break;
       case 'spline':{
         // Catmull-Rom (como desenhado no EduCAD) convertida exatamente em B-spline cúbica

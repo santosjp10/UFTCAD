@@ -555,7 +555,7 @@ function onCmdKey(e){
     'AULA':'aula','EXERCICIOS':'aula','EXERCÍCIOS':'aula',
     'PO':'point','POINT':'point','PONTO':'point','PONTOS':'pontos','IMPORTARPONTOS':'pontos','COORDENADAS':'pontos','PTS':'pontos',
     'SCRIPT':'script','SCR':'script','GRAVARSCRIPT':'scrrec','ACTRECORD':'scrrec',
-    'POLIGONAL':'poligonal','POLIG':'poligonal','TRAVERSE':'poligonal','PLANTA':'planta','SOBRE':'sobre','CREDITOS':'sobre','CRÉDITOS':'sobre','AUTORIA':'sobre','LICENCA':'sobre','LICENÇA':'sobre','ABOUT':'sobre','MEMORIAL':'memorial','MEMORIALDESCRITIVO':'memorial','PLANTATOPO':'planta','PLANTATOPOGRAFICA':'planta',
+    'POLIGONAL':'poligonal','POLIG':'poligonal','TRAVERSE':'poligonal','PLANTA':'planta','DIV':'divide','DIVIDE':'divide','DIVIDIR':'divide','ME':'measure','MEASURE':'measure','MEDIR':'measure','ISOCIRCULO':'isocirc','ISOCIRCLE':'isocirc','SOBRE':'sobre','CREDITOS':'sobre','CRÉDITOS':'sobre','AUTORIA':'sobre','LICENCA':'sobre','LICENÇA':'sobre','ABOUT':'sobre','MEMORIAL':'memorial','MEMORIALDESCRITIVO':'memorial','PLANTATOPO':'planta','PLANTATOPOGRAFICA':'planta',
     'ST':'style','STYLE':'style','ESTILO':'style','FONTE':'style',
     'CLOSE':'docclose','FECHAR':'docclose','CLOSEALL':'docclall','FECHARTODOS':'docclall','COPYCLIP':'copyclip','COPYBASE':'copybase','PASTECLIP':'pasteclip',
     'MAPA':'geo','GEO':'geo','GEOMAP':'geo','GEOGRAPHICLOCATION':'geo',
@@ -612,6 +612,8 @@ function onCmdKey(e){
     case 'style':styleOpen();break;
     case 'poligonal':poOpen();break;
     case 'planta':plOpen();break;
+    case 'divide':case 'measure':setTool(act);break;
+    case 'isocirc':ELL_SPLIT.run('iso',true);break;
     case 'sobre':showAbout();break;
     case 'memorial':mdOpen();break;
     case 'scrrec':scrRecToggle();break;
@@ -658,11 +660,11 @@ function onCmdKey(e){
     case 'open':openDoc();break;
     case 'ly':showAddLayer();break;
     case 'help':
-      log('═══ COMANDOS EduCAD v8.26 — digite e confirme com Enter ou Espaço ═══','inf');
+      log('═══ COMANDOS EduCAD v8.27 — digite e confirme com Enter ou Espaço ═══','inf');
       log('DESENHO: L=Linha  PL=Polilinha  REC=Retângulo  C=Círculo  A=Arco  EL=Elipse  POL=Polígono  SPL=Spline  H=Hachura','inf');
       log('PONTOS: PO=Ponto  PONTOS=Importar tabela de coordenadas (Excel/CSV)  |  durante PL/L/SPL, cole uma lista de coordenadas na linha de comando','inf');
       log('SCRIPTS: SCRIPT=Executar/editar .scr  GRAVARSCRIPT=Gravar  #SET #FOR #REPEAT #IF #END {expressão}  |  sem janela: -LAYER  -TEXT  -POLYGON  ZOOM E  |  variáveis: OSMODE ORTHOMODE CLAYER TEXTSIZE HPNAME HPSCALE HPANG','inf');
-      log('TOPOGRAFIA: POLIGONAL=Cálculo de poligonal (caderneta, erros, compensação, área)  |  PLANTA=Planta topográfica GNSS no layout (quadrícula, quadro, notas, carimbo)  |  MEMORIAL=Memorial descritivo do perímetro (Word, texto, folha no layout)  |  @dist<AZ96d56\'30" (azimute)  @dist<N45d30\'E (rumo)','inf');
+      log('TOPOGRAFIA: POLIGONAL=Cálculo de poligonal (caderneta, erros, compensação, área)  |  PLANTA=Planta topográfica GNSS no layout (quadrícula, quadro, notas, carimbo)  |  MEMORIAL=Memorial descritivo do perímetro (Word, texto, folha no layout)  |  DIV=Dividir objeto em partes iguais  |  ME=Medir (marcas a cada intervalo, ex.: estacas)  |  ISOCIRCULO=Círculo isométrico  |  @dist<AZ96d56\'30" (azimute)  @dist<N45d30\'E (rumo)','inf');
       log('TEXTO: T ou MT=Texto múltiplo  DT=Texto de uma linha  ED=Editar texto  LE=Linha de chamada','inf');
       log('  ST ou ESTILO = fonte padrão dos textos (Arial, Times, ISOCPEUR, romans.shx…); a fonte de cada texto se escolhe no editor ou nas propriedades','inf');
       log('COTAS: DLI=Linear  DAL=Alinhada  DCO=Em série (contínua)  DBA=De base  DRA=Raio  DDI=Diâmetro  DAN=Angular  |  D ou DDIM=Estilos de cota','inf');

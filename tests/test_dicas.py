@@ -58,7 +58,7 @@ with sync_playwright() as p:
     if E("document.getElementById('ov-recover')&&document.getElementById('ov-recover').classList.contains('show')"): E("closeOv('ov-recover')")
     E(SPY)
     BTN=E("""Array.from(document.querySelectorAll('.rb,.tb-btn,.lc-btn,.tb-add,.tb-touch')).map((el,i)=>{el.setAttribute('data-ti',i);
-      return {i:i,title:el.title||'',cmd:el.getAttribute('data-cmd')||'',via:el.getAttribute('data-cmd-via')||'',onclick:el.getAttribute('onclick')||'',
+      return {i:i,id:el.id||'',title:el.title||'',cmd:el.getAttribute('data-cmd')||'',via:el.getAttribute('data-cmd-via')||'',onclick:el.getAttribute('onclick')||'',
         label:(el.textContent||'').trim().slice(0,24),paper:!!el.closest('#layoutPanel')};})""")
     ok('Botões encontrados na interface',len(BTN)>=50,len(BTN))
     # ── regra 1: todo comando citado numa dica é o comando declarado do botão
@@ -83,7 +83,9 @@ with sync_playwright() as p:
         if mm and mm.group(1) in tools_with_alias and not x['cmd']: nodecl.append(x['label'])
     ok('Todo botão de ferramenta com comando digitável mostra o comando',not nodecl,nodecl)
     # ── as quatro dicas corrigidas no R2
-    def find(onc): return next((x for x in BTN if x['onclick']==onc),None)
+    # v8.27: botões com seta ▾ (Arco, Círculo, Elipse, Ponto) não têm onclick; localiza-se pelo id
+    SPLIT={"setTool('ellipse')":'rb-ellipse'}
+    def find(onc): return next((x for x in BTN if x['onclick']==onc or (onc in SPLIT and x['id']==SPLIT[onc])),None)
     for onc,cmd in [("setTool('rectangle')",'REC'),("setTool('ellipse')",'EL'),("setTool('text')",'DT'),("setTool('select')",'SELECT'),("setTool('erase')",'E')]:
         x=find(onc); ok(f'Botão {onc} mostra {cmd}',x and x['cmd']==cmd and 'S/' not in x['title'],x and x['title'])
     # ── regra 4: clicar no botão = digitar o comando (mesmo estado final)

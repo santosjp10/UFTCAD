@@ -261,7 +261,7 @@ function bibSvg(ents,W,H){
       case 'line': o.push('<line x1="'+N(e.x1)+'" y1="'+N(-e.y1)+'" x2="'+N(e.x2)+'" y2="'+N(-e.y2)+'"/>'); break;
       case 'circ': o.push('<circle cx="'+N(e.cx)+'" cy="'+N(-e.cy)+'" r="'+N(e.r)+'"/>'); break;
       case 'arc': { var a0=e.sa,a1=e.ea; while(a1<=a0) a1+=2*Math.PI; var large=(a1-a0)>Math.PI?1:0; o.push('<path d="M'+N(e.cx+e.r*Math.cos(a0))+' '+N(-(e.cy+e.r*Math.sin(a0)))+'A'+N(e.r)+' '+N(e.r)+' 0 '+large+' 0 '+N(e.cx+e.r*Math.cos(a1))+' '+N(-(e.cy+e.r*Math.sin(a1)))+'"/>'); break; }
-      case 'ell': o.push('<ellipse cx="'+N(e.cx)+'" cy="'+N(-e.cy)+'" rx="'+N(e.rx)+'" ry="'+N(e.ry)+'" transform="rotate('+N(-(e.rot||0)*180/Math.PI)+' '+N(e.cx)+' '+N(-e.cy)+')"/>'); break;
+      case 'ell': if(ellIsArc(e)){ o.push('<polyline points="'+ellPoints(e,48).map(function(p){return N(p.x)+','+N(-p.y);}).join(' ')+'"/>'); break; } o.push('<ellipse cx="'+N(e.cx)+'" cy="'+N(-e.cy)+'" rx="'+N(e.rx)+'" ry="'+N(e.ry)+'" transform="rotate('+N(-(e.rot||0)*180/Math.PI)+' '+N(e.cx)+' '+N(-e.cy)+')"/>'); break;
       case 'pl': o.push('<polyline points="'+e.pts.map(function(p){return N(p.x)+','+N(-p.y);}).join(' ')+(e.closed&&e.pts.length&&(e.pts[0].x!==e.pts[e.pts.length-1].x||e.pts[0].y!==e.pts[e.pts.length-1].y)?' '+N(e.pts[0].x)+','+N(-e.pts[0].y):'')+'"/>'); break;
       case 'rect': o.push('<rect x="'+N(e.x)+'" y="'+N(-(e.y+e.h))+'" width="'+N(e.w)+'" height="'+N(e.h)+'"/>'); break;
       case 'hatch': if(e.loops) o.push('<path class="f" d="'+e.loops.map(function(L){ return 'M'+L.map(function(p){return N(p.x)+' '+N(-p.y);}).join('L')+'Z'; }).join('')+'"/>'); break;

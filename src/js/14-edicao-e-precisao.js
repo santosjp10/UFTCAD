@@ -98,6 +98,8 @@ function geomFields(e){
     case 'ell':
       F.push({l:'Centro X',k:'cx'},{l:'Centro Y',k:'cy'},{l:'Semieixo 1',k:'rx',pos:1},{l:'Semieixo 2',k:'ry',pos:1},
         {l:'Rotação (°)',v:(e.rot||0)*DEG,set:function(e,v){e.rot=v/DEG;}});
+      if(ellIsArc(e)){ var _P=ellPoints(e,720),_L=0; for(var _i=1;_i<_P.length;_i++) _L+=Math.hypot(_P[_i].x-_P[_i-1].x,_P[_i].y-_P[_i-1].y);
+        F.push({l:'Parâmetro inicial (°)',v:e.sp*DEG,set:function(e,v){e.sp=v/DEG;}},{l:'Parâmetro final (°)',v:e.ep*DEG,set:function(e,v){e.ep=v/DEG;}}); R('Comprimento',_L); break; }
       R('Área',Math.PI*e.rx*e.ry);break;
     case 'txt':
       F.push({l:'Conteúdo',k:'txt',str:1},{l:'Altura',k:'h',pos:1},{l:'Rotação (°)',v:(e.rot||0)*DEG,set:function(e,v){e.rot=v/DEG;}},{l:'Posição X',k:'x'},{l:'Posição Y',k:'y'});break;
@@ -178,7 +180,7 @@ function quadPts(e){
   var o=[];
   if(e.tp==='circ'){ for(var k=0;k<4;k++) o.push({x:e.cx+e.r*Math.cos(k*Math.PI/2),y:e.cy+e.r*Math.sin(k*Math.PI/2)}); }
   else if(e.tp==='arc'){ for(var k2=0;k2<4;k2++){var a=k2*Math.PI/2;if(arcHas(a,e.sa,e.ea))o.push({x:e.cx+e.r*Math.cos(a),y:e.cy+e.r*Math.sin(a)});} }
-  else if(e.tp==='ell'){ [0,Math.PI/2,Math.PI,1.5*Math.PI].forEach(function(t){o.push(ellPt(e,t));}); }
+  else if(e.tp==='ell'){ [0,Math.PI/2,Math.PI,1.5*Math.PI].forEach(function(t){ if(ellHasParam(e,t)) o.push(ellPt(e,t));}); }
   return o;
 }
 // Segmentos retos de uma entidade (para perpendicular e próximo)

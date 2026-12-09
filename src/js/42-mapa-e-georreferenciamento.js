@@ -240,7 +240,7 @@ function geoEntGeoms(e){ // → [{t:'Point'|'LineString'|'Polygon', c:[...] em d
     case 'line': return [{t:'LineString',c:[[e.x1,e.y1],[e.x2,e.y2]]}];
     case 'arc': return [{t:'LineString',c:geoRing(arcPts(e.cx,e.cy,e.r,e.sa,((e.ea-e.sa)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)||2*Math.PI,Math.PI/90))}];
     case 'circ': return [{t:'Polygon',c:[geoRing(arcPts(e.cx,e.cy,e.r,0,2*Math.PI,Math.PI/90),true)],p:{raio_m:+(e.r*geoF()).toFixed(3)}}];
-    case 'ell': return [{t:'Polygon',c:[geoRing(ellPoints(e,120),true)]}];
+    case 'ell': return ellIsArc(e)?[{t:'LineString',c:geoRing(ellPoints(e,90))}]:[{t:'Polygon',c:[geoRing(ellPoints(e,120),true)]}];
     case 'spline': return [{t:'LineString',c:geoRing(splinePoints(e,16))}];
     case 'rect': return [{t:'Polygon',c:[geoRing([P(e.x,e.y),P(e.x+e.w,e.y),P(e.x+e.w,e.y+e.h),P(e.x,e.y+e.h)],true)]}];
     case 'pl': { var pts=plHasArc(e)?plSample(e,32):e.pts.slice(); if(e.closed&&plIsDup(e)&&!plHasArc(e)) pts.pop(); if(pts.length<2) return [];

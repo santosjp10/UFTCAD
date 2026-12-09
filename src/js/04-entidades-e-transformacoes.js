@@ -75,7 +75,7 @@ function xformE(e,fn,info){
       var c=P(e.cx,e.cy);e.cx=c.x;e.cy=c.y;
       var rot=e.rot||0;
       if(info.kind==='rot') rot+=info.rad;
-      else if(info.kind==='mir') rot=2*info.axisAng-rot;
+      else if(info.kind==='mir'){ rot=2*info.axisAng-rot; if(ellIsArc(e)){ var _s=e.sp; e.sp=-e.ep; e.ep=-_s; } }
       else {e.rx*=info.f;e.ry*=info.f;}
       e.rot=rot;
     }break;

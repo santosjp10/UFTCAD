@@ -1,5 +1,41 @@
 # Changelog
 
+## v8.27 — Elipse e Ponto com métodos (Lote 1)
+
+### Elipse ▾ (como no AutoCAD e no ZWCAD)
+- **Centro:** o comando `EL` de sempre.
+- **Eixo, Fim:** as duas pontas de um eixo e a distância até o outro eixo.
+- **Arco elíptico (novo):** a elipse pelas pontas de um eixo, ou por [Centro]. Depois, o ângulo inicial e o final, ou o ângulo [Incluído]. Os ângulos contam a partir da primeira ponta do eixo.
+- **Isocírculo (novo):** círculo em perspectiva isométrica. Basta clicar o centro e o raio, ou dar o [Diâmetro]. [Plano] alterna Superior, Esquerdo e Direito. O resultado tem semieixos r·√1,5 e r·√0,5, eixo maior a 0°, 120° ou 60°, e passa pelos pontos a r sobre os eixos isométricos.
+- `EL` digitado aceita `A` (arco), `E` (eixo, fim) e `I` (isocírculo). `ISOCIRCULO` também funciona direto.
+
+### Arco elíptico em todo o aplicativo
+- A elipse ganha parâmetros de início e fim (`sp`, `ep`), o mesmo modelo do DXF.
+- **Funciona com o arco elíptico:**
+  - desenho na tela, clique e seleção;
+  - OSNAP, com as pontas e só os quadrantes dentro do arco;
+  - espelhar, girar e escalar;
+  - PDF, PNG, SVG e DXF R12, onde vira linha aberta;
+  - DXF 2000, com `ELLIPSE` e os parâmetros 41/42, inclusive quando o eixo menor é maior e o app converte;
+  - importação DXF, que traz o arco elíptico como elipse, e não mais como polilinha;
+  - GeoJSON e KML;
+  - miniaturas de blocos;
+  - painel Propriedades, que mostra comprimento e parâmetros.
+
+### Ponto ▾
+- **Múltiplos pontos:** o comando `PO` de sempre.
+- **Dividir** (`DIVIDE`/`DIV`, novo): divide um objeto em N partes iguais e marca pontos ou insere um [Bloco], alinhado ou não. Objetos fechados recebem N marcas a partir do início; abertos, N−1.
+- **Medir** (`MEASURE`/`ME`, novo): marca a cada intervalo a partir da ponta clicada, como estacas a cada 20 m. O intervalo pode ser digitado ou clicado por dois pontos. A opção [Bloco] também vale.
+- **Objetos aceitos:** linhas, arcos, círculos, elipses e arcos elípticos, polilinhas (inclusive com arcos), retângulos e splines.
+- Os pontos e blocos colocados se desfazem com um único Ctrl+Z.
+- Pré-visualização das marcas enquanto se digita o valor.
+- **Trava:** um intervalo que geraria mais de 500 marcas é recusado, com aviso. Por exemplo, "0,10" digitado numa linha de 100 vale 0,1.
+
+### Organização
+- Peça genérica de botão com seta e menu, que os próximos comandos vão usar. Abrir qualquer menu fecha os demais (Arco, Círculo, Elipse, Ponto).
+- O teste de dicas localiza pelo id os botões com seta, que não têm `onclick`.
+- Testes: `tests/test_elipse_ponto.py` (49). Total de **1521 testes**, todos passando.
+
 ## v8.26 — Métodos de construção do Círculo
 
 ### Botão Círculo com seta ▾ (como no AutoCAD e no ZWCAD)

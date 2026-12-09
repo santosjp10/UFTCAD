@@ -254,7 +254,7 @@ function dxfImport(text,merge){
         if(!o.txt) return null; break; }
       case 'ELLIPSE': { var cx=gn(E,10,0),cy=gn(E,20,0),mx=gn(E,11,1),my=gn(E,21,0),ra=gn(E,40,1),p0=gn(E,41,0),p1=gn(E,42,2*Math.PI),rx2=Math.hypot(mx,my);
         if(Math.abs(Math.abs(p1-p0)-2*Math.PI)<1e-6) o={tp:'ell',cx:cx,cy:cy,rx:rx2,ry:rx2*ra,rot:Math.atan2(my,mx)};
-        else { var tmpE={cx:cx,cy:cy,rx:rx2,ry:rx2*ra,rot:Math.atan2(my,mx)},sw=((p1-p0)%(2*Math.PI)+2*Math.PI)%(2*Math.PI),pp=[]; for(var k=0;k<=48;k++) pp.push(ellPt(tmpE,p0+sw*k/48)); o={tp:'pl',closed:false,pts:pp}; } break; }
+        else o={tp:'ell',cx:cx,cy:cy,rx:rx2,ry:rx2*ra,rot:Math.atan2(my,mx),sp:p0,ep:p1}; break; }
       case 'SPLINE': { var fit=[],ctl=[],kn=[],cur2=null,cur3=null; E.c.forEach(function(q){ if(q[0]===11){cur2={x:parseFloat(q[1]),y:0};fit.push(cur2);} else if(q[0]===21&&cur2) cur2.y=parseFloat(q[1]); else if(q[0]===10){cur3={x:parseFloat(q[1]),y:0};ctl.push(cur3);} else if(q[0]===20&&cur3) cur3.y=parseFloat(q[1]); else if(q[0]===40) kn.push(parseFloat(q[1])); });
         if(fit.length>=2){ o={tp:'spline',pts:fit}; break; }
         var deg=parseInt(g(E,71,'3'),10); if(ctl.length<2){ return null; }

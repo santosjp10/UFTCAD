@@ -79,7 +79,7 @@ function drawE(ctx,e,sel){
     case 'circ':{var c=w2s(e.cx,e.cy);ctx.beginPath();ctx.arc(c.x,c.y,e.r*sc,0,Math.PI*2);ctx.stroke();if(sel)drawH(ctx,c.x,c.y);break;}
     case 'arc':{var c=w2s(e.cx,e.cy);ctx.beginPath();ctx.arc(c.x,c.y,e.r*sc,-e.sa,-e.ea,true);ctx.stroke();if(sel)drawH(ctx,c.x,c.y);break;}
     case 'rect':{var a=w2s(e.x,e.y);ctx.beginPath();ctx.rect(a.x,a.y-e.h*sc,e.w*sc,e.h*sc);ctx.stroke();if(sel){drawH(ctx,a.x,a.y);drawH(ctx,a.x+e.w*sc,a.y);drawH(ctx,a.x,a.y-e.h*sc);drawH(ctx,a.x+e.w*sc,a.y-e.h*sc);}break;}
-    case 'ell':{var c=w2s(e.cx,e.cy);ctx.beginPath();ctx.ellipse(c.x,c.y,e.rx*sc,e.ry*sc,-(e.rot||0),0,Math.PI*2);ctx.stroke();if(sel)drawH(ctx,c.x,c.y);break;}
+    case 'ell':{var c=w2s(e.cx,e.cy);ctx.beginPath();if(ellIsArc(e))ctx.ellipse(c.x,c.y,e.rx*sc,e.ry*sc,-(e.rot||0),-e.sp,-(e.sp+ellSpan(e)),true);else ctx.ellipse(c.x,c.y,e.rx*sc,e.ry*sc,-(e.rot||0),0,Math.PI*2);ctx.stroke();if(sel)drawH(ctx,c.x,c.y);break;}
     case 'spline':{
       if(!e.pts||e.pts.length<2) break;
       ctx.beginPath();

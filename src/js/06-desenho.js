@@ -156,7 +156,7 @@ function drawE(ctx,e,sel){
       ctx.beginPath();ctx.rect(a.x,a.y-ph,pw,ph);ctx.stroke();
       break;
     }
-    case 'dim':case 'dimr':case 'dimd':case 'dima': drawDimEnt(ctx,e,sel); break;
+    case 'dim':case 'dimr':case 'dimd':case 'dima':case 'dimo': drawDimEnt(ctx,e,sel); break;
   }
   ctx.restore();
 }

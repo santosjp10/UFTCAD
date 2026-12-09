@@ -240,7 +240,7 @@ document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&SCR.runnin
 // ── 4. GRAVAÇÃO (GRAVARSCRIPT / ACTRECORD) ──────────────────────────────────
 var SCRREC={on:false,toks:[],inKey:0,pend:-1};
 var SCR_TOOLCMD={line:'LINE',polyline:'PLINE',rectangle:'RECTANG',circle:'CIRCLE',arc:'ARC',ellipse:'ELLIPSE',spline:'SPLINE',hatch:'HATCH',point:'POINT',
-  dim:'DIMLINEAR',dimali:'DIMALIGNED',dimr:'DIMRADIUS',dimd:'DIMDIAMETER',dima:'DIMANGULAR',dimcontinue:'DIMCONTINUE',dimbaseline:'DIMBASELINE',
+  dim:'DIMLINEAR',dimali:'DIMALIGNED',dimr:'DIMRADIUS',dimd:'DIMDIAMETER',dima:'DIMANGULAR',dimarc:'DIMARC',dimord:'DIMORDINATE',dimcontinue:'DIMCONTINUE',dimbaseline:'DIMBASELINE',
   move:'MOVE',copy:'COPY',rotate:'ROTATE',scale:'SCALE',mirror:'MIRROR',offset:'OFFSET',erase:'ERASE',trim:'TRIM',extend:'EXTEND',fillet:'FILLET',chamfer:'CHAMFER',
   stretch:'STRETCH',join:'JOIN',pedit:'PEDIT',break:'BREAK',explode:'EXPLODE',leader:'LEADER',text:'TEXT',dist:'DIST',area:'AREA'};
 function scrFmt(v){ var r=Math.round(v*1e4)/1e4; return String(Object.is(r,-0)?0:r); }

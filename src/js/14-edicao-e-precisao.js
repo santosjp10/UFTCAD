@@ -117,7 +117,7 @@ function geomFields(e){
     }break;
     case 'hatch':
       F.push({l:'Ângulo (°)',k:'ang'},{l:'Espaçamento',k:'sp',pos:1},{l:'Largura',k:'w',pos:1},{l:'Altura',k:'h',pos:1});break;
-    case 'dim':case 'dimr':case 'dimd':case 'dima':
+    case 'dim':case 'dimr':case 'dimd':case 'dima':case 'dimo':
       R('Medida',dimMeasure(e));
       F.push({l:'Estilo',sel:S.dimStyles.map(function(s){return s.name;}),v:e.dimStyle||S.dimCurrent,set:function(e,v){e.dimStyle=v;}});
       break;

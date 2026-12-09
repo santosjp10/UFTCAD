@@ -491,6 +491,7 @@ function stretchEnt(e,wins,dx,dy,whole){
     case 'txt': if(inWins({x:e.x,y:e.y},wins)) transl(e,dx,dy); break;
     case 'dim': normDimLegacy(e); mv(e,'x1','y1'); mv(e,'x2','y2'); mv(e,'px','py'); break;
     case 'dimr': case 'dimd': mv(e,'cx','cy'); mv(e,'ex','ey'); break;
+    case 'dimo': mv(e,'fx','fy'); mv(e,'qx','qy'); break;
     case 'dima': mv(e,'vx','vy'); mv(e,'x1','y1'); mv(e,'x2','y2'); if(e.px!==undefined) mv(e,'px','py'); break;
   }
 }

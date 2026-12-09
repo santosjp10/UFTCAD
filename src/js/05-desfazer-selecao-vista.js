@@ -93,7 +93,7 @@ function bbox(e){
     case 'rect':case 'hatch': return{x:e.x,y:e.y,w:e.w,h:e.h};
     case 'ell': return ptsBox(ellPoints(e,36));
     case 'txt': return ptsBox(txtCorners(e));
-    case 'dim':case 'dimr':case 'dimd':case 'dima': return dimBox(e);
+    case 'dim':case 'dimr':case 'dimd':case 'dima':case 'dimo': return dimBox(e);
     case 'spline':case 'pl': if(!e.pts.length)return null;var mx=e.pts[0].x,my=e.pts[0].y,Mx=mx,My=my;for(var i=0;i<e.pts.length;i++){mx=Math.min(mx,e.pts[i].x);my=Math.min(my,e.pts[i].y);Mx=Math.max(Mx,e.pts[i].x);My=Math.max(My,e.pts[i].y);}return{x:mx,y:my,w:Mx-mx,h:My-my};
     default: return null;
   }

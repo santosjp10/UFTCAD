@@ -13,16 +13,16 @@
 <link rel="license" href="https://www.gnu.org/licenses/gpl-3.0.html">
 <link rel="author" href="https://github.com/santosjp10">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"EduCAD 2D","applicationCategory":"EducationalApplication","operatingSystem":"Web","author":{"@type":"Person","name":"Jacinto Pereira Santos","affiliation":{"@type":"CollegeOrUniversity","name":"Universidade Federal do Tocantins"}},"copyrightHolder":{"@type":"Person","name":"Jacinto Pereira Santos"},"copyrightYear":2026,"license":"https://www.gnu.org/licenses/gpl-3.0.html","url":"https://santosjp10.github.io/UFTCAD/","codeRepository":"https://github.com/santosjp10/UFTCAD","isAccessibleForFree":true}</script>
-<title>EduCAD 2D v8.28</title>
+<title>EduCAD 2D v8.29</title>
 <!-- v6.5: aplicativo instalável (PWA). Ignorado ao abrir o arquivo direto do disco. -->
-<link rel="manifest" href="manifest.webmanifest?v=8.28">
+<link rel="manifest" href="manifest.webmanifest?v=8.29">
 <meta name="theme-color" content="#0a0a1a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="icon" type="image/svg+xml" href="icons/favicon.svg?v=8.28">
-<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=8.28">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=8.28">
+<link rel="icon" type="image/svg+xml" href="icons/favicon.svg?v=8.29">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=8.29">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=8.29">
 <style>/* EduCAD 2D — Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT).
    Software livre: GPL-3.0-or-later, com termos adicionais de preservação de autoria (seção 7).
    Ver LICENSE e AUTORIA.md — https://github.com/santosjp10/UFTCAD */
@@ -734,6 +734,7 @@ body.clean #doctabs{display:none}
 .ss-ic{border-radius:12px;display:block;margin:0 auto 8px}
 /* v8.25 — botão Arco com seta e menu de métodos */
 .rb.rb-split{position:relative;padding-right:12px}
+.rb.rb-abs{display:none!important} /* v8.29: absorvido por um botão com seta ▾ */
 .rb-dd{position:absolute;right:0;top:0;bottom:0;width:11px;display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--t2);border-left:1px solid transparent;border-radius:0 3px 3px 0}
 .rb.rb-split:hover .rb-dd{border-left-color:var(--bdr)}
 .rb-dd:hover,.rb-dd.on{background:var(--bg2);color:var(--acc)}
@@ -791,7 +792,7 @@ body.touch .cad-menu .am-it{padding:9px 14px 9px 10px;font-size:13px}
 <div id="titlebar">
   <div class="logo"><img class="logo-ic" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMGYxNzMzIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDgwYzFjIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSI5NiIgZmlsbD0idXJsKCNiZykiLz4KICA8cGF0aCBkPSJNMTEwIDE5MCBMMjYyIDk2IEw0MTQgMTkwIEwzODYgMzcwIEwyMzYgNDI4IEw5OCAzMzAgWiIgZmlsbD0iIzNkZGM4NCIgZmlsbC1vcGFjaXR5PSIuMjUiIHN0cm9rZT0iIzE5YzNmZiIgc3Ryb2tlLXdpZHRoPSIzNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxnIGZpbGw9IiNmZmIwMjAiPjxjaXJjbGUgY3g9IjExMCIgY3k9IjE5MCIgcj0iMzQiLz48Y2lyY2xlIGN4PSIyNjIiIGN5PSI5NiIgcj0iMzQiLz48Y2lyY2xlIGN4PSI0MTQiIGN5PSIxOTAiIHI9IjM0Ii8+PGNpcmNsZSBjeD0iMzg2IiBjeT0iMzcwIiByPSIzNCIvPjxjaXJjbGUgY3g9IjIzNiIgY3k9IjQyOCIgcj0iMzQiLz48Y2lyY2xlIGN4PSI5OCIgY3k9IjMzMCIgcj0iMzQiLz48L2c+CiAgPHBhdGggZD0iTTI1NiAyMTQgVjMzMCIgc3Ryb2tlPSIjM2RkYzg0IiBzdHJva2Utd2lkdGg9IjI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNMjU2IDI3NiBDIDIxNCAyNzAsIDE5MiAyNDAsIDE5NCAyMDYgQyAyMzIgMjA4LCAyNTQgMjM0LCAyNTYgMjc2IFogTTI1NiAyNTQgQyAyOTYgMjQ4LCAzMjAgMjE4LCAzMjAgMTg0IEMgMjgwIDE4NiwgMjU4IDIxNCwgMjU2IDI1NCBaIiBmaWxsPSIjM2RkYzg0Ii8+Cjwvc3ZnPg==" alt="" width="18" height="18"><span>Edu<b>CAD</b> 2D</span></div>
   <div class="ftitle" id="ftitle">Sem título — EduCAD 2D v6</div>
-  <span style="font-size:9px;color:var(--t2);margin-right:4px;">v8.28 · Uso Educacional</span>
+  <span style="font-size:9px;color:var(--t2);margin-right:4px;">v8.29 · Uso Educacional</span>
   <button class="tb-btn" id="btn-install" onclick="appInstall()" title="Instalar o EduCAD como aplicativo (janela própria, sem abas nem barra de endereços) — INSTALAR" data-cmd="INSTALAR" style="display:none">⬇ Instalar</button>
   <button class="tb-btn" id="btn-clean" onclick="toggleCleanScreen()" title="Tela limpa: oculta faixa de opções e painéis — LIMPA (Ctrl+0)" data-cmd="LIMPA">▭ Tela limpa</button>
   <button class="tb-btn" id="btn-fs" onclick="toggleFullscreen()" title="Tela cheia — TELACHEIA" data-cmd="TELACHEIA">⛶ Tela cheia</button>
@@ -828,9 +829,9 @@ body.touch .cad-menu .am-it{padding:9px 14px 9px 10px;font-size:13px}
       <div class="rgbtns">
         <div class="rb" id="rb-select" onclick="setTool('select')" title="Selecionar — SELECT (Esc encerra o comando atual)" data-cmd="SELECT"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 0v20l5-5 3 7 2-1-3-7h7L4 0z"/></svg>Select</div>
         <div class="rb" id="rb-pan"    onclick="setTool('pan')"    title="Pan — P (ou arraste com o botão do meio / roda do mouse)" data-cmd="P"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3"/><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg>Pan</div>
-        <div class="rb" onclick="zoomFit()" title="Zoom extensão — ZE" data-cmd="ZE"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/><line x1="11" y1="8" x2="11" y2="14"/></svg>Zoom Fit</div>
-        <div class="rb" id="rb-zoomwin" onclick="zoomCmd('J')" title="Zoom janela — ZJ: clique dois cantos" data-cmd="ZJ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="6.5"/><line x1="15" y1="15" x2="21" y2="21"/><rect x="7" y="7.5" width="6" height="5" stroke-dasharray="2,1.2"/></svg>Janela</div>
-        <div class="rb" id="rb-zoomprev" onclick="zoomCmd('P')" title="Zoom anterior — ZP: volta à vista anterior" data-cmd="ZP"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="6.5"/><line x1="15" y1="15" x2="21" y2="21"/><path d="M12.5 8.5H8.5l1.8-1.8M8.5 8.5l1.8 1.8"/><path d="M8.5 8.5h3.5a1.8 1.8 0 010 3.6H9.5"/></svg>Anterior</div>
+        <div class="rb" id="rb-zoom" onclick="zoomFit()" title="Zoom extensão — ZE" data-cmd="ZE"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/><line x1="11" y1="8" x2="11" y2="14"/></svg>Zoom Fit</div>
+        <div class="rb rb-abs" id="rb-zoomwin" onclick="zoomCmd('J')" title="Zoom janela — ZJ: clique dois cantos" data-cmd="ZJ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="6.5"/><line x1="15" y1="15" x2="21" y2="21"/><rect x="7" y="7.5" width="6" height="5" stroke-dasharray="2,1.2"/></svg>Janela</div>
+        <div class="rb rb-abs" id="rb-zoomprev" onclick="zoomCmd('P')" title="Zoom anterior — ZP: volta à vista anterior" data-cmd="ZP"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="6.5"/><line x1="15" y1="15" x2="21" y2="21"/><path d="M12.5 8.5H8.5l1.8-1.8M8.5 8.5l1.8 1.8"/><path d="M8.5 8.5h3.5a1.8 1.8 0 010 3.6H9.5"/></svg>Anterior</div>
         <div class="rb" id="rb-geo" onclick="geoToggle()" title="Mapa base e georreferenciamento — MAPA: imagem de satélite, ruas, topográfico; SIRGAS 2000/UTM; GeoJSON e KML" data-cmd="MAPA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Mapa</div>
         <div class="rb" onclick="selAll()" title="Selecionar tudo (Ctrl+A)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2" stroke-dasharray="3,2"/></svg>Sel. Tudo</div>
         <div class="rb" onclick="setTool('dist')" title="Distância — DI" data-cmd="DI"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="9" x2="3" y2="15"/><line x1="21" y1="9" x2="21" y2="15"/></svg>Dist</div>
@@ -845,7 +846,7 @@ body.touch .cad-menu .am-it{padding:9px 14px 9px 10px;font-size:13px}
         <div class="rb" id="rb-circle"    onclick="setTool('circle')"    title="Círculo — clique: último método usado; seta ▾: centro e raio, centro e diâmetro, 2 pontos, 3 pontos, TTR, TTT — C" data-cmd="C"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/></svg>Círculo</div>
         <div class="rb" id="rb-arc"       onclick="setTool('arc')"       title="Arco — clique: último método usado; seta ▾: os 11 métodos de construção — A" data-cmd="A"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 20 Q12 2 21 20"/></svg>Arco</div>
         <div class="rb" id="rb-ellipse"   onclick="setTool('ellipse')"   title="Elipse — clique: último método usado; seta ▾: centro, eixo e fim, arco elíptico e isocírculo — EL" data-cmd="EL"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="12" cy="12" rx="9" ry="5"/></svg>Elipse</div>
-        <div class="rb" id="rb-text"      onclick="setTool('text')"      title="Texto de uma linha — DT (texto de várias linhas: T ou MT)" data-cmd="DT"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7V5h16v2M9 20h6M12 5v15"/></svg>Texto</div>
+        <div class="rb rb-abs" id="rb-text"      onclick="setTool('text')"      title="Texto de uma linha — DT (texto de várias linhas: T ou MT)" data-cmd="DT"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7V5h16v2M9 20h6M12 5v15"/></svg>Texto</div>
         <div class="rb" id="rb-polygon" onclick="startPolygon()" title="Polígono — POL" data-cmd="POL"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="12,2 20,8 17,20 7,20 4,8"/></svg>Polígono</div>
         <div class="rb" id="rb-point" onclick="setTool('point')" title="Ponto — clique: último método usado; seta ▾: múltiplos pontos, dividir e medir — PO" data-cmd="PO"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 8l8 8M16 8l-8 8"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>Ponto</div>
         <div class="rb" id="rb-pontos" onclick="ptOpen()" title="Importar pontos de uma tabela (Excel, CSV) — PONTOS" data-cmd="PONTOS"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="9" height="18" rx="1"/><path d="M2 8h9M2 13h9M6.5 3v18"/><polyline points="14,18 17,9 21,14"/><circle cx="14" cy="18" r="1.3" fill="currentColor"/><circle cx="17" cy="9" r="1.3" fill="currentColor"/><circle cx="21" cy="14" r="1.3" fill="currentColor"/></svg>Pontos XY</div>
@@ -861,9 +862,9 @@ body.touch .cad-menu .am-it{padding:9px 14px 9px 10px;font-size:13px}
         <div class="rb" id="rb-scale"  onclick="setTool('scale')"  title="Escalar — SC" data-cmd="SC"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="15,3 21,3 21,9"/><polyline points="9,21 3,21 3,15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>Escalar</div>
         <div class="rb" id="rb-offset" onclick="setTool('offset')" title="Offset — O" data-cmd="O"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="11" height="9" rx="1"/><rect x="10" y="10" width="11" height="9" rx="1" opacity=".6"/></svg>Offset</div>
         <div class="rb" id="rb-trim"   onclick="setTool('trim')"   title="Trim — TR (Shift+clique estende)" data-cmd="TR"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="4" y1="4" x2="20" y2="20" stroke-dasharray="4,3"/><line x1="4" y1="20" x2="20" y2="4"/><line x1="14" y1="14" x2="20" y2="20" stroke="var(--red)" stroke-width="2.5"/></svg>Trim</div>
-        <div class="rb" id="rb-extend" onclick="setTool('extend')" title="Extend — EX (Shift+clique apara)" data-cmd="EX"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="4" y1="12" x2="16" y2="12"/><polyline points="13,9 16,12 13,15"/><line x1="18" y1="5" x2="18" y2="19" stroke-dasharray="3,2"/></svg>Extend</div>
+        <div class="rb rb-abs" id="rb-extend" onclick="setTool('extend')" title="Extend — EX (Shift+clique apara)" data-cmd="EX"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="4" y1="12" x2="16" y2="12"/><polyline points="13,9 16,12 13,15"/><line x1="18" y1="5" x2="18" y2="19" stroke-dasharray="3,2"/></svg>Extend</div>
         <div class="rb" id="rb-fillet" onclick="setTool('fillet')" title="Fillet — F" data-cmd="F"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="3" y1="20" x2="3" y2="8"/><path d="M3 8 Q3 3 8 3"/><line x1="8" y1="3" x2="20" y2="3"/></svg>Fillet</div>
-        <div class="rb" id="rb-chamfer" onclick="setTool('chamfer')" title="Chamfer — CHA" data-cmd="CHA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="3" y1="20" x2="3" y2="8"/><line x1="3" y1="8" x2="8" y2="3"/><line x1="8" y1="3" x2="20" y2="3"/></svg>Chamfer</div>
+        <div class="rb rb-abs" id="rb-chamfer" onclick="setTool('chamfer')" title="Chamfer — CHA" data-cmd="CHA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="3" y1="20" x2="3" y2="8"/><line x1="3" y1="8" x2="8" y2="3"/><line x1="8" y1="3" x2="20" y2="3"/></svg>Chamfer</div>
         <div class="rb" id="rb-array"  onclick="showArrayDlg()"   title="Array — AR" data-cmd="AR"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="5" height="5" rx=".5"/><rect x="10" y="3" width="5" height="5" rx=".5"/><rect x="17" y="3" width="4" height="5" rx=".5"/><rect x="3" y="10" width="5" height="5" rx=".5"/><rect x="10" y="10" width="5" height="5" rx=".5"/><rect x="17" y="10" width="4" height="5" rx=".5"/></svg>Array</div>
         <div class="rb" id="rb-stretch" onclick="setTool('stretch')" title="Esticar — S (selecione com janela cruzando; só os vértices dentro dela se movem)" data-cmd="S"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="8" width="9" height="8" stroke-dasharray="2 2"/><path d="M12 8h7v8h-7"/><path d="M15 5l4 3-4 3"/></svg>Esticar</div>
         <div class="rb" id="rb-break" onclick="setTool('break')" title="Interromper — BR (@ = interromper num ponto)" data-cmd="BR"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="2" y1="12" x2="9" y2="12"/><line x1="15" y1="12" x2="22" y2="12"/><path d="M10 8l2 8M12 8l2 8"/></svg>Interromper</div>
@@ -875,12 +876,12 @@ body.touch .cad-menu .am-it{padding:9px 14px 9px 10px;font-size:13px}
     <div class="rg">
       <div class="rgbtns">
         <div class="rb" id="rb-dim"    onclick="setTool('dim')"    title="Cota linear — DLI" data-cmd="DLI"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><line x1="3" y1="19" x2="21" y2="19"/><line x1="3" y1="17" x2="3" y2="21"/><line x1="21" y1="17" x2="21" y2="21"/><line x1="8" y1="14" x2="8" y2="19"/><line x1="16" y1="14" x2="16" y2="19"/></svg>Linear</div>
-        <div class="rb" id="rb-dimali" onclick="setTool('dimali')" title="Cota alinhada — DAL" data-cmd="DAL"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><line x1="4" y1="20" x2="20" y2="8"/><line x1="3" y1="18" x2="5" y2="22"/><line x1="19" y1="6" x2="21" y2="10"/><line x1="8" y1="15" x2="10" y2="19"/><line x1="14" y1="10" x2="16" y2="14"/></svg>Alinhada</div>
+        <div class="rb rb-abs" id="rb-dimali" onclick="setTool('dimali')" title="Cota alinhada — DAL" data-cmd="DAL"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><line x1="4" y1="20" x2="20" y2="8"/><line x1="3" y1="18" x2="5" y2="22"/><line x1="19" y1="6" x2="21" y2="10"/><line x1="8" y1="15" x2="10" y2="19"/><line x1="14" y1="10" x2="16" y2="14"/></svg>Alinhada</div>
                 <div class="rb" id="rb-dimcont" onclick="setTool('dimcontinue')" title="Cota em série (contínua) — DCO: continua da última cota linear" data-cmd="DCO"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 15h18M3 11v8M10 11v8M17 11v8"/><path d="M3 15l2-1v2zM10 15l-2-1v2zM10 15l2-1v2zM17 15l-2-1v2z" fill="currentColor"/></svg>Contínua</div>
         <div class="rb" id="rb-dimbase" onclick="setTool('dimbaseline')" title="Cota de base — DBA: todas a partir da mesma linha de extensão" data-cmd="DBA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6v15M4 18h8M4 12h15M12 15v6M19 9v12"/></svg>De base</div>
-        <div class="rb" id="rb-dimr" onclick="setTool('dimr')" title="Cota de raio — DRA" data-cmd="DRA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="13" r="7"/><line x1="12" y1="13" x2="17" y2="8"/><text x="14" y="8" font-size="5" fill="currentColor">R</text></svg>Raio</div>
-        <div class="rb" id="rb-dimd" onclick="setTool('dimd')" title="Cota de diâmetro — DDI" data-cmd="DDI"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="8"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Diâm.</div>
-        <div class="rb" id="rb-dima" onclick="setTool('dima')" title="Cota angular — DAN" data-cmd="DAN"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><line x1="5" y1="19" x2="19" y2="19"/><line x1="5" y1="19" x2="14" y2="6"/><path d="M11 19 A7 7 0 0 0 14 13"/></svg>Ângulo</div>
+        <div class="rb rb-abs" id="rb-dimr" onclick="setTool('dimr')" title="Cota de raio — DRA" data-cmd="DRA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="13" r="7"/><line x1="12" y1="13" x2="17" y2="8"/><text x="14" y="8" font-size="5" fill="currentColor">R</text></svg>Raio</div>
+        <div class="rb rb-abs" id="rb-dimd" onclick="setTool('dimd')" title="Cota de diâmetro — DDI" data-cmd="DDI"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="8"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Diâm.</div>
+        <div class="rb rb-abs" id="rb-dima" onclick="setTool('dima')" title="Cota angular — DAN" data-cmd="DAN"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><line x1="5" y1="19" x2="19" y2="19"/><line x1="5" y1="19" x2="14" y2="6"/><path d="M11 19 A7 7 0 0 0 14 13"/></svg>Ângulo</div>
         <div class="rb" onclick="showDimStyle()" title="Estilos de cota — D (DDIM)" data-cmd="D"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><line x1="3" y1="18" x2="21" y2="18"/><line x1="3" y1="16" x2="3" y2="20"/><line x1="21" y1="16" x2="21" y2="20"/><circle cx="12" cy="10" r="3"/><line x1="12" y1="3" x2="12" y2="7"/></svg>DimStyle</div>
       </div><div class="rglbl">Cotar</div>
     </div>
@@ -1144,7 +1145,7 @@ body.touch .cad-menu .am-it{padding:9px 14px 9px 10px;font-size:13px}
   <span>Camada: <span class="sv" id="slayer">0</span></span>
   <span class="ssep"></span>
   <span id="sortho" style="color:var(--t2)">ORTHO OFF</span>
-  <span style="margin-left:auto;color:var(--t2)">EduCAD 2D v8.28 · Software Educacional Livre · © J. P. Santos (UFT) · GPLv3 · HELP = comandos</span>
+  <span style="margin-left:auto;color:var(--t2)">EduCAD 2D v8.29 · Software Educacional Livre · © J. P. Santos (UFT) · GPLv3 · HELP = comandos</span>
 </div>
 
 <!-- MODALS -->
@@ -1552,7 +1553,7 @@ body.touch .cad-menu .am-it{padding:9px 14px 9px 10px;font-size:13px}
 <div class="ov" id="ov-about"><div class="modal" style="min-width:480px;max-width:640px;">
   <h3 style="display:flex;align-items:center;gap:8px;">
     <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMGYxNzMzIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDgwYzFjIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSI5NiIgZmlsbD0idXJsKCNiZykiLz4KICA8cGF0aCBkPSJNMTEwIDE5MCBMMjYyIDk2IEw0MTQgMTkwIEwzODYgMzcwIEwyMzYgNDI4IEw5OCAzMzAgWiIgZmlsbD0iIzNkZGM4NCIgZmlsbC1vcGFjaXR5PSIuMjUiIHN0cm9rZT0iIzE5YzNmZiIgc3Ryb2tlLXdpZHRoPSIzNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxnIGZpbGw9IiNmZmIwMjAiPjxjaXJjbGUgY3g9IjExMCIgY3k9IjE5MCIgcj0iMzQiLz48Y2lyY2xlIGN4PSIyNjIiIGN5PSI5NiIgcj0iMzQiLz48Y2lyY2xlIGN4PSI0MTQiIGN5PSIxOTAiIHI9IjM0Ii8+PGNpcmNsZSBjeD0iMzg2IiBjeT0iMzcwIiByPSIzNCIvPjxjaXJjbGUgY3g9IjIzNiIgY3k9IjQyOCIgcj0iMzQiLz48Y2lyY2xlIGN4PSI5OCIgY3k9IjMzMCIgcj0iMzQiLz48L2c+CiAgPHBhdGggZD0iTTI1NiAyMTQgVjMzMCIgc3Ryb2tlPSIjM2RkYzg0IiBzdHJva2Utd2lkdGg9IjI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNMjU2IDI3NiBDIDIxNCAyNzAsIDE5MiAyNDAsIDE5NCAyMDYgQyAyMzIgMjA4LCAyNTQgMjM0LCAyNTYgMjc2IFogTTI1NiAyNTQgQyAyOTYgMjQ4LCAzMjAgMjE4LCAzMjAgMTg0IEMgMjgwIDE4NiwgMjU4IDIxNCwgMjU2IDI1NCBaIiBmaWxsPSIjM2RkYzg0Ii8+Cjwvc3ZnPg==" alt="" width="26" height="26" style="border-radius:6px"><span style="font-size:18px;color:var(--acc)">Edu<b style="color:var(--acc)">CAD</b> 2D</span>
-    <span style="font-size:10px;color:var(--t2);font-weight:normal;">v8.28 — Software Educacional Livre</span>
+    <span style="font-size:10px;color:var(--t2);font-weight:normal;">v8.29 — Software Educacional Livre</span>
   </h3>
   <div style="padding:10px 16px 14px;display:flex;flex-direction:column;gap:10px;font-size:11px;line-height:1.6;max-height:72vh;overflow:auto;">
 
@@ -1787,7 +1788,7 @@ if(typeof document!=='undefined'&&document.fonts&&document.fonts.addEventListene
    Ver LICENSE e AUTORIA.md — https://github.com/santosjp10/UFTCAD */
 
 /* ═══════════════════════════════════════════════════════════
-   EduCAD 2D v8.28 — Software Educacional Livre (GPL-3.0-or-later)
+   EduCAD 2D v8.29 — Software Educacional Livre (GPL-3.0-or-later)
    Estado 100% global em objeto S (state)
    ═══════════════════════════════════════════════════════════ */
 
@@ -1861,7 +1862,7 @@ window.addEventListener('load', function() {
   }
   updLTSel();
   updDimStyleSel();
-  log('EduCAD 2D v8.28 — © 2026 Jacinto Pereira Santos (UFT) — Software Livre GPL-3.0-or-later','inf');
+  log('EduCAD 2D v8.29 — © 2026 Jacinto Pereira Santos (UFT) — Software Livre GPL-3.0-or-later','inf');
   log('Uso educacional | Não afiliado ao AutoCAD® ou qualquer software comercial','inf');
   log('Modo SELECT ativo. Clique para selecionar. HELP = lista de comandos.','inf');
   log('Novo desenho em branco. DDIM = estilos de cota  |  DEMO = desenho de exemplo','inf');
@@ -1916,7 +1917,7 @@ function hitEnt(e,wx,wy) {
     case 'ell':  var lp=ellLocal(e,wx,wy),nx=lp.x/e.rx,ny=lp.y/e.ry; return Math.abs(Math.sqrt(nx*nx+ny*ny)-1)*Math.min(e.rx,e.ry)<t&&ellHasParam(e,Math.atan2(ny,nx));
     case 'pl':case 'spline': for(var i=0;i<e.pts.length-1;i++) if(segD(wx,wy,e.pts[i].x,e.pts[i].y,e.pts[i+1].x,e.pts[i+1].y)<t) return true; if(e.tp==='pl'&&e.closed&&e.pts.length>2){ var a0=e.pts[e.pts.length-1],b0=e.pts[0]; if(segD(wx,wy,a0.x,a0.y,b0.x,b0.y)<t) return true; } return false; /* v8.26: lado de fechamento */
     case 'txt':  var lt=ellLocal({cx:e.x,cy:e.y,rot:e.rot},wx,wy); return lt.x>=-t&&lt.x<=String(e.txt).length*e.h*.6+t&&lt.y>=-t&&lt.y<=e.h+t;
-    case 'dim':case 'dimr':case 'dimd':case 'dima': return dimHit(e,wx,wy,t);
+    case 'dim':case 'dimr':case 'dimd':case 'dima':case 'dimo': return dimHit(e,wx,wy,t);
     case 'hatch':return wx>=e.x&&wx<=e.x+e.w&&wy>=e.y&&wy<=e.y+e.h;
     default: return false;
   }
@@ -2459,6 +2460,7 @@ function transl(e,dx,dy){
     case 'txt': e.x+=dx;e.y+=dy; break;
     case 'dim': e.x1+=dx;e.y1+=dy;e.x2+=dx;e.y2+=dy;if(e.px!==undefined){e.px+=dx;e.py+=dy;}else{e.off+=dy;}break;
     case 'dimr':case 'dimd': e.cx+=dx;e.cy+=dy;e.ex+=dx;e.ey+=dy; break;
+    case 'dimo': e.fx+=dx;e.fy+=dy;e.qx+=dx;e.qy+=dy; break;
     case 'dima': e.x1+=dx;e.y1+=dy;e.vx+=dx;e.vy+=dy;e.x2+=dx;e.y2+=dy;if(e.px!==undefined){e.px+=dx;e.py+=dy;} break;
   }
 }
@@ -2546,6 +2548,11 @@ function xformE(e,fn,info){
       if(info.kind==='mir'){var t2=a;a=b;b=t2;}
       e.x1=a.x;e.y1=a.y;e.vx=v.x;e.vy=v.y;e.x2=b.x;e.y2=b.y;
       if(e.px!==undefined){var pp=P(e.px,e.py);e.px=pp.x;e.py=pp.y;}
+    }break;
+    case 'dimo':{ /* v8.29: a coordenada é recalculada; giro de ~90° troca o eixo */
+      var f=P(e.fx,e.fy),q=P(e.qx,e.qy);e.fx=f.x;e.fy=f.y;e.qx=q.x;e.qy=q.y;
+      if(info.kind==='rot'&&Math.abs(Math.sin(info.rad))>0.7071) e.ax=e.ax==='y'?'x':'y';
+      if(info.kind==='mir'&&Math.abs(Math.sin(2*info.axisAng))>0.7071) e.ax=e.ax==='y'?'x':'y';
     }break;
   }
 }
@@ -2737,7 +2744,7 @@ function bbox(e){
     case 'rect':case 'hatch': return{x:e.x,y:e.y,w:e.w,h:e.h};
     case 'ell': return ptsBox(ellPoints(e,36));
     case 'txt': return ptsBox(txtCorners(e));
-    case 'dim':case 'dimr':case 'dimd':case 'dima': return dimBox(e);
+    case 'dim':case 'dimr':case 'dimd':case 'dima':case 'dimo': return dimBox(e);
     case 'spline':case 'pl': if(!e.pts.length)return null;var mx=e.pts[0].x,my=e.pts[0].y,Mx=mx,My=my;for(var i=0;i<e.pts.length;i++){mx=Math.min(mx,e.pts[i].x);my=Math.min(my,e.pts[i].y);Mx=Math.max(Mx,e.pts[i].x);My=Math.max(My,e.pts[i].y);}return{x:mx,y:my,w:Mx-mx,h:My-my};
     default: return null;
   }
@@ -2901,7 +2908,7 @@ function drawE(ctx,e,sel){
       ctx.beginPath();ctx.rect(a.x,a.y-ph,pw,ph);ctx.stroke();
       break;
     }
-    case 'dim':case 'dimr':case 'dimd':case 'dima': drawDimEnt(ctx,e,sel); break;
+    case 'dim':case 'dimr':case 'dimd':case 'dima':case 'dimo': drawDimEnt(ctx,e,sel); break;
   }
   ctx.restore();
 }
@@ -3987,7 +3994,7 @@ function onCmdKey(e){
     'PL':'polyline','POLYLINE':'polyline','PLINE':'polyline','RECTANGLE':'rectangle','SPL':'spline','SPLINE':'spline','H':'hatch','HATCH':'hatch',
     'D':'ddim','DIM':'dim','DLI':'dim','DIMLINEAR':'dim',
     'DAL':'dimali','DIMALIGNED':'dimali',
-    'DR':'dimr','DD':'dimd','DA':'dima','DRA':'dimr','DIMRADIUS':'dimr','DDI':'dimd','DIMDIAMETER':'dimd','DAN':'dima','DIMANGULAR':'dima',
+    'DR':'dimr','DD':'dimd','DA':'dima','DRA':'dimr','DIMRADIUS':'dimr','DDI':'dimd','DIMDIAMETER':'dimd','DAN':'dima','DIMANGULAR':'dima','DAR':'dimarc','DIMARC':'dimarc','DOR':'dimord','DIMORDINATE':'dimord','DCOORD':'dimord',
     'M':'move','MOVE':'move','CO':'copy','CP':'copy','COPY':'copy',
     'RO':'rotate','ROTATE':'rotate','SC':'scale','SCALE':'scale',
     'MI':'mirror','MIRROR':'mirror','O':'offset','OFFSET':'offset',
@@ -4017,7 +4024,7 @@ function onCmdKey(e){
     'DI':'dist','DIST':'dist','DISTANCE':'dist','AA':'area','AREA':'area',
     'P':'pan','PAN':'pan','S':'stretch','STRETCH':'stretch','SELECT':'select','J':'join','JOIN':'join','UNIR':'join','PE':'pedit','PEDIT':'pedit','BR':'break','BREAK':'break','INTERROMPER':'break',
     'U':'undo','UNDO':'undo','REDO':'redo',
-    'Z':'zoom','ZE':'zf','ZOOM':'zoom','ZJ':'zoomwin','ZW':'zoomwin','ZP':'zoomprev','ZA':'zoomall','ZO':'zoomobj',
+    'Z':'zoom','ZE':'zf','ZOOM':'zoom','ZJ':'zoomwin','ZW':'zoomwin','ZP':'zoomprev','ZA':'zoomall','ZO':'zoomobj','ZC':'zoomcen','ZS':'zoomscale',
     'DEL':'del','ERASE':'del',
     'ORTHO':'ortho','GRID':'grid','SNAP':'snap',
     'NEW':'new','SAVE':'save','OPEN':'open','SAVEAS':'save','SALVAR':'save','SALVARCOMO':'save','QSAVE':'qsave','EXPORTAR':'export',
@@ -4055,7 +4062,7 @@ function onCmdKey(e){
     case 'style':styleOpen();break;
     case 'poligonal':poOpen();break;
     case 'planta':plOpen();break;
-    case 'divide':case 'measure':case 'xline':case 'ray':setTool(act);break;
+    case 'divide':case 'measure':case 'xline':case 'ray':case 'dimarc':case 'dimord':setTool(act);break;
     case 'isocirc':ELL_SPLIT.run('iso',true);break;
     case 'sobre':showAbout();break;
     case 'memorial':mdOpen();break;
@@ -4094,6 +4101,8 @@ function onCmdKey(e){
     case 'zoomprev':zoomCmd('P');break;
     case 'zoomall':zoomCmd('T');break;
     case 'zoomobj':zoomCmd('O');break;
+    case 'zoomcen':zoomCmd('C');break;
+    case 'zoomscale':zoomCmd('S');break;
     case 'ortho':toggleMode('ortho');break;
     case 'grid':toggleMode('grid');break;
     case 'snap':toggleMode('snap');break;
@@ -4103,20 +4112,20 @@ function onCmdKey(e){
     case 'open':openDoc();break;
     case 'ly':showAddLayer();break;
     case 'help':
-      log('═══ COMANDOS EduCAD v8.28 — digite e confirme com Enter ou Espaço ═══','inf');
+      log('═══ COMANDOS EduCAD v8.29 — digite e confirme com Enter ou Espaço ═══','inf');
       log('DESENHO: L=Linha  PL=Polilinha  REC=Retângulo  C=Círculo  A=Arco  EL=Elipse  POL=Polígono  SPL=Spline  H=Hachura','inf');
       log('PONTOS: PO=Ponto  PONTOS=Importar tabela de coordenadas (Excel/CSV)  |  durante PL/L/SPL, cole uma lista de coordenadas na linha de comando','inf');
       log('SCRIPTS: SCRIPT=Executar/editar .scr  GRAVARSCRIPT=Gravar  #SET #FOR #REPEAT #IF #END {expressão}  |  sem janela: -LAYER  -TEXT  -POLYGON  ZOOM E  |  variáveis: OSMODE ORTHOMODE CLAYER TEXTSIZE HPNAME HPSCALE HPANG','inf');
       log('TOPOGRAFIA: POLIGONAL=Cálculo de poligonal (caderneta, erros, compensação, área)  |  PLANTA=Planta topográfica GNSS no layout (quadrícula, quadro, notas, carimbo)  |  MEMORIAL=Memorial descritivo do perímetro (Word, texto, folha no layout)  |  DIV=Dividir objeto em partes iguais  |  XL=Linha de construção (infinita)  |  RAY=Semirreta  |  ME=Medir (marcas a cada intervalo, ex.: estacas)  |  ISOCIRCULO=Círculo isométrico  |  @dist<AZ96d56\'30" (azimute)  @dist<N45d30\'E (rumo)','inf');
       log('TEXTO: T ou MT=Texto múltiplo  DT=Texto de uma linha  ED=Editar texto  LE=Linha de chamada','inf');
       log('  ST ou ESTILO = fonte padrão dos textos (Arial, Times, ISOCPEUR, romans.shx…); a fonte de cada texto se escolhe no editor ou nas propriedades','inf');
-      log('COTAS: DLI=Linear  DAL=Alinhada  DCO=Em série (contínua)  DBA=De base  DRA=Raio  DDI=Diâmetro  DAN=Angular  |  D ou DDIM=Estilos de cota','inf');
+      log('COTAS: DLI=Linear  DAL=Alinhada  DCO=Em série (contínua)  DBA=De base  DRA=Raio  DDI=Diâmetro  DAN=Angular  DAR=Comprimento de arco  DOR=Coordenada  |  D ou DDIM=Estilos de cota','inf');
       log('  Na cota linear ou alinhada, depois dos 2 pontos: clique a posição ou digite a distância da linha de cota ao 2º ponto (ex.: 10; H ou V fixam o sentido)','inf');
       log('MODIFICAR: E=Apagar  M=Mover  CO=Copiar  RO=Rotacionar  SC=Escalar  MI=Espelhar  O=Offset  AR=Array','inf');
       log('  TR=Trim  EX=Extend  F=Fillet  CHA=Chamfer  S=Stretch  BR=Break  J=Join  PE=Editar polilinha  X=Explodir','inf');
       log('BLOCOS: B=Criar bloco  I=Inserir bloco','inf');
       log('MEDIR: DI=Distância  AA=Área  |  NAVEGAR: P=Pan  R ou RE=Redesenhar','inf');
-      log('ZOOM: Z=Zoom [Tudo/Centro/Extensão/Anterior/Escala/Janela/Objeto, nX, 1/50XP]  ZE=Extensão  ZJ=Janela  ZP=Anterior  ZA=Tudo  ZO=Objeto  |  duplo clique no botão do meio = Extensão','inf');
+      log('ZOOM: Z=Zoom [Tudo/Centro/Extensão/Anterior/Escala/Janela/Objeto, nX, 1/50XP]  ZE=Extensão  ZJ=Janela  ZP=Anterior  ZA=Tudo  ZO=Objeto  ZC=Centro  ZS=Escala  |  duplo clique no botão do meio = Extensão','inf');
       log('LAYOUT: MV=Viewports  MS/PS=Entrar/sair da viewport  CARIMBO  LAYOUT=Novo layout  PAGESETUP ou PLOT  PDF','inf');
       log('ARQUIVO: NEW  OPEN  SAVE (nome, formato e pasta)  QSAVE/Ctrl+S (regrava)  EXPORT  DXFIN  IMPORTDXF  RECUPERAR  SAVETIME  LIMPARRECUPERACAO','inf');
       log('  NEW/Ctrl+N = Novo com modelo: Padrão, Mecânico, Arquitetônico ou Topográfico (e Meus modelos)','inf');
@@ -4488,7 +4497,7 @@ function delLayer(){if(S.curLy===0){log('Não é possível remover a camada 0.',
 function updStatus(){document.getElementById('scount').textContent=S.ents.length;var l=getLy(S.curLy);document.getElementById('slayer').textContent=l?l.nm:S.curLy;}
 
 // ── SAVE / LOAD / EXPORT ─────────────────────────────────────
-function buildDoc(){return {v:'8.28',annoScale:S.annoScale,layouts:layoutsForSave(),blocks:S.blocks,offDist:S.offDist,chamD1:S.chamD1,chamD2:S.chamD2,teMode:S.teMode,ts:new Date().toISOString(),ents:S.ents,layers:S.layers,vp:S.vp,dimStyles:S.dimStyles,dimCurrent:S.dimCurrent,filletR:S.filletR,filletTrim:S.filletTrim};}
+function buildDoc(){return {v:'8.29',annoScale:S.annoScale,layouts:layoutsForSave(),blocks:S.blocks,offDist:S.offDist,chamD1:S.chamD1,chamD2:S.chamD2,teMode:S.teMode,ts:new Date().toISOString(),ents:S.ents,layers:S.layers,vp:S.vp,dimStyles:S.dimStyles,dimCurrent:S.dimCurrent,filletR:S.filletR,filletTrim:S.filletTrim};}
 function saveDoc(){var d=buildDoc();downloadBlob(JSON.stringify(d,null,2),'application/json','educad.json');document.getElementById('ftitle').textContent='educad.json';S.dirty=false;log('Salvo.','ok');} // v8.9: passa por downloadBlob (janela Salvar como)
 // v6.1: validação mínima do JSON carregado
 var ENT_TYPES=['line','circ','arc','rect','ell','pl','spline','txt','hatch','dim','dimr','dimd','dima','mtext','insert','leader'];
@@ -4593,7 +4602,7 @@ function entPrims(e){
       else if(ht!=='zigzag'){ segs=hatchLines(r,e.ang||45,spc); }
       segs.forEach(function(g){o.push({k:'line',x1:g[0],y1:g[1],x2:g[2],y2:g[3],ld:(ht==='dashed'?'dashed':ht==='dotted'?'dotted':'solid')});});
     } break;
-    case 'dim':case 'dimr':case 'dimd':case 'dima':
+    case 'dim':case 'dimr':case 'dimd':case 'dima':case 'dimo':
       dimPrims(e).forEach(function(p){
         if(p.k==='box'){o.push({k:'poly',closed:true,pts:p.pts,role:p.role});}
         else o.push(p);
@@ -5088,7 +5097,7 @@ function buildDXF2000(opt){
       case 'mtext':{ ent('MTEXT',OW,lay,'AcDbMText',sty); g(10,n(e.x));g(20,n(e.y));g(30,'0.0');g(40,n(e.h));g(41,n(e.w||0));g(71,e.att||1);g(72,1);
         var mtx=dxfStrCP(String(e.txt||'').replace(/\n/g,'\\P')); while(mtx.length>250){ g(3,mtx.slice(0,250)); mtx=mtx.slice(250); } g(1,mtx); g(7,dxfStrCP(fontStyleName(e.font))); if(e.rot) g(50,n(e.rot)); } break;
       case 'leader':{ var lst=dimStyleOf(e); leaderPrims(e,lst).forEach(function(p){ primToDxf(p,OW,lay,dimPrimStyle(p,lst)); }); } break;
-      case 'dim':case 'dimr':case 'dimd':case 'dima':{
+      case 'dim':case 'dimr':case 'dimd':case 'dima':case 'dimo':{
         var st=dimStyleOf(e);
         if(!dimsNative||paper){ dimPrims(e,st).forEach(function(p){primToDxf(p,OW,lay,dimPrimStyle(p,st));}); break; }
         var D=dimBlk[dimIdx++],pr=dimPrims(e,st),tx=null;
@@ -5105,6 +5114,8 @@ function buildDXF2000(opt){
           var Pp={x:e.cx+dx/dl*rr,y:e.cy+dy/dl*rr};
           if(e.tp==='dimr'){type=4;defp={x:e.cx,y:e.cy};kind='radial';D.p15=Pp;D.lead=Math.max(0,dl-rr);}
           else {type=3;defp={x:2*e.cx-Pp.x,y:2*e.cy-Pp.y};kind='diam';D.p15=Pp;D.lead=Math.max(0,dl-rr);}
+        } else if(e.tp==='dimo'){
+          type=6+(e.ax!=='y'?64:0);kind='ord';defp={x:e.ox||0,y:e.oy||0}; // v8.29: cota de coordenada (64 = tipo X)
         } else {
           var G=dimAngGeom(e);
           type=5;kind='ang3';
@@ -5113,12 +5124,13 @@ function buildDXF2000(opt){
         ent('DIMENSION',OW,lay,'AcDbDimension',{col:st.col});
         g(2,D.name);g(3,DSN[DSH[e.dimStyle]?e.dimStyle:S.dimCurrent]||'Standard');
         g(10,n(defp.x));g(20,n(defp.y));g(30,'0.0');g(11,n(tm.x));g(21,n(tm.y));g(31,'0.0');
-        g(70,type+32+128);g(71,5);g(1,'<>');
+        g(70,type+32+128);g(71,5);g(1,e.arcLen?dxfStrCP('\u2312'+dimArcLenTxt(e,st).main):'<>'); /* v8.29: comprimento de arco = texto fixo */
         if(kind==='rotated'||kind==='aligned'){
           g(100,'AcDbAlignedDimension');g(13,n(e.x1));g(23,n(e.y1));g(33,'0.0');g(14,n(e.x2));g(24,n(e.y2));g(34,'0.0');
           if(kind==='rotated'){g(50,e.dimDir==='v'?'90.0':'0.0');g(100,'AcDbRotatedDimension');}
           else g(50,n(Math.atan2(e.y2-e.y1,e.x2-e.x1)*180/Math.PI)); // ângulo também na cota alinhada (leitores que medem pelo ângulo)
         } else if(kind==='radial'){g(100,'AcDbRadialDimension');g(15,n(D.p15.x));g(25,n(D.p15.y));g(35,'0.0');g(40,n(D.lead));}
+        else if(kind==='ord'){g(100,'AcDbOrdinateDimension');g(13,n(e.fx));g(23,n(e.fy));g(33,'0.0');g(14,n(e.qx));g(24,n(e.qy));g(34,'0.0');}
         else if(kind==='diam'){g(100,'AcDbDiametricDimension');g(15,n(D.p15.x));g(25,n(D.p15.y));g(35,'0.0');g(40,n(D.lead));}
         else {
           var G2=dimAngGeom(e),p1=(Math.abs(G2.sa-Math.atan2(e.y1-e.vy,e.x1-e.vx))<1e-9)?[e.x1,e.y1,e.x2,e.y2]:[e.x2,e.y2,e.x1,e.y1];
@@ -5245,7 +5257,7 @@ function loadDemo(){
     {id:'d5',tp:'line',  x1:0,y1:-55,x2:0,y2:55,  col:'#556688',lw:.35,ld:'center',ly:1},
     {id:'d6',tp:'dim',   x1:-60,y1:-40,x2:60,y2:-40,off:-58,val:'120.00',unit:'mm',col:'#f0c040',lw:.5,ld:'solid',ly:2},
     {id:'d7',tp:'dimr',  cx:0,cy:0,ex:28,ey:0,val:'28.00',unit:'mm',col:'#f0c040',lw:.5,ld:'solid',ly:2},
-    {id:'d8',tp:'txt',   x:-55,y:-68,txt:'EduCAD 2D v8.28 — HELP = comandos. Enter=fim e clique na área de desenho',h:7,col:'#556688',lw:.35,ld:'solid',ly:0},
+    {id:'d8',tp:'txt',   x:-55,y:-68,txt:'EduCAD 2D v8.29 — HELP = comandos. Enter=fim e clique na área de desenho',h:7,col:'#556688',lw:.35,ld:'solid',ly:0},
   ];
   resetHistory();S.dirty=false;syncIdCounter();zoomFit();updStatus();
 }
@@ -6574,7 +6586,7 @@ function dimPrims(e,stOverride){
     var tg1={x:Math.sin(sa),y:-Math.cos(sa)},tg2={x:-Math.sin(ea),y:Math.cos(ea)}; // para fora do arco
     dimArrow(o,t1.x,t1.y,inside?tg1.x:-tg1.x,inside?tg1.y:-tg1.y,st,ds);
     dimArrow(o,t2.x,t2.y,inside?tg2.x:-tg2.x,inside?tg2.y:-tg2.y,st,ds);
-    var ma=sa+G.sweep/2,T3={main:dimAngText(G.sweep*180/Math.PI,st),tolUp:null,tolLow:null,alt:null,basic:st.tolMethod==='basic'};
+    var ma=sa+G.sweep/2,T3=e.arcLen?dimArcLenTxt(e,st):{main:dimAngText(G.sweep*180/Math.PI,st),tolUp:null,tolLow:null,alt:null,basic:st.tolMethod==='basic'}; /* v8.29: comprimento de arco */
     var mx=v.x+R*Math.cos(ma),my=v.y+R*Math.sin(ma);
     if(st.txtAlign==='horizontal'){
       var Wt3=dimTextW(T3.main,H,st),k3=gap+Math.abs(Math.cos(ma))*Wt3/2+Math.abs(Math.sin(ma))*H/2;
@@ -7067,7 +7079,7 @@ function geomFields(e){
     }break;
     case 'hatch':
       F.push({l:'Ângulo (°)',k:'ang'},{l:'Espaçamento',k:'sp',pos:1},{l:'Largura',k:'w',pos:1},{l:'Altura',k:'h',pos:1});break;
-    case 'dim':case 'dimr':case 'dimd':case 'dima':
+    case 'dim':case 'dimr':case 'dimd':case 'dima':case 'dimo':
       R('Medida',dimMeasure(e));
       F.push({l:'Estilo',sel:S.dimStyles.map(function(s){return s.name;}),v:e.dimStyle||S.dimCurrent,set:function(e,v){e.dimStyle=v;}});
       break;
@@ -8985,6 +8997,7 @@ function stretchEnt(e,wins,dx,dy,whole){
     case 'txt': if(inWins({x:e.x,y:e.y},wins)) transl(e,dx,dy); break;
     case 'dim': normDimLegacy(e); mv(e,'x1','y1'); mv(e,'x2','y2'); mv(e,'px','py'); break;
     case 'dimr': case 'dimd': mv(e,'cx','cy'); mv(e,'ex','ey'); break;
+    case 'dimo': mv(e,'fx','fy'); mv(e,'qx','qy'); break;
     case 'dima': mv(e,'vx','vy'); mv(e,'x1','y1'); mv(e,'x2','y2'); if(e.px!==undefined) mv(e,'px','py'); break;
   }
 }
@@ -9070,7 +9083,7 @@ function geoSegs(e,depth){
     case 'mtext': return polySegs(mtCorners(e),true);
     case 'hatch': return e.loops?[].concat.apply([],e.loops.map(function(L){return polySegs(L,true);})):polySegs([{x:e.x,y:e.y},{x:e.x+e.w,y:e.y},{x:e.x+e.w,y:e.y+e.h},{x:e.x,y:e.y+e.h}],true);
     case 'insert': return depth>8?[]:[].concat.apply([],insertExpand(e,depth).map(function(c){return geoSegs(c,depth+1);}));
-    case 'leader': case 'dim': case 'dimr': case 'dimd': case 'dima': {
+    case 'leader': case 'dim': case 'dimr': case 'dimd': case 'dima': case 'dimo': {
       var P=e.tp==='leader'?leaderPrims(e):dimPrims(e),o=[];
       P.forEach(function(p){ if(p.k==='line') o.push([p.x1,p.y1,p.x2,p.y2]); else if(p.k==='text') o=o.concat(polySegs(txtCorners({x:p.x,y:p.y,h:p.h,rot:p.rot,txt:p.txt}),true)); else if(p.k==='arc') o=o.concat(polySegs(arcPts(p.cx,p.cy,p.r,p.sa,((p.ea-p.sa)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)),false)); });
       return o; }
@@ -10669,7 +10682,7 @@ function pdfAssemble(pages,title){
   objs[fontId+1]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
   objs[fontId+2]='<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman /Encoding /WinAnsiEncoding >>';
   function pstr(s){ return '('+String(s).replace(/[\\()]/g,'\\$&').replace(/[^\x20-\x7e]/g,function(c){var b=cp1252Byte(c.charCodeAt(0));return b===undefined?'?':String.fromCharCode(b);})+')'; }
-  objs[infoId]='<< /Title '+pstr(title||'EduCAD')+' /Creator (EduCAD 2D) /Producer (EduCAD 2D v8.28) /Author (Gerado com EduCAD 2D - software de Jacinto Pereira Santos, UFT)'+(typeof educadCredito==='function'?' /Subject '+pstr(educadCredito())+' /Keywords '+pstr('EduCAD 2D; GPL-3.0-or-later; build '+educadBuildCurto()):'')+' >>';
+  objs[infoId]='<< /Title '+pstr(title||'EduCAD')+' /Creator (EduCAD 2D) /Producer (EduCAD 2D v8.29) /Author (Gerado com EduCAD 2D - software de Jacinto Pereira Santos, UFT)'+(typeof educadCredito==='function'?' /Subject '+pstr(educadCredito())+' /Keywords '+pstr('EduCAD 2D; GPL-3.0-or-later; build '+educadBuildCurto()):'')+' >>';
   var s='%PDF-1.4\n%\xe2\xe3\xcf\xd3\n',off=[];
   for(var i=1;i<objs.length;i++){ off[i]=s.length; s+=i+' 0 obj\n'+objs[i]+'\nendobj\n'; }
   var xref=s.length; s+='xref\n0 '+objs.length+'\n0000000000 65535 f \n';
@@ -11955,7 +11968,7 @@ document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&SCR.runnin
 // ── 4. GRAVAÇÃO (GRAVARSCRIPT / ACTRECORD) ──────────────────────────────────
 var SCRREC={on:false,toks:[],inKey:0,pend:-1};
 var SCR_TOOLCMD={line:'LINE',polyline:'PLINE',rectangle:'RECTANG',circle:'CIRCLE',arc:'ARC',ellipse:'ELLIPSE',spline:'SPLINE',hatch:'HATCH',point:'POINT',
-  dim:'DIMLINEAR',dimali:'DIMALIGNED',dimr:'DIMRADIUS',dimd:'DIMDIAMETER',dima:'DIMANGULAR',dimcontinue:'DIMCONTINUE',dimbaseline:'DIMBASELINE',
+  dim:'DIMLINEAR',dimali:'DIMALIGNED',dimr:'DIMRADIUS',dimd:'DIMDIAMETER',dima:'DIMANGULAR',dimarc:'DIMARC',dimord:'DIMORDINATE',dimcontinue:'DIMCONTINUE',dimbaseline:'DIMBASELINE',
   move:'MOVE',copy:'COPY',rotate:'ROTATE',scale:'SCALE',mirror:'MIRROR',offset:'OFFSET',erase:'ERASE',trim:'TRIM',extend:'EXTEND',fillet:'FILLET',chamfer:'CHAMFER',
   stretch:'STRETCH',join:'JOIN',pedit:'PEDIT',break:'BREAK',explode:'EXPLODE',leader:'LEADER',text:'TEXT',dist:'DIST',area:'AREA'};
 function scrFmt(v){ var r=Math.round(v*1e4)/1e4; return String(Object.is(r,-0)?0:r); }
@@ -15300,7 +15313,7 @@ window.addEventListener('load',function(){
      GeoJSON e .json do desenho ("generator"), RTF (propriedades).
    • Comandos SOBRE / CREDITOS / AUTORIA / LICENCA.
    ═══════════════════════════════════════════════════════════════════ */
-var EDUCAD_BUILD='59c5eca97148d0b78ed35f3726f4648f4aaa2049b5fe4b26bd1bdd91a11fee2a';
+var EDUCAD_BUILD='48a4081996f1c525b1192853db84ef0c1f0838f625a7baaa0000dd3f91f869a7';
 var EDUCAD_AUT={app:'EduCAD 2D',autor:'Jacinto Pereira Santos',inst:'Universidade Federal do Tocantins (UFT), Câmpus de Gurupi – TO',ano:'2026',
   licenca:'GPL-3.0-or-later',repo:'https://github.com/santosjp10/UFTCAD',site:'https://santosjp10.github.io/UFTCAD/',email:'santosjp10@gmail.com'};
 function educadVersao(){ try{ var m=String(document.title).match(/v(\d+\.\d+)/); return m?m[1]:''; }catch(e){ return ''; } }
@@ -16363,6 +16376,215 @@ var REC_SPLIT=cadSplit({btn:'rb-rectangle',menu:'rec-menu',key:'educad-retangulo
     return ok.apply(this,arguments);
   };
 })();
+/* EduCAD 2D — Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT).
+   Software livre: GPL-3.0-or-later, com termos adicionais de preservação de autoria (seção 7).
+   Ver LICENSE e AUTORIA.md — https://github.com/santosjp10/UFTCAD */
+/* ═══════════════════════════════════════════════════════════════════
+   v8.29 — COTAS NOVAS E MENUS AGRUPADOS (Lote 3, como no AutoCAD/ZWCAD)
+   • Cota de comprimento de arco (DIMARC/DAR): mede o comprimento r·θ de um
+     arco ou de um trecho em arco de polilinha; texto com o símbolo ⌒ sobre
+     o número. É uma cota angular com o marcador arcLen (acompanha o arco
+     ao mover, girar, espelhar e escalar).
+   • Cota de coordenada (DIMORDINATE/DOR): nova entidade 'dimo' — mostra a
+     coordenada X ou Y de um ponto em relação à origem (0,0 ou a origem
+     escolhida com a opção Origem). Linha de chamada com dobra; DXF 2000
+     como DIMENSION de coordenada (tipo 6).
+   • Botões com seta ▾: Cotas (Linear, Alinhada, Angular, Comprimento de
+     arco, Raio, Diâmetro, Coordenada), Trim/Extend, Fillet/Chamfer, Texto
+     (múltiplo e de uma linha), Array (Retangular, Polar, Caminho) e Zoom
+     (Extensão, Janela, Anterior, Tudo, Objeto, Centro, Escala). Os botões
+     absorvidos continuam na página, ocultos, para os atalhos antigos.
+   ═══════════════════════════════════════════════════════════════════ */
+if(DIM_TYPES.indexOf('dimo')<0) DIM_TYPES.push('dimo');
+if(ENT_TYPES.indexOf('dimo')<0) ENT_TYPES.push('dimo');
+if(BOUNDARY_SKIP.indexOf('dimo')<0) BOUNDARY_SKIP.push('dimo');
+TP_NAMES.dimo='Cota de coordenada';
+
+// ── COMPRIMENTO DE ARCO ─────────────────────────────────────────────────
+function dimArcR(e){ return Math.hypot(e.x1-e.vx,e.y1-e.vy); }
+function dimArcLenVal(e){ return dimArcR(e)*dimAngGeom(e).sweep; }
+function dimArcLenTxt(e,st){ return dimLinearText(dimArcLenVal(e),st); }
+// símbolo ⌒ desenhado (arco) sobre o texto: não depende da fonte (tela, PDF, DXF)
+function dimArcSymbol(o,st){
+  for(var i=0;i<o.length;i++){ var t=o[i]; if(t.k!=='text'||!t.txt) continue;
+    var h=t.h,r=t.rot||0,c=Math.cos(r),s=Math.sin(r),nx=-s,ny=c,wm=dimTextW(t.txt,h,st);
+    var ch=Math.max(0.9*h,0.85*wm),sag=0.22*h,R=(ch*ch/4+sag*sag)/(2*sag),hb=1.2*h;
+    var cx=t.x+nx*(hb+sag-R),cy=t.y+ny*(hb+sag-R),half=Math.asin(Math.min(1,ch/2/R));
+    o.push({k:'arc',role:'dim',cx:cx,cy:cy,r:R,sa:r+Math.PI/2-half,ea:r+Math.PI/2+half,sym:1});
+    return; }
+}
+
+// ── COORDENADA ──────────────────────────────────────────────────────────
+// e: {tp:'dimo', fx,fy (ponto do elemento), qx,qy (fim da chamada), ax:'x'|'y', ox,oy (origem)}
+function dimoVal(e){ return e.ax==='y'?e.fy-(e.oy||0):e.fx-(e.ox||0); }
+function dimoPrims(e,st){
+  var ds=st.annot?1/annoK():(st.dimscale||1),o=[],asz=st.arrowSize*ds,gap=st.txtGap*ds,H=st.txtH*ds,exo=st.extOrigin*ds;
+  var X=e.ax!=='y',along=X?e.qy-e.fy:e.qx-e.fx,off=X?e.qx-e.fx:e.qy-e.fy,d=along>=0?1:-1,Lg=Math.abs(along);
+  function P(a,b){ return X?{x:e.fx+b,y:e.fy+a}:{x:e.fx+a,y:e.fy+b}; }
+  var a0=d*Math.min(exo,Lg),pts;
+  if(Math.abs(off)<1e-9) pts=[P(a0,0),P(along,0)];
+  else { var j=Math.min(asz>0?asz:H,Lg/3),k1=along-d*2*j,k2=along-d*j; if(d*(k1-a0)<0) k1=a0; pts=[P(a0,0),P(k1,0),P(k2,off),P(along,off)]; }
+  for(var i=1;i<pts.length;i++) if(Math.hypot(pts[i].x-pts[i-1].x,pts[i].y-pts[i-1].y)>1e-9) o.push({k:'line',role:'ext',x1:pts[i-1].x,y1:pts[i-1].y,x2:pts[i].x,y2:pts[i].y});
+  var T=dimLinearText(dimoVal(e),st),W=dimTextW(T.main,H,st),end=pts[pts.length-1],hor=st.txtAlign==='horizontal';
+  if(X&&!hor) dimTextBlock(o,end.x,end.y+d*(gap+W/2),Math.PI/2,T,st,ds,'mid');
+  else if(X) dimTextBlock(o,end.x,end.y+d*(gap+H/2),0,T,st,ds,'mid');
+  else dimTextBlock(o,end.x+d*(gap+W/2),end.y,0,T,st,ds,'mid');
+  return o;
+}
+(function(){
+  var dp=dimPrims; dimPrims=function(e,stO){
+    if(e&&e.tp==='dimo') return dimoPrims(e,stO||dimStyleOf(e));
+    var o=dp.apply(this,arguments);
+    if(e&&e.tp==='dima'&&e.arcLen) dimArcSymbol(o,stO||dimStyleOf(e));
+    return o; };
+  var dm=dimMeasure; dimMeasure=function(e){
+    if(e&&e.tp==='dimo') return dimoVal(e);
+    if(e&&e.tp==='dima'&&e.arcLen) return dimArcLenVal(e);
+    return dm.apply(this,arguments); };
+  var gg=getGrips; getGrips=function(e){
+    if(e&&e.tp==='dimo') return [{x:e.fx,y:e.fy,key:'f'},{x:e.qx,y:e.qy,key:'q'}];
+    return gg.apply(this,arguments); };
+  var sg=stretchGrip; stretchGrip=function(e,key,base,pt){
+    if(e&&e.tp==='dimo'){ var dx=pt.x-base.x,dy=pt.y-base.y; if(key==='f'){ e.fx+=dx; e.fy+=dy; } else if(key==='q'){ e.qx+=dx; e.qy+=dy; } return; }
+    return sg.apply(this,arguments); };
+})();
+function dimoMake(f,l,ax,o){
+  var st=curDimStyle(),A=ax||(Math.abs(l.y-f.y)>=Math.abs(l.x-f.x)?'x':'y');
+  return {tp:'dimo',fx:f.x,fy:f.y,qx:l.x,qy:l.y,ax:A,ox:o?o.x:0,oy:o?o.y:0,col:st.col,dimStyle:S.dimCurrent,ly:2};
+}
+
+// ── DIMARC: escolher o arco ─────────────────────────────────────────────
+function dimArcPick(pt){
+  var t=8/S.vp.sc;
+  for(var i=S.ents.length-1;i>=0;i--){ var e=S.ents[i]; if(!ncEditable(e)) continue;
+    if(e.tp==='arc'&&Math.abs(Math.hypot(pt.x-e.cx,pt.y-e.cy)-e.r)<t&&arcHas(Math.atan2(pt.y-e.cy,pt.x-e.cx),e.sa,e.ea)) return {cx:e.cx,cy:e.cy,r:e.r,sa:e.sa,ea:e.ea,id:e.id};
+    if(e.tp==='pl'&&e.pts&&e.pts.length>1){ var sg=plSegs(e);
+      for(var k=0;k<sg.length;k++){ var s=sg[k]; if(s.kind==='arc'&&Math.abs(Math.hypot(pt.x-s.cx,pt.y-s.cy)-s.r)<t&&arcHas(Math.atan2(pt.y-s.cy,pt.x-s.cx),s.sa,s.ea)) return {cx:s.cx,cy:s.cy,r:s.r,sa:s.sa,ea:s.ea,id:e.id}; } } }
+  return null;
+}
+function dimArcEnt(A,pt){
+  var TWO=Math.PI*2,sw=((A.ea-A.sa)%TWO+TWO)%TWO; if(sw<1e-9) sw=TWO;
+  var R=Math.max(1e-6,Math.hypot(pt.x-A.cx,pt.y-A.cy)),ma=A.sa+sw/2,st=curDimStyle();
+  return {tp:'dima',arcLen:true,vx:A.cx,vy:A.cy,x1:A.cx+A.r*Math.cos(A.sa),y1:A.cy+A.r*Math.sin(A.sa),x2:A.cx+A.r*Math.cos(A.ea),y2:A.cy+A.r*Math.sin(A.ea),
+    px:A.cx+R*Math.cos(ma),py:A.cy+R*Math.sin(ma),unit:'',col:st.col,dimStyle:S.dimCurrent,ly:2};
+}
+NC.dimarc={
+  init:function(ds){ ds.phase='obj'; ds.pts=[]; },
+  prompt:function(ds){ return ds.phase==='obj'?'DIMARC Selecione um arco ou um trecho em arco de polilinha:':'DIMARC Posição da linha de cota (clique):'; },
+  click:function(ds,pt){
+    if(ds.phase==='obj'){ var A=dimArcPick(pt); if(!A){ log('Clique sobre um arco (ou sobre um trecho em arco de uma polilinha).','er'); return; }
+      if(Math.abs(((A.ea-A.sa)%(2*Math.PI)+2*Math.PI)%(2*Math.PI))>Math.PI*2-1e-6){ log('Arco fechado: use a cota de raio ou de diâmetro.','er'); return; }
+      ds.A=A; ds.phase='pos'; ncPrompt(); renderAll(); return; }
+    if(ds.phase==='pos'){ var e=dimArcEnt(ds.A,pt); e.val=dimArcLenVal(e).toFixed(4); addE(e);
+      log('DIMARC: comprimento do arco = '+dimArcLenTxt(e,curDimStyle()).main+' (raio '+(+dimArcR(e).toFixed(4))+')','ok');
+      ds.A=null; ds.phase='obj'; ncPrompt(); renderAll(); } },
+  input:function(ds,u,raw){ if(u==='') return false; var p=ncPointFrom(raw,ds.A?{x:ds.A.cx,y:ds.A.cy}:null); if(!p) return false; this.click(ds,p); return true; },
+  preview:function(ctx,ds,hp){ if(ds.phase==='pos'&&ds.A&&hp) drawDimTemp(ctx,dimArcEnt(ds.A,hp)); }
+};
+
+// ── DIMORDINATE ─────────────────────────────────────────────────────────
+if(!S.dimoOrig) S.dimoOrig={x:0,y:0};
+NC.dimord={
+  init:function(ds){ ds.phase='f'; ds.pts=[]; ds.ax=null; },
+  prompt:function(ds){
+    var o=S.dimoOrig,os='('+(+o.x.toFixed(3))+'; '+(+o.y.toFixed(3))+')';
+    return {f:'DIMORDINATE Especifique o ponto do elemento ou [Origem] — origem atual '+os+':',
+      orig:'Novo ponto de origem das coordenadas (clique ou digite x,y; Enter volta a 0,0):',
+      q:'Ponto final da linha de chamada ou [Xdatum/Ydatum]'+(ds.ax?' — fixado: '+(ds.ax==='x'?'X':'Y'):'')+':'}[ds.phase]; },
+  click:function(ds,pt){ var p={x:pt.x,y:pt.y};
+    if(ds.phase==='orig'){ S.dimoOrig=p; log('DIMORDINATE: nova origem ('+(+p.x.toFixed(3))+'; '+(+p.y.toFixed(3))+').','ok'); ds.phase='f'; ncPrompt(); return; }
+    if(ds.phase==='f'){ ds.F=p; ds.pts=[p]; ds.phase='q'; ncPrompt(); renderAll(); return; }
+    if(ds.phase==='q'){ var e=dimoMake(ds.F,p,ds.ax,S.dimoOrig); e.val=dimoVal(e).toFixed(4); addE(e);
+      log('DIMORDINATE: '+(e.ax==='x'?'X':'Y')+' = '+dimLinearText(dimoVal(e),curDimStyle()).main,'ok');
+      ds.F=null; ds.ax=null; ds.pts=[]; ds.phase='f'; ncPrompt(); renderAll(); } },
+  input:function(ds,u,raw){ var U=cadTyped(raw);
+    if(ds.phase==='f'&&(U==='O'||U==='ORIGEM'||U==='ORIGIN')){ ds.phase='orig'; return true; }
+    if(ds.phase==='orig'&&u===''){ S.dimoOrig={x:0,y:0}; log('DIMORDINATE: origem em 0,0.','ok'); ds.phase='f'; return true; }
+    if(ds.phase==='q'&&(U==='X'||U==='XDATUM')){ ds.ax='x'; return true; }
+    if(ds.phase==='q'&&(U==='Y'||U==='YDATUM')){ ds.ax='y'; return true; }
+    if(u==='') return false;
+    var p=ncPointFrom(raw,ds.F||null); if(!p) return false; this.click(ds,p); return true; },
+  preview:function(ctx,ds,hp){ if(ds.phase==='q'&&ds.F&&hp) drawDimTemp(ctx,dimoMake(ds.F,hp,ds.ax,S.dimoOrig)); }
+};
+
+// ══ BOTÕES COM SETA ▾ ═══════════════════════════════════════════════════
+// ícones copiados dos botões absorvidos (antes que a seta troque o ícone do botão principal)
+var L3_ICON={};
+['rb-dim','rb-dimali','rb-dima','rb-dimr','rb-dimd','rb-trim','rb-extend','rb-fillet','rb-chamfer','rb-mtext','rb-text','rb-array','rb-zoom','rb-zoomwin','rb-zoomprev'].forEach(function(id){
+  var el=document.getElementById(id),sv=el&&el.querySelector('svg'); L3_ICON[id]=sv?sv.outerHTML:''; });
+function l3Svg(body){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">'+body+'</svg>'; }
+var L3_DRAW={
+  dimarc:l3Svg('<path d="M4 19 A10 10 0 0 1 20 19"/><path d="M7 13.5 A7.2 7.2 0 0 1 17 13.5" stroke="#ffb020" stroke-width="1.2"/><path d="M9 7.5 A4 4 0 0 1 15 7.5" stroke-width="1.1"/>'),
+  dimord:l3Svg('<path d="M4 20 H20 M4 20 V4" stroke-width="1"/><circle cx="9" cy="14" r="1.6" fill="#ffb020" stroke="none"/><path d="M9 12 V7 L11 5 V3" stroke="#ffb020" stroke-width="1.2"/><text x="17" y="9" font-size="7" text-anchor="middle" fill="currentColor" stroke="none">X</text>'),
+  ztudo:l3Svg('<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.3 15.3 L20 20"/><text x="10.5" y="13.2" font-size="7.5" text-anchor="middle" fill="currentColor" stroke="none">T</text>'),
+  zobj:l3Svg('<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.3 15.3 L20 20"/><rect x="7.5" y="8" width="6" height="5" stroke="#ffb020" stroke-width="1.1"/>'),
+  zcen:l3Svg('<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.3 15.3 L20 20"/><path d="M8 10.5 H13 M10.5 8 V13" stroke="#ffb020" stroke-width="1.2"/>'),
+  zesc:l3Svg('<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.3 15.3 L20 20"/><text x="10.5" y="13.2" font-size="7" text-anchor="middle" fill="currentColor" stroke="none">2x</text>'),
+  arpolar:l3Svg('<circle cx="12" cy="12" r="8" stroke-dasharray="2 2" stroke-width="1"/><rect x="10.5" y="2.5" width="3" height="3"/><rect x="18.5" y="10.5" width="3" height="3"/><rect x="10.5" y="18.5" width="3" height="3"/><rect x="2.5" y="10.5" width="3" height="3"/>'),
+  arpath:l3Svg('<path d="M3 18 C8 4 16 22 21 6" stroke-dasharray="2 2" stroke-width="1"/><rect x="2" y="15.5" width="3" height="3"/><rect x="9.5" y="10.5" width="3" height="3"/><rect x="18.5" y="5" width="3" height="3"/>')
+};
+function l3Icon(src){ return function(id){ var s=src[id]; return s.charAt(0)==='<'?s:(L3_DRAW[s]||L3_ICON[s]||''); }; }
+// a seta pode trocar o comando que o clique executa: o data-cmd e a dica acompanham
+function l3Cmds(M,cmds,lbls){ var s0=M.sync; M.sync=function(){ var c=cmds[M.last],b=document.getElementById(M.cfg.btn); if(c){ M.cfg.cmd=c; if(b) b.setAttribute('data-cmd',c); }
+    if(b&&lbls&&lbls[M.last]){ var tn=Array.prototype.filter.call(b.childNodes,function(n){ return n.nodeType===3&&n.data.trim(); }); if(tn.length) tn[tn.length-1].data=lbls[M.last]; }
+    return s0.apply(this,arguments); }; return M; }
+function l3Go(t){ if(S.ds&&S.tool!=='select') setTool('select'); setTool(t); }
+
+var DIM_SPLIT=l3Cmds(cadSplit({btn:'rb-dim',menu:'dim-menu',key:'educad-cota-tipo',def:'lin',title:'Cotas',cmd:'DLI',cabec:'tipo de cota',
+  resumo:'linear, alinhada, angular, comprimento de arco, raio, diâmetro e coordenada',
+  icon:l3Icon({lin:'rb-dim',ali:'rb-dimali',ang:'rb-dima',arc:'dimarc',rad:'rb-dimr',dia:'rb-dimd',ord:'dimord'}),
+  items:[{id:'lin',nm:'Linear',dica:'Distância horizontal ou vertical entre dois pontos.'},
+         {id:'ali',nm:'Alinhada',dica:'Distância real entre dois pontos, paralela a eles.'},
+         {id:'ang',nm:'Angular',dica:'Ângulo entre duas linhas (vértice e dois pontos).'},
+         {id:'arc',nm:'Comprimento de arco',dica:'Comprimento medido ao longo de um arco (símbolo ⌒).'},
+         {sep:1},
+         {id:'rad',nm:'Raio',dica:'Raio de um círculo ou arco (R).'},
+         {id:'dia',nm:'Diâmetro',dica:'Diâmetro de um círculo ou arco (⌀).'},
+         {sep:1},
+         {id:'ord',nm:'Coordenada',dica:'Coordenada X ou Y de um ponto em relação à origem (cota por coordenadas).'}],
+  run:function(id){ l3Go({lin:'dim',ali:'dimali',ang:'dima',arc:'dimarc',rad:'dimr',dia:'dimd',ord:'dimord'}[id]); }}),
+  {lin:'DLI',ali:'DAL',ang:'DAN',arc:'DAR',rad:'DRA',dia:'DDI',ord:'DOR'},
+  {lin:'Linear',ali:'Alinhada',ang:'Angular',arc:'Arco',rad:'Raio',dia:'Diâmetro',ord:'Coordenada'});
+
+var TRIM_SPLIT=l3Cmds(cadSplit({btn:'rb-trim',menu:'trim-menu',key:'educad-trim-tipo',def:'tr',title:'Aparar',cmd:'TR',cabec:'aparar ou estender',
+  resumo:'aparar ou estender até as arestas de corte (Shift+clique inverte)',icon:l3Icon({tr:'rb-trim',ex:'rb-extend'}),
+  items:[{id:'tr',nm:'Trim — aparar',dica:'Corta o trecho clicado até as arestas de corte. Shift+clique estende.'},
+         {id:'ex',nm:'Extend — estender',dica:'Prolonga o objeto até a próxima aresta. Shift+clique apara.'}],
+  run:function(id){ l3Go(id==='ex'?'extend':'trim'); }}),{tr:'TR',ex:'EX'},{tr:'Trim',ex:'Extend'});
+
+var FIL_SPLIT=l3Cmds(cadSplit({btn:'rb-fillet',menu:'fillet-menu',key:'educad-fillet-tipo',def:'f',title:'Concordância',cmd:'F',cabec:'canto arredondado ou chanfrado',
+  resumo:'fillet (arco de concordância) ou chamfer (chanfro)',icon:l3Icon({f:'rb-fillet',cha:'rb-chamfer'}),
+  items:[{id:'f',nm:'Fillet — concordância',dica:'Une duas linhas com um arco de raio dado (raio 0 = canto vivo).'},
+         {id:'cha',nm:'Chamfer — chanfro',dica:'Corta o canto com um segmento reto, por duas distâncias ou distância e ângulo.'}],
+  run:function(id){ l3Go(id==='cha'?'chamfer':'fillet'); }}),{f:'F',cha:'CHA'},{f:'Fillet',cha:'Chamfer'});
+
+var TXT_SPLIT=l3Cmds(cadSplit({btn:'rb-mtext',menu:'text-menu',key:'educad-texto-tipo',def:'mt',title:'Texto',cmd:'T',cabec:'tipo de texto',
+  resumo:'texto de várias linhas ou de uma linha',icon:l3Icon({mt:'rb-mtext',dt:'rb-text'}),
+  items:[{id:'mt',nm:'Texto múltiplo',dica:'Parágrafo com largura definida por dois cantos; abre o editor com formatação.'},
+         {id:'dt',nm:'Texto de uma linha',dica:'Clique o ponto, dê a altura e o ângulo e digite; cada linha é um objeto.'}],
+  run:function(id){ l3Go(id==='dt'?'text':'mtext'); }}),{mt:'T',dt:'DT'},{mt:'Texto M',dt:'Texto'});
+
+var ARR_SPLIT=cadSplit({btn:'rb-array',menu:'array-menu',key:'educad-array-tipo',def:'rect',title:'Array',cmd:'AR',cabec:'tipo de matriz (selecione os objetos antes)',
+  resumo:'retangular, polar ou ao longo de um caminho',icon:l3Icon({rect:'rb-array',polar:'arpolar',path:'arpath'}),
+  items:[{id:'rect',nm:'Retangular',dica:'Cópias em linhas e colunas.'},
+         {id:'polar',nm:'Polar',dica:'Cópias em volta de um centro (ângulo total e número de itens).'},
+         {id:'path',nm:'Caminho',dica:'Cópias distribuídas ao longo de uma linha, arco ou polilinha.'}],
+  run:function(id){ var r=document.querySelector('input[name="artype"][value="'+id+'"]'); if(r){ r.checked=true; arTypeChange(); } showArrayDlg(); }});
+
+var ZOOM_SPLIT=l3Cmds(cadSplit({btn:'rb-zoom',menu:'zoom-menu',key:'educad-zoom-tipo',def:'ext',title:'Zoom',cmd:'ZE',cabec:'opções de zoom',
+  resumo:'extensão, janela, anterior, tudo, objeto, centro e escala',
+  icon:l3Icon({ext:'rb-zoom',win:'rb-zoomwin',prev:'rb-zoomprev',all:'ztudo',obj:'zobj',cen:'zcen',esc:'zesc'}),
+  items:[{id:'ext',nm:'Extensão',dica:'Mostra todo o desenho, o maior possível.'},
+         {id:'win',nm:'Janela',dica:'Clique dois cantos da área a ampliar.'},
+         {id:'prev',nm:'Anterior',dica:'Volta à vista anterior.'},
+         {sep:1},
+         {id:'all',nm:'Tudo',dica:'Mostra o desenho e os limites da folha.'},
+         {id:'obj',nm:'Objeto',dica:'Selecione objetos: a vista se ajusta a eles.'},
+         {id:'cen',nm:'Centro',dica:'Clique o novo centro e dê a altura da vista.'},
+         {id:'esc',nm:'Escala',dica:'Fator de ampliação (ex.: 2x = o dobro; 0.5x = a metade).'}],
+  run:function(id){ if(id==='ext'){ zoomFit(); return; } zoomCmd({win:'J',prev:'P',all:'T',obj:'O',cen:'C',esc:'S'}[id]); }}),
+  {ext:'ZE',win:'ZJ',prev:'ZP',all:'ZA',obj:'ZO',cen:'ZC',esc:'ZS'},
+  {ext:'Zoom Fit',win:'Zoom Jan.',prev:'Zoom Ant.',all:'Zoom Tudo',obj:'Zoom Obj.',cen:'Zoom Centro',esc:'Zoom Esc.'});
 </script>
 </body>
 </html>

@@ -544,7 +544,7 @@ function onCmdKey(e){
     'PL':'polyline','POLYLINE':'polyline','PLINE':'polyline','RECTANGLE':'rectangle','SPL':'spline','SPLINE':'spline','H':'hatch','HATCH':'hatch',
     'D':'ddim','DIM':'dim','DLI':'dim','DIMLINEAR':'dim',
     'DAL':'dimali','DIMALIGNED':'dimali',
-    'DR':'dimr','DD':'dimd','DA':'dima','DRA':'dimr','DIMRADIUS':'dimr','DDI':'dimd','DIMDIAMETER':'dimd','DAN':'dima','DIMANGULAR':'dima',
+    'DR':'dimr','DD':'dimd','DA':'dima','DRA':'dimr','DIMRADIUS':'dimr','DDI':'dimd','DIMDIAMETER':'dimd','DAN':'dima','DIMANGULAR':'dima','DAR':'dimarc','DIMARC':'dimarc','DOR':'dimord','DIMORDINATE':'dimord','DCOORD':'dimord',
     'M':'move','MOVE':'move','CO':'copy','CP':'copy','COPY':'copy',
     'RO':'rotate','ROTATE':'rotate','SC':'scale','SCALE':'scale',
     'MI':'mirror','MIRROR':'mirror','O':'offset','OFFSET':'offset',
@@ -574,7 +574,7 @@ function onCmdKey(e){
     'DI':'dist','DIST':'dist','DISTANCE':'dist','AA':'area','AREA':'area',
     'P':'pan','PAN':'pan','S':'stretch','STRETCH':'stretch','SELECT':'select','J':'join','JOIN':'join','UNIR':'join','PE':'pedit','PEDIT':'pedit','BR':'break','BREAK':'break','INTERROMPER':'break',
     'U':'undo','UNDO':'undo','REDO':'redo',
-    'Z':'zoom','ZE':'zf','ZOOM':'zoom','ZJ':'zoomwin','ZW':'zoomwin','ZP':'zoomprev','ZA':'zoomall','ZO':'zoomobj',
+    'Z':'zoom','ZE':'zf','ZOOM':'zoom','ZJ':'zoomwin','ZW':'zoomwin','ZP':'zoomprev','ZA':'zoomall','ZO':'zoomobj','ZC':'zoomcen','ZS':'zoomscale',
     'DEL':'del','ERASE':'del',
     'ORTHO':'ortho','GRID':'grid','SNAP':'snap',
     'NEW':'new','SAVE':'save','OPEN':'open','SAVEAS':'save','SALVAR':'save','SALVARCOMO':'save','QSAVE':'qsave','EXPORTAR':'export',
@@ -612,7 +612,7 @@ function onCmdKey(e){
     case 'style':styleOpen();break;
     case 'poligonal':poOpen();break;
     case 'planta':plOpen();break;
-    case 'divide':case 'measure':case 'xline':case 'ray':setTool(act);break;
+    case 'divide':case 'measure':case 'xline':case 'ray':case 'dimarc':case 'dimord':setTool(act);break;
     case 'isocirc':ELL_SPLIT.run('iso',true);break;
     case 'sobre':showAbout();break;
     case 'memorial':mdOpen();break;
@@ -651,6 +651,8 @@ function onCmdKey(e){
     case 'zoomprev':zoomCmd('P');break;
     case 'zoomall':zoomCmd('T');break;
     case 'zoomobj':zoomCmd('O');break;
+    case 'zoomcen':zoomCmd('C');break;
+    case 'zoomscale':zoomCmd('S');break;
     case 'ortho':toggleMode('ortho');break;
     case 'grid':toggleMode('grid');break;
     case 'snap':toggleMode('snap');break;
@@ -660,20 +662,20 @@ function onCmdKey(e){
     case 'open':openDoc();break;
     case 'ly':showAddLayer();break;
     case 'help':
-      log('═══ COMANDOS EduCAD v8.28 — digite e confirme com Enter ou Espaço ═══','inf');
+      log('═══ COMANDOS EduCAD v8.29 — digite e confirme com Enter ou Espaço ═══','inf');
       log('DESENHO: L=Linha  PL=Polilinha  REC=Retângulo  C=Círculo  A=Arco  EL=Elipse  POL=Polígono  SPL=Spline  H=Hachura','inf');
       log('PONTOS: PO=Ponto  PONTOS=Importar tabela de coordenadas (Excel/CSV)  |  durante PL/L/SPL, cole uma lista de coordenadas na linha de comando','inf');
       log('SCRIPTS: SCRIPT=Executar/editar .scr  GRAVARSCRIPT=Gravar  #SET #FOR #REPEAT #IF #END {expressão}  |  sem janela: -LAYER  -TEXT  -POLYGON  ZOOM E  |  variáveis: OSMODE ORTHOMODE CLAYER TEXTSIZE HPNAME HPSCALE HPANG','inf');
       log('TOPOGRAFIA: POLIGONAL=Cálculo de poligonal (caderneta, erros, compensação, área)  |  PLANTA=Planta topográfica GNSS no layout (quadrícula, quadro, notas, carimbo)  |  MEMORIAL=Memorial descritivo do perímetro (Word, texto, folha no layout)  |  DIV=Dividir objeto em partes iguais  |  XL=Linha de construção (infinita)  |  RAY=Semirreta  |  ME=Medir (marcas a cada intervalo, ex.: estacas)  |  ISOCIRCULO=Círculo isométrico  |  @dist<AZ96d56\'30" (azimute)  @dist<N45d30\'E (rumo)','inf');
       log('TEXTO: T ou MT=Texto múltiplo  DT=Texto de uma linha  ED=Editar texto  LE=Linha de chamada','inf');
       log('  ST ou ESTILO = fonte padrão dos textos (Arial, Times, ISOCPEUR, romans.shx…); a fonte de cada texto se escolhe no editor ou nas propriedades','inf');
-      log('COTAS: DLI=Linear  DAL=Alinhada  DCO=Em série (contínua)  DBA=De base  DRA=Raio  DDI=Diâmetro  DAN=Angular  |  D ou DDIM=Estilos de cota','inf');
+      log('COTAS: DLI=Linear  DAL=Alinhada  DCO=Em série (contínua)  DBA=De base  DRA=Raio  DDI=Diâmetro  DAN=Angular  DAR=Comprimento de arco  DOR=Coordenada  |  D ou DDIM=Estilos de cota','inf');
       log('  Na cota linear ou alinhada, depois dos 2 pontos: clique a posição ou digite a distância da linha de cota ao 2º ponto (ex.: 10; H ou V fixam o sentido)','inf');
       log('MODIFICAR: E=Apagar  M=Mover  CO=Copiar  RO=Rotacionar  SC=Escalar  MI=Espelhar  O=Offset  AR=Array','inf');
       log('  TR=Trim  EX=Extend  F=Fillet  CHA=Chamfer  S=Stretch  BR=Break  J=Join  PE=Editar polilinha  X=Explodir','inf');
       log('BLOCOS: B=Criar bloco  I=Inserir bloco','inf');
       log('MEDIR: DI=Distância  AA=Área  |  NAVEGAR: P=Pan  R ou RE=Redesenhar','inf');
-      log('ZOOM: Z=Zoom [Tudo/Centro/Extensão/Anterior/Escala/Janela/Objeto, nX, 1/50XP]  ZE=Extensão  ZJ=Janela  ZP=Anterior  ZA=Tudo  ZO=Objeto  |  duplo clique no botão do meio = Extensão','inf');
+      log('ZOOM: Z=Zoom [Tudo/Centro/Extensão/Anterior/Escala/Janela/Objeto, nX, 1/50XP]  ZE=Extensão  ZJ=Janela  ZP=Anterior  ZA=Tudo  ZO=Objeto  ZC=Centro  ZS=Escala  |  duplo clique no botão do meio = Extensão','inf');
       log('LAYOUT: MV=Viewports  MS/PS=Entrar/sair da viewport  CARIMBO  LAYOUT=Novo layout  PAGESETUP ou PLOT  PDF','inf');
       log('ARQUIVO: NEW  OPEN  SAVE (nome, formato e pasta)  QSAVE/Ctrl+S (regrava)  EXPORT  DXFIN  IMPORTDXF  RECUPERAR  SAVETIME  LIMPARRECUPERACAO','inf');
       log('  NEW/Ctrl+N = Novo com modelo: Padrão, Mecânico, Arquitetônico ou Topográfico (e Meus modelos)','inf');

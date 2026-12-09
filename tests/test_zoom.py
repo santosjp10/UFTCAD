@@ -50,8 +50,8 @@ with sync_playwright() as p:
     reset(); E("()=>{S.vp={x:0,y:0,sc:9};renderAll();}"); pg.locator('#cw').dispatch_event('auxclick',{'button':1,'detail':2}); pg.wait_for_timeout(50)
     v=vis(); ok('Duplo clique no botão do meio = Extensão',v[2]>=420 and v[3]>=320,v)
     # botões
-    reset(); pg.click('#rb-zoomwin'); ok('Botão Janela inicia ZOOM J','canto' in E("document.getElementById('cmdlbl').textContent").lower())
-    cmd('0,0','100,100'); tick(); pg.click('#rb-zoomprev'); ok('Botão Anterior = ZP',E("S.tool")=='select')
+    reset(); E("localStorage.removeItem('educad-zoom-tipo')"); pg.click('#rb-zoom-dd'); pg.wait_for_timeout(60); pg.click('#zoom-menu .am-it[data-met="win"]'); ok('Botão Janela inicia ZOOM J','canto' in E("document.getElementById('cmdlbl').textContent").lower())
+    cmd('0,0','100,100'); tick(); pg.click('#rb-zoom-dd'); pg.wait_for_timeout(60); pg.click('#zoom-menu .am-it[data-met="prev"]'); E("ZOOM_SPLIT.run('ext')"); ok('Botão Anterior = ZP',E("S.tool")=='select')
     # MSPACE: escala da viewport
     reset(); E("()=>{switchSpace('layout');}"); E("()=>{var v=curViewport();mspaceEnter(v);}")
     cmd('ZOOM','1/50XP'); k=E("vpRatio(findE(S.mspace))"); ok('No MSPACE: ZOOM 1/50XP define a escala 1:50',near(k,1/50),k)

@@ -33,7 +33,7 @@ function hitEnt(e,wx,wy) {
     case 'ell':  var lp=ellLocal(e,wx,wy),nx=lp.x/e.rx,ny=lp.y/e.ry; return Math.abs(Math.sqrt(nx*nx+ny*ny)-1)*Math.min(e.rx,e.ry)<t&&ellHasParam(e,Math.atan2(ny,nx));
     case 'pl':case 'spline': for(var i=0;i<e.pts.length-1;i++) if(segD(wx,wy,e.pts[i].x,e.pts[i].y,e.pts[i+1].x,e.pts[i+1].y)<t) return true; if(e.tp==='pl'&&e.closed&&e.pts.length>2){ var a0=e.pts[e.pts.length-1],b0=e.pts[0]; if(segD(wx,wy,a0.x,a0.y,b0.x,b0.y)<t) return true; } return false; /* v8.26: lado de fechamento */
     case 'txt':  var lt=ellLocal({cx:e.x,cy:e.y,rot:e.rot},wx,wy); return lt.x>=-t&&lt.x<=String(e.txt).length*e.h*.6+t&&lt.y>=-t&&lt.y<=e.h+t;
-    case 'dim':case 'dimr':case 'dimd':case 'dima': return dimHit(e,wx,wy,t);
+    case 'dim':case 'dimr':case 'dimd':case 'dima':case 'dimo': return dimHit(e,wx,wy,t);
     case 'hatch':return wx>=e.x&&wx<=e.x+e.w&&wy>=e.y&&wy<=e.y+e.h;
     default: return false;
   }

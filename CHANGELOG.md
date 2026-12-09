@@ -1,5 +1,38 @@
 # Changelog
 
+## v8.29 — Cotas e menus agrupados (Lote 3)
+
+### Cotas ▾ (como no AutoCAD e no ZWCAD)
+- O botão **Linear** virou **Cotas ▾**: Linear, Alinhada, Angular, Comprimento de arco, Raio, Diâmetro e Coordenada.
+- O clique no botão repete o último tipo. O rótulo, o ícone, a dica e o comando do botão acompanham a escolha.
+- **Cota em série** e **Cota de base** continuam como botões próprios.
+- **Comprimento de arco** (`DAR`/`DIMARC`, nova):
+  - clique um arco, ou um trecho em arco de uma polilinha, e a posição da linha de cota;
+  - mede r·θ ao longo do arco;
+  - o símbolo ⌒ é desenhado sobre o número, sem depender da fonte (tela, PDF, PNG e DXF);
+  - acompanha o arco ao mover, girar, espelhar e escalar;
+  - DXF 2000: cota angular com texto fixo `⌒valor`. DXF R12: linhas, arcos e texto.
+- **Coordenada** (`DOR`/`DIMORDINATE`, nova entidade `dimo`):
+  - clique o ponto do elemento e o fim da linha de chamada;
+  - chamada vertical mostra o **X** e chamada horizontal mostra o **Y**. `X`/`Y` fixam o eixo;
+  - **Origem** escolhe o ponto de referência (Enter volta a 0,0). Útil para cotar por coordenadas a partir de um marco;
+  - a linha de chamada faz uma dobra quando o fim não está alinhado com o ponto;
+  - texto alinhado à chamada, ou horizontal, conforme o estilo de cota;
+  - mover, girar (90° troca o eixo), espelhar, escalar, grips, STRETCH, propriedades, salvar e abrir;
+  - DXF 2000: `DIMENSION` de coordenada nativa (tipo 6; X com a marca 64).
+
+### Outros botões com seta ▾
+- **Trim ▾:** Trim (aparar) e Extend (estender).
+- **Fillet ▾:** Fillet (concordância) e Chamfer (chanfro).
+- **Texto M ▾:** Texto múltiplo e Texto de uma linha.
+- **Array ▾:** Retangular, Polar e Caminho. Abre a janela do Array já com o tipo marcado (selecione os objetos antes).
+- **Zoom ▾:** Extensão, Janela, Anterior, Tudo, Objeto, Centro e Escala. Novos atalhos `ZC` (Centro) e `ZS` (Escala).
+- Os botões absorvidos (Alinhada, Raio, Diâmetro, Angular, Extend, Chamfer, Texto, Zoom janela e Zoom anterior) ficam ocultos. A faixa de opções ganha espaço e continua com no máximo duas linhas.
+
+### Outros
+- HELP cita `DAR`, `DOR`, `ZC` e `ZS`. O gravador de scripts conhece DIMARC e DIMORDINATE.
+- Testes: `tests/test_cotas_menus.py` (80). `test_zoom` usa o menu do Zoom. Total de **1660 testes**, todos passando.
+
 ## v8.28 — Retângulo e Linhas de construção (Lote 2)
 
 ### Retângulo ▾ (como no AutoCAD e no ZWCAD)

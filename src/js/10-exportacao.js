@@ -51,7 +51,7 @@ function entPrims(e){
       else if(ht!=='zigzag'){ segs=hatchLines(r,e.ang||45,spc); }
       segs.forEach(function(g){o.push({k:'line',x1:g[0],y1:g[1],x2:g[2],y2:g[3],ld:(ht==='dashed'?'dashed':ht==='dotted'?'dotted':'solid')});});
     } break;
-    case 'dim':case 'dimr':case 'dimd':case 'dima':
+    case 'dim':case 'dimr':case 'dimd':case 'dima':case 'dimo':
       dimPrims(e).forEach(function(p){
         if(p.k==='box'){o.push({k:'poly',closed:true,pts:p.pts,role:p.role});}
         else o.push(p);
@@ -546,7 +546,7 @@ function buildDXF2000(opt){
       case 'mtext':{ ent('MTEXT',OW,lay,'AcDbMText',sty); g(10,n(e.x));g(20,n(e.y));g(30,'0.0');g(40,n(e.h));g(41,n(e.w||0));g(71,e.att||1);g(72,1);
         var mtx=dxfStrCP(String(e.txt||'').replace(/\n/g,'\\P')); while(mtx.length>250){ g(3,mtx.slice(0,250)); mtx=mtx.slice(250); } g(1,mtx); g(7,dxfStrCP(fontStyleName(e.font))); if(e.rot) g(50,n(e.rot)); } break;
       case 'leader':{ var lst=dimStyleOf(e); leaderPrims(e,lst).forEach(function(p){ primToDxf(p,OW,lay,dimPrimStyle(p,lst)); }); } break;
-      case 'dim':case 'dimr':case 'dimd':case 'dima':{
+      case 'dim':case 'dimr':case 'dimd':case 'dima':case 'dimo':{
         var st=dimStyleOf(e);
         if(!dimsNative||paper){ dimPrims(e,st).forEach(function(p){primToDxf(p,OW,lay,dimPrimStyle(p,st));}); break; }
         var D=dimBlk[dimIdx++],pr=dimPrims(e,st),tx=null;
@@ -563,6 +563,8 @@ function buildDXF2000(opt){
           var Pp={x:e.cx+dx/dl*rr,y:e.cy+dy/dl*rr};
           if(e.tp==='dimr'){type=4;defp={x:e.cx,y:e.cy};kind='radial';D.p15=Pp;D.lead=Math.max(0,dl-rr);}
           else {type=3;defp={x:2*e.cx-Pp.x,y:2*e.cy-Pp.y};kind='diam';D.p15=Pp;D.lead=Math.max(0,dl-rr);}
+        } else if(e.tp==='dimo'){
+          type=6+(e.ax!=='y'?64:0);kind='ord';defp={x:e.ox||0,y:e.oy||0}; // v8.29: cota de coordenada (64 = tipo X)
         } else {
           var G=dimAngGeom(e);
           type=5;kind='ang3';
@@ -571,12 +573,13 @@ function buildDXF2000(opt){
         ent('DIMENSION',OW,lay,'AcDbDimension',{col:st.col});
         g(2,D.name);g(3,DSN[DSH[e.dimStyle]?e.dimStyle:S.dimCurrent]||'Standard');
         g(10,n(defp.x));g(20,n(defp.y));g(30,'0.0');g(11,n(tm.x));g(21,n(tm.y));g(31,'0.0');
-        g(70,type+32+128);g(71,5);g(1,'<>');
+        g(70,type+32+128);g(71,5);g(1,e.arcLen?dxfStrCP('\u2312'+dimArcLenTxt(e,st).main):'<>'); /* v8.29: comprimento de arco = texto fixo */
         if(kind==='rotated'||kind==='aligned'){
           g(100,'AcDbAlignedDimension');g(13,n(e.x1));g(23,n(e.y1));g(33,'0.0');g(14,n(e.x2));g(24,n(e.y2));g(34,'0.0');
           if(kind==='rotated'){g(50,e.dimDir==='v'?'90.0':'0.0');g(100,'AcDbRotatedDimension');}
           else g(50,n(Math.atan2(e.y2-e.y1,e.x2-e.x1)*180/Math.PI)); // ângulo também na cota alinhada (leitores que medem pelo ângulo)
         } else if(kind==='radial'){g(100,'AcDbRadialDimension');g(15,n(D.p15.x));g(25,n(D.p15.y));g(35,'0.0');g(40,n(D.lead));}
+        else if(kind==='ord'){g(100,'AcDbOrdinateDimension');g(13,n(e.fx));g(23,n(e.fy));g(33,'0.0');g(14,n(e.qx));g(24,n(e.qy));g(34,'0.0');}
         else if(kind==='diam'){g(100,'AcDbDiametricDimension');g(15,n(D.p15.x));g(25,n(D.p15.y));g(35,'0.0');g(40,n(D.lead));}
         else {
           var G2=dimAngGeom(e),p1=(Math.abs(G2.sa-Math.atan2(e.y1-e.vy,e.x1-e.vx))<1e-9)?[e.x1,e.y1,e.x2,e.y2]:[e.x2,e.y2,e.x1,e.y1];

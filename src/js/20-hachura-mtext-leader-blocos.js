@@ -28,7 +28,7 @@ function geoSegs(e,depth){
     case 'mtext': return polySegs(mtCorners(e),true);
     case 'hatch': return e.loops?[].concat.apply([],e.loops.map(function(L){return polySegs(L,true);})):polySegs([{x:e.x,y:e.y},{x:e.x+e.w,y:e.y},{x:e.x+e.w,y:e.y+e.h},{x:e.x,y:e.y+e.h}],true);
     case 'insert': return depth>8?[]:[].concat.apply([],insertExpand(e,depth).map(function(c){return geoSegs(c,depth+1);}));
-    case 'leader': case 'dim': case 'dimr': case 'dimd': case 'dima': {
+    case 'leader': case 'dim': case 'dimr': case 'dimd': case 'dima': case 'dimo': {
       var P=e.tp==='leader'?leaderPrims(e):dimPrims(e),o=[];
       P.forEach(function(p){ if(p.k==='line') o.push([p.x1,p.y1,p.x2,p.y2]); else if(p.k==='text') o=o.concat(polySegs(txtCorners({x:p.x,y:p.y,h:p.h,rot:p.rot,txt:p.txt}),true)); else if(p.k==='arc') o=o.concat(polySegs(arcPts(p.cx,p.cy,p.r,p.sa,((p.ea-p.sa)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)),false)); });
       return o; }

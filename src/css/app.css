@@ -709,6 +709,7 @@ body.clean #doctabs{display:none}
 .ss-ic{border-radius:12px;display:block;margin:0 auto 8px}
 /* v8.25 — botão Arco com seta e menu de métodos */
 .rb.rb-split{position:relative;padding-right:12px}
+.rb.rb-abs{display:none!important} /* v8.29: absorvido por um botão com seta ▾ */
 .rb-dd{position:absolute;right:0;top:0;bottom:0;width:11px;display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--t2);border-left:1px solid transparent;border-radius:0 3px 3px 0}
 .rb.rb-split:hover .rb-dd{border-left-color:var(--bdr)}
 .rb-dd:hover,.rb-dd.on{background:var(--bg2);color:var(--acc)}

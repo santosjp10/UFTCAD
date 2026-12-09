@@ -371,7 +371,7 @@ function dimPrims(e,stOverride){
     var tg1={x:Math.sin(sa),y:-Math.cos(sa)},tg2={x:-Math.sin(ea),y:Math.cos(ea)}; // para fora do arco
     dimArrow(o,t1.x,t1.y,inside?tg1.x:-tg1.x,inside?tg1.y:-tg1.y,st,ds);
     dimArrow(o,t2.x,t2.y,inside?tg2.x:-tg2.x,inside?tg2.y:-tg2.y,st,ds);
-    var ma=sa+G.sweep/2,T3={main:dimAngText(G.sweep*180/Math.PI,st),tolUp:null,tolLow:null,alt:null,basic:st.tolMethod==='basic'};
+    var ma=sa+G.sweep/2,T3=e.arcLen?dimArcLenTxt(e,st):{main:dimAngText(G.sweep*180/Math.PI,st),tolUp:null,tolLow:null,alt:null,basic:st.tolMethod==='basic'}; /* v8.29: comprimento de arco */
     var mx=v.x+R*Math.cos(ma),my=v.y+R*Math.sin(ma);
     if(st.txtAlign==='horizontal'){
       var Wt3=dimTextW(T3.main,H,st),k3=gap+Math.abs(Math.cos(ma))*Wt3/2+Math.abs(Math.sin(ma))*H/2;

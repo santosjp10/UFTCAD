@@ -33,6 +33,7 @@ function transl(e,dx,dy){
     case 'txt': e.x+=dx;e.y+=dy; break;
     case 'dim': e.x1+=dx;e.y1+=dy;e.x2+=dx;e.y2+=dy;if(e.px!==undefined){e.px+=dx;e.py+=dy;}else{e.off+=dy;}break;
     case 'dimr':case 'dimd': e.cx+=dx;e.cy+=dy;e.ex+=dx;e.ey+=dy; break;
+    case 'dimo': e.fx+=dx;e.fy+=dy;e.qx+=dx;e.qy+=dy; break;
     case 'dima': e.x1+=dx;e.y1+=dy;e.vx+=dx;e.vy+=dy;e.x2+=dx;e.y2+=dy;if(e.px!==undefined){e.px+=dx;e.py+=dy;} break;
   }
 }
@@ -120,6 +121,11 @@ function xformE(e,fn,info){
       if(info.kind==='mir'){var t2=a;a=b;b=t2;}
       e.x1=a.x;e.y1=a.y;e.vx=v.x;e.vy=v.y;e.x2=b.x;e.y2=b.y;
       if(e.px!==undefined){var pp=P(e.px,e.py);e.px=pp.x;e.py=pp.y;}
+    }break;
+    case 'dimo':{ /* v8.29: a coordenada é recalculada; giro de ~90° troca o eixo */
+      var f=P(e.fx,e.fy),q=P(e.qx,e.qy);e.fx=f.x;e.fy=f.y;e.qx=q.x;e.qy=q.y;
+      if(info.kind==='rot'&&Math.abs(Math.sin(info.rad))>0.7071) e.ax=e.ax==='y'?'x':'y';
+      if(info.kind==='mir'&&Math.abs(Math.sin(2*info.axisAng))>0.7071) e.ax=e.ax==='y'?'x':'y';
     }break;
   }
 }

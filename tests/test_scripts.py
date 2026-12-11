@@ -92,7 +92,7 @@ with sync_playwright() as p:
     reset(); run('RECTANG 0,0 100,50\nDLI 0,0 100,0 50,-10\n'); e=ents()
     ok('Cota linear por três pontos digitados',tps()==['rect','dim'],e[-1:])
     # ── comandos digitados continuam como antes (TEXT/POL com janela)
-    reset(); E("cmdSubmit('POL')"); ok('POL digitado continua abrindo a janela',E("document.getElementById('ov-polygon').classList.contains('show')")); E("closeOv('ov-polygon')")
+    reset(); E("cmdSubmit('POL')"); ok('POL digitado inicia o comando na linha de comando (sequência do AutoCAD)',E("S.tool")=='polygon' and 'número de lados' in E("document.getElementById('cmdlbl').textContent")); E("ncEnd()")
     reset(); E("cmdSubmit('-LAYER')"); E("cmdSubmit('M')"); E("cmdSubmit('Digitada')"); E("cmdSubmit('')")
     ok('-LAYER também pode ser digitado',E("getLy(S.curLy).nm")=='Digitada')
     reset(); E("cmdSubmit('-TEXT')"); E("cmdSubmit('0,0')"); E("cmdSubmit('3')"); E("cmdSubmit('0')")

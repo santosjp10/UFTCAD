@@ -136,7 +136,7 @@ function scrEllipseNum(v){ var ds=S.ds; if(S.tool!=='ellipse'||!ds||!ds.pts||ds.
   var c=ds.pts[0],ax=ds.pts[1].x-c.x,ay=ds.pts[1].y-c.y,l=Math.hypot(ax,ay)||1; handleClick({x:c.x-ay/l*n,y:c.y+ax/l*n}); return true; }
 
 // ── 3. EXECUTOR DE SCRIPTS ──────────────────────────────────────────────────
-var SCR_ALIAS={TEXT:'-text',DT:'-text',DTEXT:'-text','-TEXT':'-text',POLYGON:'-polygon',POL:'-polygon','-POLYGON':'-polygon','-POL':'-polygon',
+var SCR_ALIAS={TEXT:'-text',DT:'-text',DTEXT:'-text','-TEXT':'-text',POLYGON:'polygon',POL:'polygon','-POLYGON':'-polygon','-POL':'-polygon',
   '-LAYER':'-layer','-LA':'-layer','-CAMADA':'-layer',ZOOM:'-zoom','-ZOOM':'-zoom',SETVAR:'setvar','SCRIPT':'script','SCR':'script',
   GRAVARSCRIPT:'rec',ACTRECORD:'rec',GRAVAR:'rec',PARARGRAVACAO:'recstop',ACTSTOP:'recstop'};
 var SCR_SCRIPT_ONLY={TEXT:1,DT:1,DTEXT:1,POLYGON:1,POL:1,LAYER:1,LA:1};  // em scripts, as versões sem janela
@@ -268,8 +268,7 @@ function scrRecBadge(){ var b=document.getElementById('scr-rec'); if(b) b.style.
   var hc=handleClick;
   handleClick=function(pt){
     if(SCRREC.on&&!SCR.running&&pt&&!(S.tool==='select'&&!S.ds)){
-      var pol=S.tool==='polygon'&&S.ds&&S.ds.method!=='edge'&&!S.ds.center;
-      scrRecPoint(pt); if(pol) scrRecPush(S.ds.method==='cc'?'C':'I',false);
+      scrRecPoint(pt);
     }
     return hc.apply(this,arguments);
   };
@@ -295,13 +294,6 @@ function scrRecBadge(){ var b=document.getElementById('scr-rec'); if(b) b.style.
       SCRREC.toks.push({v:t,idle:false,txt:true}); scrRecPush('',false);
     }
     return ct.apply(this,arguments);
-  };
-  var cp=confirmPolygon;
-  confirmPolygon=function(){
-    if(SCRREC.on&&!SCR.running){ var i=SCRREC.toks.length-1; if(i>=0&&/^(POL|POLYGON|-POLYGON)$/i.test(SCRREC.toks[i].v)) SCRREC.toks.length=i;
-      scrRecPush('POLYGON',true); scrRecPush(String(Math.max(3,Math.min(1024,parseInt(document.getElementById('pol-sides').value)||6))),false);
-      if(document.getElementById('pol-method').value==='edge') scrRecPush('A',false); }
-    return cp.apply(this,arguments);
   };
   var kd=function(e){ if(e.key==='Escape'&&SCRREC.on&&!SCR.running&&S.ds) scrRecPush('',false); };
   document.addEventListener('keydown',kd,true);

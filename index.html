@@ -13,16 +13,16 @@
 <link rel="license" href="https://www.gnu.org/licenses/gpl-3.0.html">
 <link rel="author" href="https://github.com/santosjp10">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"EduCAD 2D","applicationCategory":"EducationalApplication","operatingSystem":"Web","author":{"@type":"Person","name":"Jacinto Pereira Santos","affiliation":{"@type":"CollegeOrUniversity","name":"Universidade Federal do Tocantins"}},"copyrightHolder":{"@type":"Person","name":"Jacinto Pereira Santos"},"copyrightYear":2026,"license":"https://www.gnu.org/licenses/gpl-3.0.html","url":"https://santosjp10.github.io/UFTCAD/","codeRepository":"https://github.com/santosjp10/UFTCAD","isAccessibleForFree":true}</script>
-<title>EduCAD 2D v8.30</title>
+<title>EduCAD 2D v8.31</title>
 <!-- v6.5: aplicativo instalável (PWA). Ignorado ao abrir o arquivo direto do disco. -->
-<link rel="manifest" href="manifest.webmanifest?v=8.30">
+<link rel="manifest" href="manifest.webmanifest?v=8.31">
 <meta name="theme-color" content="#0a0a1a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="icon" type="image/svg+xml" href="icons/favicon.svg?v=8.30">
-<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=8.30">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=8.30">
+<link rel="icon" type="image/svg+xml" href="icons/favicon.svg?v=8.31">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=8.31">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=8.31">
 <style>/* EduCAD 2D — Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT).
    Software livre: GPL-3.0-or-later, com termos adicionais de preservação de autoria (seção 7).
    Ver LICENSE e AUTORIA.md — https://github.com/santosjp10/UFTCAD */
@@ -774,6 +774,10 @@ body.touch #circ-menu .am-it{padding:9px 14px 9px 10px;font-size:13px}
 .cad-menu .am-it.cur span::after{content:'  ✓';color:var(--acc)}
 .cad-menu .am-sep{height:1px;background:var(--bdr);margin:3px 8px}
 body.touch .cad-menu .am-it{padding:9px 14px 9px 10px;font-size:13px}
+
+/* v8.31: opções clicáveis na linha de comando (como no AutoCAD) */
+#cmdlbl .cmd-opt{color:var(--acc,#00d4ff);cursor:pointer;border-bottom:1px dotted currentColor}
+#cmdlbl .cmd-opt:hover{background:rgba(0,212,255,.15)}
 </style>
 </head>
 <body>
@@ -792,7 +796,7 @@ body.touch .cad-menu .am-it{padding:9px 14px 9px 10px;font-size:13px}
 <div id="titlebar">
   <div class="logo"><img class="logo-ic" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMGYxNzMzIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDgwYzFjIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSI5NiIgZmlsbD0idXJsKCNiZykiLz4KICA8cGF0aCBkPSJNMTEwIDE5MCBMMjYyIDk2IEw0MTQgMTkwIEwzODYgMzcwIEwyMzYgNDI4IEw5OCAzMzAgWiIgZmlsbD0iIzNkZGM4NCIgZmlsbC1vcGFjaXR5PSIuMjUiIHN0cm9rZT0iIzE5YzNmZiIgc3Ryb2tlLXdpZHRoPSIzNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxnIGZpbGw9IiNmZmIwMjAiPjxjaXJjbGUgY3g9IjExMCIgY3k9IjE5MCIgcj0iMzQiLz48Y2lyY2xlIGN4PSIyNjIiIGN5PSI5NiIgcj0iMzQiLz48Y2lyY2xlIGN4PSI0MTQiIGN5PSIxOTAiIHI9IjM0Ii8+PGNpcmNsZSBjeD0iMzg2IiBjeT0iMzcwIiByPSIzNCIvPjxjaXJjbGUgY3g9IjIzNiIgY3k9IjQyOCIgcj0iMzQiLz48Y2lyY2xlIGN4PSI5OCIgY3k9IjMzMCIgcj0iMzQiLz48L2c+CiAgPHBhdGggZD0iTTI1NiAyMTQgVjMzMCIgc3Ryb2tlPSIjM2RkYzg0IiBzdHJva2Utd2lkdGg9IjI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNMjU2IDI3NiBDIDIxNCAyNzAsIDE5MiAyNDAsIDE5NCAyMDYgQyAyMzIgMjA4LCAyNTQgMjM0LCAyNTYgMjc2IFogTTI1NiAyNTQgQyAyOTYgMjQ4LCAzMjAgMjE4LCAzMjAgMTg0IEMgMjgwIDE4NiwgMjU4IDIxNCwgMjU2IDI1NCBaIiBmaWxsPSIjM2RkYzg0Ii8+Cjwvc3ZnPg==" alt="" width="18" height="18"><span>Edu<b>CAD</b> 2D</span></div>
   <div class="ftitle" id="ftitle">Sem título — EduCAD 2D v6</div>
-  <span style="font-size:9px;color:var(--t2);margin-right:4px;">v8.30 · Uso Educacional</span>
+  <span style="font-size:9px;color:var(--t2);margin-right:4px;">v8.31 · Uso Educacional</span>
   <button class="tb-btn" id="btn-install" onclick="appInstall()" title="Instalar o EduCAD como aplicativo (janela própria, sem abas nem barra de endereços) — INSTALAR" data-cmd="INSTALAR" style="display:none">⬇ Instalar</button>
   <button class="tb-btn" id="btn-clean" onclick="toggleCleanScreen()" title="Tela limpa: oculta faixa de opções e painéis — LIMPA (Ctrl+0)" data-cmd="LIMPA">▭ Tela limpa</button>
   <button class="tb-btn" id="btn-fs" onclick="toggleFullscreen()" title="Tela cheia — TELACHEIA" data-cmd="TELACHEIA">⛶ Tela cheia</button>
@@ -1145,7 +1149,7 @@ body.touch .cad-menu .am-it{padding:9px 14px 9px 10px;font-size:13px}
   <span>Camada: <span class="sv" id="slayer">0</span></span>
   <span class="ssep"></span>
   <span id="sortho" style="color:var(--t2)">ORTHO OFF</span>
-  <span style="margin-left:auto;color:var(--t2)">EduCAD 2D v8.30 · Software Educacional Livre · © J. P. Santos (UFT) · GPLv3 · HELP = comandos</span>
+  <span style="margin-left:auto;color:var(--t2)">EduCAD 2D v8.31 · Software Educacional Livre · © J. P. Santos (UFT) · GPLv3 · HELP = comandos</span>
 </div>
 
 <!-- MODALS -->
@@ -1526,34 +1530,11 @@ body.touch .cad-menu .am-it{padding:9px 14px 9px 10px;font-size:13px}
 </div></div>
 
 <!-- POLYGON DIALOG -->
-<div class="ov" id="ov-polygon"><div class="modal" style="min-width:300px">
-  <h3>Polígono Regular</h3>
-  <label>Número de lados (3–1024):</label>
-  <input id="pol-sides" type="number" value="6" min="3" max="1024">
-  <label>Método:</label>
-  <select id="pol-method" style="width:100%;margin-bottom:9px;padding:5px 9px;background:var(--bg3);border:1px solid var(--bdr);color:var(--t0);font:11px var(--mono);border-radius:3px">
-    <option value="ic">Inscrito no círculo (I) — raio = vértice ao centro</option>
-    <option value="cc">Circunscrito ao círculo (C) — raio = meio do lado ao centro</option>
-    <option value="edge">Por aresta (E) — definir dois vértices de um lado</option>
-  </select>
-  <div id="pol-radius-row">
-    <label id="pol-radius-lbl">Raio (mm):</label>
-    <input id="pol-radius" type="number" value="25" min="0.1" step="0.1">
-  </div>
-  <p style="font-size:9px;color:var(--t2);margin-bottom:8px" id="pol-hint">
-    Após OK, clique no centro do polígono. O raio final pode ser ajustado pelo cursor.
-  </p>
-  <div class="mact">
-    <button class="btn s" onclick="closeOv('ov-polygon')">Cancelar</button>
-    <button class="btn p" onclick="confirmPolygon()">OK</button>
-  </div>
-</div></div>
-
 <!-- ABOUT / LICENSE MODAL -->
 <div class="ov" id="ov-about"><div class="modal" style="min-width:480px;max-width:640px;">
   <h3 style="display:flex;align-items:center;gap:8px;">
     <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMGYxNzMzIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDgwYzFjIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSI5NiIgZmlsbD0idXJsKCNiZykiLz4KICA8cGF0aCBkPSJNMTEwIDE5MCBMMjYyIDk2IEw0MTQgMTkwIEwzODYgMzcwIEwyMzYgNDI4IEw5OCAzMzAgWiIgZmlsbD0iIzNkZGM4NCIgZmlsbC1vcGFjaXR5PSIuMjUiIHN0cm9rZT0iIzE5YzNmZiIgc3Ryb2tlLXdpZHRoPSIzNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxnIGZpbGw9IiNmZmIwMjAiPjxjaXJjbGUgY3g9IjExMCIgY3k9IjE5MCIgcj0iMzQiLz48Y2lyY2xlIGN4PSIyNjIiIGN5PSI5NiIgcj0iMzQiLz48Y2lyY2xlIGN4PSI0MTQiIGN5PSIxOTAiIHI9IjM0Ii8+PGNpcmNsZSBjeD0iMzg2IiBjeT0iMzcwIiByPSIzNCIvPjxjaXJjbGUgY3g9IjIzNiIgY3k9IjQyOCIgcj0iMzQiLz48Y2lyY2xlIGN4PSI5OCIgY3k9IjMzMCIgcj0iMzQiLz48L2c+CiAgPHBhdGggZD0iTTI1NiAyMTQgVjMzMCIgc3Ryb2tlPSIjM2RkYzg0IiBzdHJva2Utd2lkdGg9IjI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNMjU2IDI3NiBDIDIxNCAyNzAsIDE5MiAyNDAsIDE5NCAyMDYgQyAyMzIgMjA4LCAyNTQgMjM0LCAyNTYgMjc2IFogTTI1NiAyNTQgQyAyOTYgMjQ4LCAzMjAgMjE4LCAzMjAgMTg0IEMgMjgwIDE4NiwgMjU4IDIxNCwgMjU2IDI1NCBaIiBmaWxsPSIjM2RkYzg0Ii8+Cjwvc3ZnPg==" alt="" width="26" height="26" style="border-radius:6px"><span style="font-size:18px;color:var(--acc)">Edu<b style="color:var(--acc)">CAD</b> 2D</span>
-    <span style="font-size:10px;color:var(--t2);font-weight:normal;">v8.30 — Software Educacional Livre</span>
+    <span style="font-size:10px;color:var(--t2);font-weight:normal;">v8.31 — Software Educacional Livre</span>
   </h3>
   <div style="padding:10px 16px 14px;display:flex;flex-direction:column;gap:10px;font-size:11px;line-height:1.6;max-height:72vh;overflow:auto;">
 
@@ -1788,7 +1769,7 @@ if(typeof document!=='undefined'&&document.fonts&&document.fonts.addEventListene
    Ver LICENSE e AUTORIA.md — https://github.com/santosjp10/UFTCAD */
 
 /* ═══════════════════════════════════════════════════════════
-   EduCAD 2D v8.30 — Software Educacional Livre (GPL-3.0-or-later)
+   EduCAD 2D v8.31 — Software Educacional Livre (GPL-3.0-or-later)
    Estado 100% global em objeto S (state)
    ═══════════════════════════════════════════════════════════ */
 
@@ -1862,7 +1843,7 @@ window.addEventListener('load', function() {
   }
   updLTSel();
   updDimStyleSel();
-  log('EduCAD 2D v8.30 — © 2026 Jacinto Pereira Santos (UFT) — Software Livre GPL-3.0-or-later','inf');
+  log('EduCAD 2D v8.31 — © 2026 Jacinto Pereira Santos (UFT) — Software Livre GPL-3.0-or-later','inf');
   log('Uso educacional | Não afiliado ao AutoCAD® ou qualquer software comercial','inf');
   log('Modo SELECT ativo. Clique para selecionar. HELP = lista de comandos.','inf');
   log('Novo desenho em branco. DDIM = estilos de cota  |  DEMO = desenho de exemplo','inf');
@@ -4113,7 +4094,7 @@ function onCmdKey(e){
     case 'open':openDoc();break;
     case 'ly':showAddLayer();break;
     case 'help':
-      log('═══ COMANDOS EduCAD v8.30 — digite e confirme com Enter ou Espaço ═══','inf');
+      log('═══ COMANDOS EduCAD v8.31 — digite e confirme com Enter ou Espaço ═══','inf');
       log('DESENHO: L=Linha  PL=Polilinha  REC=Retângulo  C=Círculo  A=Arco  EL=Elipse  POL=Polígono  SPL=Spline  H=Hachura  GD=Gradiente  BO=Contorno (polilinha da área)','inf');
       log('PONTOS: PO=Ponto  PONTOS=Importar tabela de coordenadas (Excel/CSV)  |  durante PL/L/SPL, cole uma lista de coordenadas na linha de comando','inf');
       log('SCRIPTS: SCRIPT=Executar/editar .scr  GRAVARSCRIPT=Gravar  #SET #FOR #REPEAT #IF #END {expressão}  |  sem janela: -LAYER  -TEXT  -POLYGON  ZOOM E  |  variáveis: OSMODE ORTHOMODE CLAYER TEXTSIZE HPNAME HPSCALE HPANG','inf');
@@ -4498,7 +4479,7 @@ function delLayer(){if(S.curLy===0){log('Não é possível remover a camada 0.',
 function updStatus(){document.getElementById('scount').textContent=S.ents.length;var l=getLy(S.curLy);document.getElementById('slayer').textContent=l?l.nm:S.curLy;}
 
 // ── SAVE / LOAD / EXPORT ─────────────────────────────────────
-function buildDoc(){return {v:'8.30',annoScale:S.annoScale,layouts:layoutsForSave(),blocks:S.blocks,offDist:S.offDist,chamD1:S.chamD1,chamD2:S.chamD2,teMode:S.teMode,ts:new Date().toISOString(),ents:S.ents,layers:S.layers,vp:S.vp,dimStyles:S.dimStyles,dimCurrent:S.dimCurrent,filletR:S.filletR,filletTrim:S.filletTrim};}
+function buildDoc(){return {v:'8.31',annoScale:S.annoScale,layouts:layoutsForSave(),blocks:S.blocks,offDist:S.offDist,chamD1:S.chamD1,chamD2:S.chamD2,teMode:S.teMode,ts:new Date().toISOString(),ents:S.ents,layers:S.layers,vp:S.vp,dimStyles:S.dimStyles,dimCurrent:S.dimCurrent,filletR:S.filletR,filletTrim:S.filletTrim};}
 function saveDoc(){var d=buildDoc();downloadBlob(JSON.stringify(d,null,2),'application/json','educad.json');document.getElementById('ftitle').textContent='educad.json';S.dirty=false;log('Salvo.','ok');} // v8.9: passa por downloadBlob (janela Salvar como)
 // v6.1: validação mínima do JSON carregado
 var ENT_TYPES=['line','circ','arc','rect','ell','pl','spline','txt','hatch','dim','dimr','dimd','dima','mtext','insert','leader'];
@@ -5260,54 +5241,11 @@ function loadDemo(){
     {id:'d5',tp:'line',  x1:0,y1:-55,x2:0,y2:55,  col:'#556688',lw:.35,ld:'center',ly:1},
     {id:'d6',tp:'dim',   x1:-60,y1:-40,x2:60,y2:-40,off:-58,val:'120.00',unit:'mm',col:'#f0c040',lw:.5,ld:'solid',ly:2},
     {id:'d7',tp:'dimr',  cx:0,cy:0,ex:28,ey:0,val:'28.00',unit:'mm',col:'#f0c040',lw:.5,ld:'solid',ly:2},
-    {id:'d8',tp:'txt',   x:-55,y:-68,txt:'EduCAD 2D v8.30 — HELP = comandos. Enter=fim e clique na área de desenho',h:7,col:'#556688',lw:.35,ld:'solid',ly:0},
+    {id:'d8',tp:'txt',   x:-55,y:-68,txt:'EduCAD 2D v8.31 — HELP = comandos. Enter=fim e clique na área de desenho',h:7,col:'#556688',lw:.35,ld:'solid',ly:0},
   ];
   resetHistory();S.dirty=false;syncIdCounter();zoomFit();updStatus();
 }
-// ── POLYGON ──────────────────────────────────────────────────
-function startPolygon(){
-  document.getElementById('ov-polygon').classList.add('show');
-  // Atualizar hint no modal conforme seleção do método
-  document.getElementById('pol-method').onchange=function(){
-    var m=this.value;
-    var hint=document.getElementById('pol-hint');
-    var rrow=document.getElementById('pol-radius-row');
-    if(m==='ic'){
-      hint.textContent='Após OK, clique no centro. O raio vai do centro ao VÉRTICE.';
-      rrow.style.display='';
-      document.getElementById('pol-radius-lbl').textContent='Raio circunscrito (mm):';
-    } else if(m==='cc'){
-      hint.textContent='Após OK, clique no centro. O raio vai do centro ao MEIO DO LADO.';
-      rrow.style.display='';
-      document.getElementById('pol-radius-lbl').textContent='Apótema / raio inscrito (mm):';
-    } else {
-      hint.textContent='Após OK, clique em dois pontos que definem uma aresta do polígono.';
-      rrow.style.display='none';
-    }
-  };
-}
-
-function confirmPolygon(){
-  var sides=parseInt(document.getElementById('pol-sides').value)||6;
-  sides=Math.max(3,Math.min(1024,sides));
-  var method=document.getElementById('pol-method').value;
-  closeOv('ov-polygon');
-  S.tool='polygon';
-  document.querySelectorAll('.rb').forEach(function(b){b.classList.remove('on');});
-  var rb=document.getElementById('rb-polygon');if(rb)rb.classList.add('on');
-  document.getElementById('stool').textContent='POLYGON';
-  S.wrap.style.cursor='crosshair';
-
-  if(method==='edge'){
-    S.ds={sides:sides,method:'edge',p1:null};
-    logp('POL '+sides+' lados — 1º vértice da aresta:');
-  } else {
-    var r=parseFloat(document.getElementById('pol-radius').value)||25;
-    S.ds={sides:sides,method:method,center:null,radius:r};
-    logp('POL '+sides+' lados ('+( method==='ic'?'Inscrito':'Circunscrito')+') — centro:');
-  }
-}
-
+// ── POLYGON ── v8.31: comando na sequência do AutoCAD (54-poligono-autocad.js); polyBuild fica para compatibilidade
 // Gera e adiciona o polígono ao modelo
 function polyBuild(center,r,sides,method,startAng){
   // method 'ic': r = circunraio (centro ao vértice)
@@ -10685,7 +10623,7 @@ function pdfAssemble(pages,title){
   objs[fontId+1]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
   objs[fontId+2]='<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman /Encoding /WinAnsiEncoding >>';
   function pstr(s){ return '('+String(s).replace(/[\\()]/g,'\\$&').replace(/[^\x20-\x7e]/g,function(c){var b=cp1252Byte(c.charCodeAt(0));return b===undefined?'?':String.fromCharCode(b);})+')'; }
-  objs[infoId]='<< /Title '+pstr(title||'EduCAD')+' /Creator (EduCAD 2D) /Producer (EduCAD 2D v8.30) /Author (Gerado com EduCAD 2D - software de Jacinto Pereira Santos, UFT)'+(typeof educadCredito==='function'?' /Subject '+pstr(educadCredito())+' /Keywords '+pstr('EduCAD 2D; GPL-3.0-or-later; build '+educadBuildCurto()):'')+' >>';
+  objs[infoId]='<< /Title '+pstr(title||'EduCAD')+' /Creator (EduCAD 2D) /Producer (EduCAD 2D v8.31) /Author (Gerado com EduCAD 2D - software de Jacinto Pereira Santos, UFT)'+(typeof educadCredito==='function'?' /Subject '+pstr(educadCredito())+' /Keywords '+pstr('EduCAD 2D; GPL-3.0-or-later; build '+educadBuildCurto()):'')+' >>';
   var s='%PDF-1.4\n%\xe2\xe3\xcf\xd3\n',off=[];
   for(var i=1;i<objs.length;i++){ off[i]=s.length; s+=i+' 0 obj\n'+objs[i]+'\nendobj\n'; }
   var xref=s.length; s+='xref\n0 '+objs.length+'\n0000000000 65535 f \n';
@@ -11867,7 +11805,7 @@ function scrEllipseNum(v){ var ds=S.ds; if(S.tool!=='ellipse'||!ds||!ds.pts||ds.
   var c=ds.pts[0],ax=ds.pts[1].x-c.x,ay=ds.pts[1].y-c.y,l=Math.hypot(ax,ay)||1; handleClick({x:c.x-ay/l*n,y:c.y+ax/l*n}); return true; }
 
 // ── 3. EXECUTOR DE SCRIPTS ──────────────────────────────────────────────────
-var SCR_ALIAS={TEXT:'-text',DT:'-text',DTEXT:'-text','-TEXT':'-text',POLYGON:'-polygon',POL:'-polygon','-POLYGON':'-polygon','-POL':'-polygon',
+var SCR_ALIAS={TEXT:'-text',DT:'-text',DTEXT:'-text','-TEXT':'-text',POLYGON:'polygon',POL:'polygon','-POLYGON':'-polygon','-POL':'-polygon',
   '-LAYER':'-layer','-LA':'-layer','-CAMADA':'-layer',ZOOM:'-zoom','-ZOOM':'-zoom',SETVAR:'setvar','SCRIPT':'script','SCR':'script',
   GRAVARSCRIPT:'rec',ACTRECORD:'rec',GRAVAR:'rec',PARARGRAVACAO:'recstop',ACTSTOP:'recstop'};
 var SCR_SCRIPT_ONLY={TEXT:1,DT:1,DTEXT:1,POLYGON:1,POL:1,LAYER:1,LA:1};  // em scripts, as versões sem janela
@@ -11999,8 +11937,7 @@ function scrRecBadge(){ var b=document.getElementById('scr-rec'); if(b) b.style.
   var hc=handleClick;
   handleClick=function(pt){
     if(SCRREC.on&&!SCR.running&&pt&&!(S.tool==='select'&&!S.ds)){
-      var pol=S.tool==='polygon'&&S.ds&&S.ds.method!=='edge'&&!S.ds.center;
-      scrRecPoint(pt); if(pol) scrRecPush(S.ds.method==='cc'?'C':'I',false);
+      scrRecPoint(pt);
     }
     return hc.apply(this,arguments);
   };
@@ -12026,13 +11963,6 @@ function scrRecBadge(){ var b=document.getElementById('scr-rec'); if(b) b.style.
       SCRREC.toks.push({v:t,idle:false,txt:true}); scrRecPush('',false);
     }
     return ct.apply(this,arguments);
-  };
-  var cp=confirmPolygon;
-  confirmPolygon=function(){
-    if(SCRREC.on&&!SCR.running){ var i=SCRREC.toks.length-1; if(i>=0&&/^(POL|POLYGON|-POLYGON)$/i.test(SCRREC.toks[i].v)) SCRREC.toks.length=i;
-      scrRecPush('POLYGON',true); scrRecPush(String(Math.max(3,Math.min(1024,parseInt(document.getElementById('pol-sides').value)||6))),false);
-      if(document.getElementById('pol-method').value==='edge') scrRecPush('A',false); }
-    return cp.apply(this,arguments);
   };
   var kd=function(e){ if(e.key==='Escape'&&SCRREC.on&&!SCR.running&&S.ds) scrRecPush('',false); };
   document.addEventListener('keydown',kd,true);
@@ -15316,7 +15246,7 @@ window.addEventListener('load',function(){
      GeoJSON e .json do desenho ("generator"), RTF (propriedades).
    • Comandos SOBRE / CREDITOS / AUTORIA / LICENCA.
    ═══════════════════════════════════════════════════════════════════ */
-var EDUCAD_BUILD='ee8c492bb21beada7123b81f48dcc415b79caa78bcd1c434e597b2ae65a4c877';
+var EDUCAD_BUILD='2f71984ff10237cc209eb18656644c383253f1dbc231865ccd27bf24aaca6904';
 var EDUCAD_AUT={app:'EduCAD 2D',autor:'Jacinto Pereira Santos',inst:'Universidade Federal do Tocantins (UFT), Câmpus de Gurupi – TO',ano:'2026',
   licenca:'GPL-3.0-or-later',repo:'https://github.com/santosjp10/UFTCAD',site:'https://santosjp10.github.io/UFTCAD/',email:'santosjp10@gmail.com'};
 function educadVersao(){ try{ var m=String(document.title).match(/v(\d+\.\d+)/); return m?m[1]:''; }catch(e){ return ''; } }
@@ -16942,6 +16872,97 @@ var STR_SPLIT=l3Cmds(cadSplit({btn:'rb-stretch',menu:'stretch-menu',key:'educad-
   items:[{id:'s',nm:'Esticar',dica:'Janela cruzando: só os vértices dentro dela se movem.'},
          {id:'len',nm:'Alongar',dica:'Muda o comprimento de linha, arco ou polilinha aberta: delta, percentual, total ou dinâmico.'}],
   run:function(id){ l3Go(id==='len'?'lengthen':'stretch'); }}),{s:'S',len:'LEN'},{s:'Esticar',len:'Alongar'});
+/* EduCAD 2D — Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT).
+   Software livre: GPL-3.0-or-later, com termos adicionais de preservação de autoria (seção 7).
+   Ver LICENSE e AUTORIA.md — https://github.com/santosjp10/UFTCAD */
+/* ═══════════════════════════════════════════════════════════════════
+   v8.31 — POLÍGONO NA SEQUÊNCIA DO AUTOCAD (sem janela)
+     POLYGON Insira o número de lados <4>:
+     Especifique o centro do polígono ou [Aresta]:
+     Insira uma opção [Inscrito no círculo/Circunscrito ao círculo] <I>:
+     Especifique o raio do círculo:
+   • Pelo mouse, o raio define tamanho E rotação: no Inscrito o cursor fica
+     num vértice; no Circunscrito, no meio de um lado.
+   • Raio digitado: lado de baixo horizontal (como no AutoCAD).
+   • [Aresta]: primeiro e segundo ponto da aresta; o polígono fica à
+     esquerda do sentido 1º → 2º ponto (anti-horário).
+   • Pré-visualização em todas as etapas; número de lados e opção I/C
+     lembrados para o próximo uso (padrão 4 e I).
+   • Opções entre colchetes clicáveis na linha de comando (como no
+     AutoCAD), para qualquer comando que declare opts().
+   ═══════════════════════════════════════════════════════════════════ */
+function polVerts(c,r,n,m,a){ // a = ângulo do cursor (vértice no I, meio do lado no C)
+  var R=m==='cc'?r/Math.cos(Math.PI/n):r,a0=m==='cc'?a+Math.PI/n:a,P=[];
+  for(var i=0;i<n;i++){ var t=a0+i*2*Math.PI/n; P.push({x:c.x+R*Math.cos(t),y:c.y+R*Math.sin(t)}); }
+  return P; }
+function polEdgeVerts(p1,p2,n){ var ex=p2.x-p1.x,ey=p2.y-p1.y,L=Math.hypot(ex,ey); if(L<1e-12) return null;
+  var ang=Math.atan2(ey,ex),ap=L/(2*Math.tan(Math.PI/n)),R=L/(2*Math.sin(Math.PI/n)),c={x:(p1.x+p2.x)/2-ap*Math.sin(ang),y:(p1.y+p2.y)/2+ap*Math.cos(ang)},a0=Math.atan2(p1.y-c.y,p1.x-c.x),P=[];
+  for(var i=0;i<n;i++){ var t=a0+i*2*Math.PI/n; P.push({x:c.x+R*Math.cos(t),y:c.y+R*Math.sin(t)}); }
+  P[0]={x:p1.x,y:p1.y}; P[1]={x:p2.x,y:p2.y}; return {P:P,c:c,L:L}; }
+function polAdd(P,msg){ P=P.slice(); P.push({x:P[0].x,y:P[0].y}); snapshot(); addE({tp:'pl',pts:P,closed:true},true); log(msg,'ok'); }
+function polDraw(ctx,P,circ){
+  ctx.save(); ctx.strokeStyle='#00d4ff'; ctx.lineWidth=1.2; ctx.setLineDash([]); ctx.globalAlpha=.85; ctx.beginPath();
+  P.forEach(function(p,i){ var s=w2s(p.x,p.y); if(i) ctx.lineTo(s.x,s.y); else ctx.moveTo(s.x,s.y); }); ctx.closePath(); ctx.stroke();
+  if(circ){ var c=w2s(circ.x,circ.y); ctx.globalAlpha=.45; ctx.setLineDash([4,4]); ctx.lineWidth=1; ctx.strokeStyle='#8fa6c8'; ctx.beginPath(); ctx.arc(c.x,c.y,circ.r*S.vp.sc,0,2*Math.PI); ctx.stroke(); }
+  ctx.restore(); }
+NC.polygon={
+  init:function(ds){ ds.phase='n'; ds.pts=[]; },
+  opts:function(ds){ return ds.phase==='c'?[['Aresta','A']]:ds.phase==='m'?[['Inscrito no círculo','I'],['Circunscrito ao círculo','C']]:[]; },
+  prompt:function(ds){ return {
+    n:'POLYGON Insira o número de lados <'+(S.polN||4)+'>:',
+    c:'Especifique o centro do polígono ou [Aresta]:',
+    m:'Insira uma opção [Inscrito no círculo/Circunscrito ao círculo] <'+(S.polM==='cc'?'C':'I')+'>:',
+    r:'Especifique o raio do círculo:',
+    e1:'Especifique o primeiro ponto da aresta:',
+    e2:'Especifique o segundo ponto da aresta:'}[ds.phase]; },
+  click:function(ds,pt){ var p={x:pt.x,y:pt.y},n=ds.n;
+    if(ds.phase==='n'){ log('Digite o número de lados (3 a 1024) e Enter — Enter sozinho usa '+(S.polN||4)+'.','er'); return; }
+    if(ds.phase==='c'){ ds.c=p; ds.pts=[p]; ds.phase='m'; return; }
+    if(ds.phase==='m'){ log('Escolha I (inscrito) ou C (circunscrito) — Enter usa '+(S.polM==='cc'?'C':'I')+'.','er'); return; }
+    if(ds.phase==='r'){ var r=Math.hypot(p.x-ds.c.x,p.y-ds.c.y); if(r<1e-9) return;
+      polAdd(polVerts(ds.c,r,n,ds.m,Math.atan2(p.y-ds.c.y,p.x-ds.c.x)),'Polígono de '+n+' lados ('+(ds.m==='cc'?'circunscrito':'inscrito')+', raio '+gNum(r)+').'); ncEnd(); return; }
+    if(ds.phase==='e1'){ ds.p1=p; ds.pts=[p]; ds.phase='e2'; return; }
+    if(ds.phase==='e2'){ var G=polEdgeVerts(ds.p1,p,n); if(!G){ log('O segundo ponto deve ser diferente do primeiro.','er'); return; }
+      polAdd(G.P,'Polígono de '+n+' lados (aresta '+gNum(G.L)+').'); ncEnd(); } },
+  input:function(ds,u,raw){ var U=cadTyped(raw);
+    if(ds.phase==='n'){ var n=u===''?(S.polN||4):Number(String(raw).replace(',','.'));
+      if(!(n>=3&&n<=1024&&Math.floor(n)===n)){ log('O número de lados deve ser inteiro, de 3 a 1024.','er'); return true; }
+      ds.n=S.polN=n; ds.phase='c'; return true; }
+    if(ds.phase==='c'&&(U==='A'||U==='E'||U==='ARESTA'||U==='EDGE')){ ds.phase='e1'; return true; }
+    if(ds.phase==='m'){ if(u===''){ ds.m=S.polM==='cc'?'cc':'ic'; }
+      else if(U==='I'||U==='INSCRITO'||U==='INSCRIBED') ds.m='ic'; else if(U==='C'||U==='CIRCUNSCRITO'||U==='CIRCUMSCRIBED') ds.m='cc';
+      else { log('Opção inválida: digite I ou C.','er'); return true; }
+      S.polM=ds.m; ds.phase='r'; return true; }
+    if(ds.phase==='r'){ var pp=/[<@]/.test(raw)?ncPointFrom(raw,ds.c):null; /* número = raio (12,5 é decimal); @ ou < = ponto */
+      if(pp){ this.click(ds,pp); return true; }
+      var r=ncNum(raw); if(r===null||!(r>0)){ log('Digite o raio (número maior que zero) ou clique.','er'); return true; }
+      polAdd(polVerts(ds.c,r,ds.n,ds.m,ds.m==='cc'?-Math.PI/2:-Math.PI/2+Math.PI/ds.n),'Polígono de '+ds.n+' lados ('+(ds.m==='cc'?'circunscrito':'inscrito')+', raio '+gNum(r)+').'); ncEnd(); return true; }
+    if(u==='') return false;
+    var p=ncPointFrom(raw,ds.phase==='e2'?ds.p1:null); if(!p) return false; this.click(ds,p); return true; },
+  preview:function(ctx,ds,hp){ if(!hp) return;
+    if(ds.phase==='r'&&ds.c){ var r=Math.hypot(hp.x-ds.c.x,hp.y-ds.c.y); if(r<1e-9) return;
+      polDraw(ctx,polVerts(ds.c,r,ds.n,ds.m,Math.atan2(hp.y-ds.c.y,hp.x-ds.c.x)),{x:ds.c.x,y:ds.c.y,r:r}); ncRubber(ctx,ds.c,hp); ncLabel(ctx,hp,'R '+gNum(r)); }
+    if(ds.phase==='e2'&&ds.p1){ var G=polEdgeVerts(ds.p1,hp,ds.n); if(G){ polDraw(ctx,G.P,null); ncLabel(ctx,hp,gNum(G.L)); } } }
+};
+NC['-polygon']=NC.polygon;   // scripts (POLYGON/-POLYGON) usam a mesma sequência
+function startPolygon(){ setTool('polygon'); }
+
+// ── opções clicáveis na linha de comando (como no AutoCAD) ─────────────
+(function(){
+  var lp=logp; logp=function(msg){ var r=lp.apply(this,arguments);
+    var ds=S.ds,def=ds&&NC[ds.cmd],el=document.getElementById('cmdlbl');
+    if(!el||!def||!def.opts) return r; var O=def.opts(ds); if(!O||!O.length) return r;
+    var s=String(msg),i0=s.indexOf('['),i1=s.indexOf(']',i0); if(i0<0||i1<0) return r;
+    el.textContent=''; el.appendChild(document.createTextNode(s.slice(0,i0+1)));
+    var body=s.slice(i0+1,i1),pos=0;
+    O.forEach(function(o,k){ var j=body.indexOf(o[0],pos); if(j<0) return;
+      if(j>pos) el.appendChild(document.createTextNode(body.slice(pos,j)));
+      var sp=document.createElement('span'); sp.className='cmd-opt'; sp.textContent=o[0]; sp.setAttribute('data-k',o[1]); sp.title='Clique ou digite '+o[1];
+      sp.addEventListener('mousedown',function(ev){ ev.preventDefault(); ev.stopPropagation(); cmdSubmit(o[1]); var ci=document.getElementById('cmdinput'); if(ci) ci.focus(); });
+      el.appendChild(sp); pos=j+o[0].length; });
+    el.appendChild(document.createTextNode(body.slice(pos)+s.slice(i1)));
+    return r; };
+})();
 </script>
 </body>
 </html>

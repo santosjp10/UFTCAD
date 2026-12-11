@@ -749,3 +749,7 @@ body.touch #circ-menu .am-it{padding:9px 14px 9px 10px;font-size:13px}
 .cad-menu .am-it.cur span::after{content:'  ✓';color:var(--acc)}
 .cad-menu .am-sep{height:1px;background:var(--bdr);margin:3px 8px}
 body.touch .cad-menu .am-it{padding:9px 14px 9px 10px;font-size:13px}
+
+/* v8.31: opções clicáveis na linha de comando (como no AutoCAD) */
+#cmdlbl .cmd-opt{color:var(--acc,#00d4ff);cursor:pointer;border-bottom:1px dotted currentColor}
+#cmdlbl .cmd-opt:hover{background:rgba(0,212,255,.15)}

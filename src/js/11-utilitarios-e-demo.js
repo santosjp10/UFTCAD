@@ -38,54 +38,11 @@ function loadDemo(){
     {id:'d5',tp:'line',  x1:0,y1:-55,x2:0,y2:55,  col:'#556688',lw:.35,ld:'center',ly:1},
     {id:'d6',tp:'dim',   x1:-60,y1:-40,x2:60,y2:-40,off:-58,val:'120.00',unit:'mm',col:'#f0c040',lw:.5,ld:'solid',ly:2},
     {id:'d7',tp:'dimr',  cx:0,cy:0,ex:28,ey:0,val:'28.00',unit:'mm',col:'#f0c040',lw:.5,ld:'solid',ly:2},
-    {id:'d8',tp:'txt',   x:-55,y:-68,txt:'EduCAD 2D v8.30 — HELP = comandos. Enter=fim e clique na área de desenho',h:7,col:'#556688',lw:.35,ld:'solid',ly:0},
+    {id:'d8',tp:'txt',   x:-55,y:-68,txt:'EduCAD 2D v8.31 — HELP = comandos. Enter=fim e clique na área de desenho',h:7,col:'#556688',lw:.35,ld:'solid',ly:0},
   ];
   resetHistory();S.dirty=false;syncIdCounter();zoomFit();updStatus();
 }
-// ── POLYGON ──────────────────────────────────────────────────
-function startPolygon(){
-  document.getElementById('ov-polygon').classList.add('show');
-  // Atualizar hint no modal conforme seleção do método
-  document.getElementById('pol-method').onchange=function(){
-    var m=this.value;
-    var hint=document.getElementById('pol-hint');
-    var rrow=document.getElementById('pol-radius-row');
-    if(m==='ic'){
-      hint.textContent='Após OK, clique no centro. O raio vai do centro ao VÉRTICE.';
-      rrow.style.display='';
-      document.getElementById('pol-radius-lbl').textContent='Raio circunscrito (mm):';
-    } else if(m==='cc'){
-      hint.textContent='Após OK, clique no centro. O raio vai do centro ao MEIO DO LADO.';
-      rrow.style.display='';
-      document.getElementById('pol-radius-lbl').textContent='Apótema / raio inscrito (mm):';
-    } else {
-      hint.textContent='Após OK, clique em dois pontos que definem uma aresta do polígono.';
-      rrow.style.display='none';
-    }
-  };
-}
-
-function confirmPolygon(){
-  var sides=parseInt(document.getElementById('pol-sides').value)||6;
-  sides=Math.max(3,Math.min(1024,sides));
-  var method=document.getElementById('pol-method').value;
-  closeOv('ov-polygon');
-  S.tool='polygon';
-  document.querySelectorAll('.rb').forEach(function(b){b.classList.remove('on');});
-  var rb=document.getElementById('rb-polygon');if(rb)rb.classList.add('on');
-  document.getElementById('stool').textContent='POLYGON';
-  S.wrap.style.cursor='crosshair';
-
-  if(method==='edge'){
-    S.ds={sides:sides,method:'edge',p1:null};
-    logp('POL '+sides+' lados — 1º vértice da aresta:');
-  } else {
-    var r=parseFloat(document.getElementById('pol-radius').value)||25;
-    S.ds={sides:sides,method:method,center:null,radius:r};
-    logp('POL '+sides+' lados ('+( method==='ic'?'Inscrito':'Circunscrito')+') — centro:');
-  }
-}
-
+// ── POLYGON ── v8.31: comando na sequência do AutoCAD (54-poligono-autocad.js); polyBuild fica para compatibilidade
 // Gera e adiciona o polígono ao modelo
 function polyBuild(center,r,sides,method,startAng){
   // method 'ic': r = circunraio (centro ao vértice)

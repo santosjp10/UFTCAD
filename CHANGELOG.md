@@ -1,5 +1,22 @@
 # Changelog
 
+## v8.31 — Polígono na sequência do AutoCAD
+
+- O comando **Polígono** (`POL`/`POLYGON` e o botão) deixou de abrir uma janela. Agora segue a mesma sequência do AutoCAD na linha de comando:
+  1. `Insira o número de lados <4>:`
+  2. `Especifique o centro do polígono ou [Aresta]:`
+  3. `Insira uma opção [Inscrito no círculo/Circunscrito ao círculo] <I>:`
+  4. `Especifique o raio do círculo:`
+- **Raio pelo mouse:** define o tamanho **e a rotação**. No Inscrito, o cursor fica num vértice; no Circunscrito, no meio de um lado. A pré-visualização mostra o polígono, o círculo de referência e o raio.
+- **Raio digitado:** o lado de baixo fica horizontal, como no AutoCAD. `12,5` é lido como decimal; `@` ou `<` indicam um ponto.
+- **[Aresta]:** você dá o primeiro e o segundo ponto da aresta. O polígono fica à esquerda do sentido 1º → 2º ponto, com pré-visualização.
+- O número de lados e a opção I/C ficam lembrados para o próximo uso. O comando termina após criar o polígono, e Enter repete.
+- Valores inválidos (lados fora de 3–1024 ou não inteiros, opção diferente de I/C) mostram uma mensagem e o comando pergunta de novo.
+- **Opções clicáveis:** as opções entre colchetes na linha de comando podem ser clicadas, como no AutoCAD. O recurso fica disponível para outros comandos.
+- Corrigido: no Circunscrito pelo mouse, quem fica no cursor é o meio do lado, não um vértice.
+- Scripts (`POLYGON`, `-POLYGON`) e a gravação de scripts usam a mesma sequência.
+- Testes: `tests/test_poligono.py` (27). `test_scripts` foi atualizado. Total de **1751 testes**, todos passando.
+
 ## v8.30 — Contorno, Gradiente, Alongar e Alinhar (Lote 4)
 
 ### Contorno (`BO`/`BOUNDARY`, novo)

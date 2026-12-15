@@ -1,5 +1,23 @@
 # Changelog
 
+## v8.32 — LAYMCH e COPYTOLAYER
+
+- **LAYMCH** (também `MUDARCAMADA`) muda objetos de camada pela linha de comando, como no AutoCAD:
+  1. selecione os objetos (ou use a pré-seleção);
+  2. `Selecione um objeto na camada de destino ou [Nome]:`, onde **clicar um objeto** escolhe a camada dele e **N** pede o nome (maiúsculas e minúsculas tanto faz);
+  3. a mensagem informa quantos objetos mudaram e para qual camada.
+- **COPYTOLAYER** (também `COPIARCAMADA`) copia os objetos para outra camada. O original fica onde está:
+  1. selecione os objetos;
+  2. escolha o destino por um objeto ou pelo **[Nome]**;
+  3. as cópias são criadas na camada de destino, no mesmo lugar, e ficam selecionadas;
+  4. `Especifique o ponto base ou [Deslocamento/Sair] <Sair>:`. Com ponto base e segundo ponto, as cópias são deslocadas, com pré-visualização. **D** aceita um vetor, e Enter as deixa no lugar.
+- Uma camada **bloqueada** pode ser escolhida como destino clicando um objeto dela, como no AutoCAD.
+- Nome inexistente: o comando avisa, lista as camadas e pergunta de novo.
+- Cada comando é um único passo de desfazer.
+- **Botões no painel Camadas:** "⇢ Mudar" (LAYMCH) e "⧉ Copiar" (COPYTOLAYER).
+- As opções `[Nome]`, `[Deslocamento/Sair]` podem ser clicadas na linha de comando. HELP (linha CONFIG) e o gravador de scripts conhecem os dois comandos.
+- Testes: `tests/test_camadas_cmd.py` (28). Total de **1779 testes**, todos passando.
+
 ## v8.31 — Polígono na sequência do AutoCAD
 
 - O comando **Polígono** (`POL`/`POLYGON` e o botão) deixou de abrir uma janela. Agora segue a mesma sequência do AutoCAD na linha de comando:

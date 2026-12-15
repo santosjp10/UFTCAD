@@ -544,7 +544,7 @@ function onCmdKey(e){
     'PL':'polyline','POLYLINE':'polyline','PLINE':'polyline','RECTANGLE':'rectangle','SPL':'spline','SPLINE':'spline','H':'hatch','HATCH':'hatch',
     'D':'ddim','DIM':'dim','DLI':'dim','DIMLINEAR':'dim',
     'DAL':'dimali','DIMALIGNED':'dimali',
-    'DR':'dimr','DD':'dimd','DA':'dima','DRA':'dimr','DIMRADIUS':'dimr','DDI':'dimd','DIMDIAMETER':'dimd','DAN':'dima','DIMANGULAR':'dima','DAR':'dimarc','BO':'boundary','BOUNDARY':'boundary','BPOLY':'boundary','CONTORNO':'boundary','GD':'gradient','GRADIENT':'gradient','GRADIENTE':'gradient','LEN':'lengthen','LENGTHEN':'lengthen','ALONGAR':'lengthen','AL':'align','ALIGN':'align','ALINHAR':'align','DIMARC':'dimarc','DOR':'dimord','DIMORDINATE':'dimord','DCOORD':'dimord',
+    'DR':'dimr','DD':'dimd','DA':'dima','DRA':'dimr','DIMRADIUS':'dimr','DDI':'dimd','DIMDIAMETER':'dimd','DAN':'dima','DIMANGULAR':'dima','DAR':'dimarc','LAYMCH':'laymch','MUDARCAMADA':'laymch','COPYTOLAYER':'copytolayer','COPIARCAMADA':'copytolayer','BO':'boundary','BOUNDARY':'boundary','BPOLY':'boundary','CONTORNO':'boundary','GD':'gradient','GRADIENT':'gradient','GRADIENTE':'gradient','LEN':'lengthen','LENGTHEN':'lengthen','ALONGAR':'lengthen','AL':'align','ALIGN':'align','ALINHAR':'align','DIMARC':'dimarc','DOR':'dimord','DIMORDINATE':'dimord','DCOORD':'dimord',
     'M':'move','MOVE':'move','CO':'copy','CP':'copy','COPY':'copy',
     'RO':'rotate','ROTATE':'rotate','SC':'scale','SCALE':'scale',
     'MI':'mirror','MIRROR':'mirror','O':'offset','OFFSET':'offset',
@@ -612,7 +612,7 @@ function onCmdKey(e){
     case 'style':styleOpen();break;
     case 'poligonal':poOpen();break;
     case 'planta':plOpen();break;
-    case 'divide':case 'measure':case 'xline':case 'ray':case 'dimarc':case 'dimord':case 'boundary':case 'lengthen':case 'align':setTool(act);break;
+    case 'divide':case 'measure':case 'xline':case 'ray':case 'dimarc':case 'dimord':case 'boundary':case 'lengthen':case 'align':case 'laymch':case 'copytolayer':setTool(act);break;
     case 'gradient':showGradDlg();break;
     case 'isocirc':ELL_SPLIT.run('iso',true);break;
     case 'sobre':showAbout();break;
@@ -663,7 +663,7 @@ function onCmdKey(e){
     case 'open':openDoc();break;
     case 'ly':showAddLayer();break;
     case 'help':
-      log('═══ COMANDOS EduCAD v8.31 — digite e confirme com Enter ou Espaço ═══','inf');
+      log('═══ COMANDOS EduCAD v8.32 — digite e confirme com Enter ou Espaço ═══','inf');
       log('DESENHO: L=Linha  PL=Polilinha  REC=Retângulo  C=Círculo  A=Arco  EL=Elipse  POL=Polígono  SPL=Spline  H=Hachura  GD=Gradiente  BO=Contorno (polilinha da área)','inf');
       log('PONTOS: PO=Ponto  PONTOS=Importar tabela de coordenadas (Excel/CSV)  |  durante PL/L/SPL, cole uma lista de coordenadas na linha de comando','inf');
       log('SCRIPTS: SCRIPT=Executar/editar .scr  GRAVARSCRIPT=Gravar  #SET #FOR #REPEAT #IF #END {expressão}  |  sem janela: -LAYER  -TEXT  -POLYGON  ZOOM E  |  variáveis: OSMODE ORTHOMODE CLAYER TEXTSIZE HPNAME HPSCALE HPANG','inf');
@@ -684,7 +684,7 @@ function onCmdKey(e){
       log('  MAPA = mapa base (satélite, ruas, topográfico, WMS) e georreferenciamento SIRGAS 2000/UTM · GeoJSON, KML, PNG+.pgw','inf');
       log('  ABAS: cada Novo/Abrir abre uma aba · Alt+PageDown/PageUp alternam · CLOSE fecha · CLOSEALL fecha todas','inf');
       log('  Ctrl+C = COPYCLIP · Ctrl+Shift+C = COPYBASE (ponto base) · Ctrl+V = PASTECLIP (cola em qualquer aba)','inf');
-      log('CONFIG: UN=Unidades  LT=Tipos de linha  LA=Camadas  TELACHEIA  LIMPA (Ctrl+0)  INSTALAR  DEMO=Exemplo','inf');
+      log('CONFIG: UN=Unidades  LT=Tipos de linha  LA=Camadas  LAYMCH=Mudar objetos de camada  COPYTOLAYER=Copiar para outra camada  TELACHEIA  LIMPA (Ctrl+0)  INSTALAR  DEMO=Exemplo','inf');
       log('ENSINO: AULA = exercícios guiados com verificação automática (aba Educacional)','inf');
       log('PRECISÃO: F3=OSNAP  F7=Grade  F8=Ortho  F9=Snap  |  durante um comando: END MID CEN INT QUA PER TAN NEA NON','inf');
       log('COORDENADAS: 10,20  @5,3  @10<45  ou só a distância na direção do cursor','inf');

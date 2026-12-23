@@ -601,7 +601,7 @@ function ddimDrawPreview(cv,st){
     ctx.stroke();
   });
   smp.dims.forEach(function(d){renderDimPrims(ctx,dimPrims(d,st2),st2,map,k,{minLw:0.8,bg:'#080b18'});});
-  if(ds!==1){ctx.fillStyle='#546e7a';ctx.font='9px Consolas';ctx.textAlign='right';ctx.fillText('escala global ×'+dimFmtNum(ds,3,',',false,true,0)+' aplicada no desenho',W-6,H-6);}
+  if(ds!==1){ctx.fillStyle='#546e7a';ctx.font='11px Consolas';ctx.textAlign='right';ctx.fillText('escala global ×'+dimFmtNum(ds,3,',',false,true,0)+' aplicada no desenho',W-6,H-6);}
 }
 function ddimSetCurrent(){
   var st=dspGetStyle(DDIM.sel);if(!st) return;

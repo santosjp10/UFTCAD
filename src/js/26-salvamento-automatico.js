@@ -80,9 +80,9 @@ function asStatus(){
   var t,c;
   if(AS.mode==='none'){ t='● Salvamento automático indisponível neste navegador'; c='#e85050'; }
   else if(!AS.minutes){ t='○ Salvamento automático desligado (SAVETIME)'; c='var(--t2)'; }
-  else if(AS.pending||(S.dirty&&AS.lastJson===null)){ t='● Guardando cópia de segurança…'; c='#f5a623'; }
-  else if(AS.lastTs){ t='● Cópia de segurança '+hhmm(AS.lastTs); c='#4ec87a'; }
-  else { t='● Salvamento automático ativo'; c='#4ec87a'; }
+  else if(AS.pending||(S.dirty&&AS.lastJson===null)){ t='● Guardando cópia de segurança…'; c='var(--c-f5a623)'; }
+  else if(AS.lastTs){ t='● Cópia de segurança '+hhmm(AS.lastTs); c='var(--c-4ec87a)'; }
+  else { t='● Salvamento automático ativo'; c='var(--c-4ec87a)'; }
   el.textContent=t; el.style.color=c;
 }
 
@@ -146,8 +146,8 @@ NC.savetime={init:function(ds){ ds.phase='m'; },prompt:function(){ return 'SAVET
 
 window.addEventListener('load',function(){
   var ov=document.createElement('div'); ov.className='ov'; ov.id='ov-recover';
-  ov.innerHTML='<div class="modal" style="min-width:460px;max-width:94vw"><h3 id="rec-title">Recuperar desenhos</h3><div id="rec-lead" style="font-size:11px;color:var(--t1);margin-bottom:8px"></div>'+
-    '<div id="rec-list"></div><div style="font-size:9px;color:var(--t2);margin-top:8px">As cópias ficam só neste navegador, neste computador. Em computadores compartilhados, use LIMPARRECUPERACAO ao terminar.</div>'+
+  ov.innerHTML='<div class="modal" style="min-width:460px;max-width:94vw"><h3 id="rec-title">Recuperar desenhos</h3><div id="rec-lead" style="font-size:calc(11px*var(--fs));color:var(--t1);margin-bottom:8px"></div>'+
+    '<div id="rec-list"></div><div style="font-size:calc(11px*var(--fs));color:var(--t2);margin-top:8px">As cópias ficam só neste navegador, neste computador. Em computadores compartilhados, use LIMPARRECUPERACAO ao terminar.</div>'+
     '<div class="mact"><button class="btn s" type="button" onclick="closeOv(\'ov-recover\')">Agora não</button></div></div>';
   document.body.appendChild(ov);
   var sb=document.getElementById('sbar'); if(sb){ var sp=document.createElement('span'); sp.className='ssep'; sb.appendChild(sp); var s=document.createElement('span'); s.id='sautosave'; s.style.cursor='pointer'; s.title='Cópias de segurança (RECUPERAR)'; s.addEventListener('click',asShowAll); sb.appendChild(s); }

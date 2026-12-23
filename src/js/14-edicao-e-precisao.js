@@ -487,8 +487,8 @@ function drawGripPreview(ctx){
   ctx.save();ctx.globalAlpha=0.75;
   res.forEach(function(e){drawE(ctx,e,true);});
   ctx.restore();
-  if(g.mode==='rotate'){ctx.save();ctx.fillStyle='#e85050';ctx.font='10px Consolas';ctx.fillText(gNum(Math.atan2(h.y-g.base.y,h.x-g.base.x)*DEG)+'°',c.x+12,c.y+14);ctx.restore();}
-  if(g.mode==='scale'){ctx.save();ctx.fillStyle='#e85050';ctx.font='10px Consolas';ctx.fillText('×'+gNum(Math.hypot(h.x-g.base.x,h.y-g.base.y)/(g.refLen||1)),c.x+12,c.y+14);ctx.restore();}
+  if(g.mode==='rotate'){ctx.save();ctx.fillStyle='#e85050';ctx.font='11px Consolas';ctx.fillText(gNum(Math.atan2(h.y-g.base.y,h.x-g.base.x)*DEG)+'°',c.x+12,c.y+14);ctx.restore();}
+  if(g.mode==='scale'){ctx.save();ctx.fillStyle='#e85050';ctx.font='11px Consolas';ctx.fillText('×'+gNum(Math.hypot(h.x-g.base.x,h.y-g.base.y)/(g.refLen||1)),c.x+12,c.y+14);ctx.restore();}
 }
 
 // ── Edição da cor de camada (clique na bolinha) ─────────────────────────────

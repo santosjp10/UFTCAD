@@ -330,7 +330,7 @@ function geoExportPNG(){
   ctx.fillStyle='#0a0a1a'; ctx.fillRect(0,0,W,H); var r=geoActive()&&!terc?geoDrawBase(ctx,W,H,null,{noFetch:true,dpr:k}):{clean:true};
   var saved={gD:S.gD,ds:S.ds,sel:S.sel,hov:S.hoverId,did:S.modes.didactic,sc:S.modes.showcoords}; S.gD=ctx; S.ds=null; S.sel=[]; S.hoverId=null; S.modes.didactic=false; S.modes.showcoords=false;
   try{ drawScene(); } finally { S.gD=saved.gD; S.ds=saved.ds; S.sel=saved.sel; S.hoverId=saved.hov; S.modes.didactic=saved.did; S.modes.showcoords=saved.sc; }
-  if(geoActive()&&!terc){ var s=geoSrc(),t=s.attr; ctx.font='10px Arial'; var tw=ctx.measureText(t).width; ctx.fillStyle='rgba(255,255,255,.75)'; ctx.fillRect(W-tw-10,H-16,tw+10,16); ctx.fillStyle='#222'; ctx.fillText(t,W-tw-5,H-5); }
+  if(geoActive()&&!terc){ var s=geoSrc(),t=s.attr; ctx.font='11px Arial'; var tw=ctx.measureText(t).width; ctx.fillStyle='rgba(255,255,255,.75)'; ctx.fillRect(W-tw-10,H-16,tw+10,16); ctx.fillStyle='#222'; ctx.fillText(t,W-tw-5,H-5); }
   var nm=geoName(),px=geoF()/S.vp.sc/k,ul=s2w(0,0),u=d2utm(ul.x,ul.y),wld=[px,0,0,-px,u.E+px/2,u.N-px/2].map(function(v){ return v.toFixed(6); }).join('\n')+'\n';
   var done=function(){ downloadBlob(wld,'text/plain',nm+'.pgw'); log('PNG georreferenciado exportado ('+nm+'.png + '+nm+'.pgw, '+geoCrsName()+', '+px.toFixed(3)+' m/pixel). No QGIS: arraste o PNG e defina o SRC EPSG:'+(S.geo.epsg||'?')+'.','ok'); };
   try{ var du=cv.toDataURL('image/png'),bin=atob(du.split(',')[1]),u8=new Uint8Array(bin.length); for(var i=0;i<bin.length;i++) u8[i]=bin.charCodeAt(i); downloadBlob(u8,'image/png',nm+'.png'); done(); }

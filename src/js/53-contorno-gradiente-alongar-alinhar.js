@@ -168,14 +168,14 @@ function gradDlgBuild(){
   var ov=document.createElement('div'); ov.className='ov'; ov.id='ov-grad';
   var g=S.gradPat||{gt:'LINEAR',gc1:'#2e7d32',gc2:'#e8f5e9',gang:0,gcen:true};
   ov.innerHTML='<div class="modal" style="min-width:min(470px,94vw)"><h3>Gradiente (degradê)</h3>'+
-    '<div style="padding:10px 14px;display:grid;gap:8px;font-size:11px">'+
-    '<div style="font-size:9px;color:var(--t2)">Tipo (duplo clique escolhe e fecha):</div><div id="grad-tipos" style="display:flex;gap:6px;flex-wrap:wrap"></div>'+
+    '<div style="padding:10px 14px;display:grid;gap:8px;font-size:calc(11px*var(--fs))">'+
+    '<div style="font-size:calc(11px*var(--fs));color:var(--t2)">Tipo (duplo clique escolhe e fecha):</div><div id="grad-tipos" style="display:flex;gap:6px;flex-wrap:wrap"></div>'+
     '<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">'+
     '<label>Cor 1 <input type="color" id="grad-c1" value="'+g.gc1+'"></label>'+
     '<label>Cor 2 <input type="color" id="grad-c2" value="'+g.gc2+'"></label>'+
     '<label>Ângulo (°) <input type="number" id="grad-ang" value="'+g.gang+'" step="any" style="width:64px;background:var(--bg3);border:1px solid var(--bdr);color:var(--t0);padding:3px 6px;border-radius:2px"></label>'+
     '<label><input type="checkbox" id="grad-cen"'+(g.gcen!==false?' checked':'')+'> Centralizado</label></div>'+
-    '<div style="font-size:9px;color:var(--t2)">Depois do OK, clique dentro das áreas fechadas (como na hachura) e confirme com Enter.</div></div>'+
+    '<div style="font-size:calc(11px*var(--fs));color:var(--t2)">Depois do OK, clique dentro das áreas fechadas (como na hachura) e confirme com Enter.</div></div>'+
     '<div class="mbtns" style="display:flex;justify-content:flex-end;gap:8px;padding:0 14px 12px"><button class="btn" onclick="closeOv(\'ov-grad\')">Cancelar</button><button class="btn p" onclick="confirmGrad()">OK</button></div></div>';
   document.body.appendChild(ov);
   var box=document.getElementById('grad-tipos');

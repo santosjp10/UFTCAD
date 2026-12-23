@@ -176,7 +176,7 @@ window.addEventListener('load',function(){
   ed.addEventListener('input',rtHint); ed.addEventListener('keyup',rtSaveRange); ed.addEventListener('mouseup',rtSaveRange);
   document.addEventListener('selectionchange',rtSaveRange);
   document.getElementById('mted-h').addEventListener('input',rtHint);
-  var tip=document.querySelector('#ov-mtext .modal > div[style*="font-size:9px"]'); if(tip) tip.textContent='Enter quebra a linha · selecione um trecho (ou ponha o cursor na linha) e escolha o tamanho · Ctrl+Enter confirma';
+  var tip=document.querySelector('#ov-mtext .modal > div[style*="font-size:calc(11px*var(--fs))"]'); if(tip) tip.textContent='Enter quebra a linha · selecione um trecho (ou ponha o cursor na linha) e escolha o tamanho · Ctrl+Enter confirma';
 });
 (function(){ var op=mtEditorOpen,cn=mtEditorCancel;
   mtEditorOpen=function(opts,cb){ var r=op.apply(this,arguments); var ed=document.getElementById('mted-txt'); ed.value=opts.txt||''; // altura base já preenchida

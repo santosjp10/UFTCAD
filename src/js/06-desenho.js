@@ -252,7 +252,7 @@ function dimLinearDir(p1,p2,cursor){
 }
 
 function drawDidactic(ctx,e){
-  ctx.save();ctx.font='9px Consolas';ctx.fillStyle='#4a5880';ctx.setLineDash([]);ctx.shadowBlur=0;
+  ctx.save();ctx.font='11px Consolas';ctx.fillStyle='#4a5880';ctx.setLineDash([]);ctx.shadowBlur=0;
   switch(e.tp){
     case 'line':{var ms=w2s((e.x1+e.x2)/2,(e.y1+e.y2)/2),len=Math.hypot(e.x2-e.x1,e.y2-e.y1);ctx.fillText(len.toFixed(1),ms.x+3,ms.y-3);if(S.modes.showangles)ctx.fillText((Math.atan2(e.y2-e.y1,e.x2-e.x1)*180/Math.PI).toFixed(1)+'°',ms.x+3,ms.y+10);break;}
     case 'circ':{var cs=w2s(e.cx,e.cy);ctx.fillText('r'+e.r.toFixed(1),cs.x+4,cs.y-4);break;}
@@ -262,7 +262,7 @@ function drawDidactic(ctx,e){
   ctx.restore();
 }
 function drawCoords(ctx,e){
-  ctx.save();ctx.font='8px Consolas';ctx.fillStyle='#3a5060';ctx.setLineDash([]);ctx.shadowBlur=0;
+  ctx.save();ctx.font='11px Consolas';ctx.fillStyle='#3a5060';ctx.setLineDash([]);ctx.shadowBlur=0;
   var sps=snapPts(e);
   for(var i=0;i<sps.length;i++){if(sps[i].st==='end'){var s=w2s(sps[i].x,sps[i].y);ctx.fillText('('+sps[i].x.toFixed(0)+','+sps[i].y.toFixed(0)+')',s.x+4,s.y+10);}}
   ctx.restore();
@@ -299,7 +299,7 @@ function drawPreview(ctx){
           var lext=w2s(base.x-dx*ext,base.y-dy*ext),rext=w2s(base.x+dx*ext,base.y+dy*ext);
           ctx.beginPath();ctx.moveTo(lext.x,lext.y);ctx.lineTo(rext.x,rext.y);ctx.stroke();
           ctx.setLineDash([]);ctx.globalAlpha=1;
-          ctx.fillStyle=oCol;ctx.font='9px Consolas';
+          ctx.fillStyle=oCol;ctx.font='11px Consolas';
           ctx.fillText(hp.st.toUpperCase(),lp1.x+6,lp1.y-8);
         }
 
@@ -312,7 +312,7 @@ function drawPreview(ctx){
           var tx=lp2.x+16, ty=lp2.y-8;
           if(tx+80>cvW()) tx=lp2.x-90;
           if(ty<16) ty=lp2.y+20;
-          ctx.font='bold 10px Consolas';
+          ctx.font='bold 11px Consolas';
           var ltxt=llen.toFixed(2)+'  mm';
           var atxt=lang.toFixed(1)+'°';
           var tw=Math.max(ctx.measureText(ltxt).width,ctx.measureText(atxt).width)+10;
@@ -322,7 +322,7 @@ function drawPreview(ctx){
           else ctx.rect(tx-3,ty-14,tw,30);
           ctx.fill();
           ctx.fillStyle='#00e676';ctx.fillText(ltxt,tx+2,ty);
-          ctx.fillStyle='#f5a623';ctx.font='9px Consolas';ctx.fillText(atxt,tx+2,ty+13);
+          ctx.fillStyle='#f5a623';ctx.font='11px Consolas';ctx.fillText(atxt,tx+2,ty+13);
         }
       }
       break;
@@ -335,7 +335,7 @@ function drawPreview(ctx){
         ctx.setLineDash([]);ctx.globalAlpha=1;
         ctx.fillStyle='#f0c040';ctx.beginPath();ctx.arc(sp1.x,sp1.y,3,0,Math.PI*2);ctx.fill();
         var ld=Math.hypot(hp.x-ds.pts[0].x,hp.y-ds.pts[0].y);
-        ctx.font='10px Consolas';ctx.fillText(ld.toFixed(2)+'mm',spc.x+8,spc.y-6);
+        ctx.font='11px Consolas';ctx.fillText(ld.toFixed(2)+'mm',spc.x+8,spc.y-6);
       } else if(ds&&ds.phase==='pos'&&ds.pts&&ds.pts.length===2){
         // Fase pos: preview COMPLETO com cota linear ortogonal (H ou V)
         var p1=ds.pts[0],p2=ds.pts[1];
@@ -353,7 +353,7 @@ function drawPreview(ctx){
         ctx.setLineDash([]);ctx.globalAlpha=1;
         ctx.fillStyle='#4ec87a';ctx.beginPath();ctx.arc(sp1.x,sp1.y,3,0,Math.PI*2);ctx.fill();
         var ld=Math.hypot(hp.x-ds.pts[0].x,hp.y-ds.pts[0].y);
-        ctx.font='10px Consolas';ctx.fillText(ld.toFixed(2)+'mm',spc.x+8,spc.y-6);
+        ctx.font='11px Consolas';ctx.fillText(ld.toFixed(2)+'mm',spc.x+8,spc.y-6);
       } else if(ds&&ds.phase==='pos'&&ds.pts&&ds.pts.length===2){
         // Cota alinhada: preview paralela ao segmento
         var p1=ds.pts[0],p2=ds.pts[1];
@@ -369,7 +369,7 @@ function drawPreview(ctx){
         var rd=Math.hypot(hp.x-ds.pts[0].x,hp.y-ds.pts[0].y);
         var prefix=S.tool==='dimd'?'⌀':'R';
         var val=S.tool==='dimd'?(rd*2).toFixed(2):rd.toFixed(2);
-        ctx.fillStyle='#f0c040';ctx.font='10px Consolas';
+        ctx.fillStyle='#f0c040';ctx.font='11px Consolas';
         ctx.fillText(prefix+val+'mm',w2s(hp.x,hp.y).x+8,w2s(hp.x,hp.y).y-6);
       } else if(ds&&ds.phase==='pos'&&ds.pts&&ds.pts.length===2){
         // Pré-visualização com o estilo atual
@@ -404,10 +404,10 @@ function drawPreview(ctx){
       if(ds.pts&&ds.pts.length>=1){ctx.beginPath();var p0=w2s(ds.pts[0].x,ds.pts[0].y);ctx.moveTo(p0.x,p0.y);for(var i=1;i<ds.pts.length;i++){var p=w2s(ds.pts[i].x,ds.pts[i].y);ctx.lineTo(p.x,p.y);}var pe=w2s(hp.x,hp.y);ctx.lineTo(pe.x,pe.y);ctx.stroke();}
       break;
     case 'rectangle':case 'hatch':
-      if(ds.pts&&ds.pts.length>=1){var p1=w2s(ds.pts[0].x,ds.pts[0].y),p2=w2s(hp.x,hp.y);ctx.beginPath();ctx.rect(Math.min(p1.x,p2.x),Math.min(p1.y,p2.y),Math.abs(p2.x-p1.x),Math.abs(p2.y-p1.y));ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;ctx.font='10px Consolas';ctx.fillStyle='#4d9ef7';ctx.fillText(Math.abs(hp.x-ds.pts[0].x).toFixed(2)+'×'+Math.abs(hp.y-ds.pts[0].y).toFixed(2),p2.x+9,p2.y-8);}
+      if(ds.pts&&ds.pts.length>=1){var p1=w2s(ds.pts[0].x,ds.pts[0].y),p2=w2s(hp.x,hp.y);ctx.beginPath();ctx.rect(Math.min(p1.x,p2.x),Math.min(p1.y,p2.y),Math.abs(p2.x-p1.x),Math.abs(p2.y-p1.y));ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;ctx.font='11px Consolas';ctx.fillStyle='#4d9ef7';ctx.fillText(Math.abs(hp.x-ds.pts[0].x).toFixed(2)+'×'+Math.abs(hp.y-ds.pts[0].y).toFixed(2),p2.x+9,p2.y-8);}
       break;
     case 'circle':
-      if(ds.pts&&ds.pts.length>=1){var c=w2s(ds.pts[0].x,ds.pts[0].y),r=Math.hypot(hp.x-ds.pts[0].x,hp.y-ds.pts[0].y)*sc;ctx.beginPath();ctx.arc(c.x,c.y,r,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;ctx.font='10px Consolas';ctx.fillStyle='#4d9ef7';ctx.fillText('r'+(r/sc).toFixed(2)+'mm',c.x+r+4,c.y);}
+      if(ds.pts&&ds.pts.length>=1){var c=w2s(ds.pts[0].x,ds.pts[0].y),r=Math.hypot(hp.x-ds.pts[0].x,hp.y-ds.pts[0].y)*sc;ctx.beginPath();ctx.arc(c.x,c.y,r,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;ctx.font='11px Consolas';ctx.fillStyle='#4d9ef7';ctx.fillText('r'+(r/sc).toFixed(2)+'mm',c.x+r+4,c.y);}
       break;
     case 'arc':
       var p1=w2s(ds.pts[0].x,ds.pts[0].y),p2=w2s(hp.x,hp.y);ctx.beginPath();ctx.moveTo(p1.x,p1.y);ctx.lineTo(p2.x,p2.y);ctx.stroke();
@@ -432,7 +432,7 @@ function drawPreview(ctx){
         var a1=Math.atan2(sa.y-sv.y,sa.x-sv.x),a2=Math.atan2(spc.y-sv.y,spc.x-sv.x);
         var angD=Math.abs((a2-a1)*180/Math.PI);if(angD>180)angD=360-angD;
         ctx.beginPath();ctx.arc(sv.x,sv.y,30,a1,a2);ctx.stroke();
-        ctx.fillStyle='#f0c040';ctx.font='10px Consolas';ctx.fillText(angD.toFixed(1)+'°',spc.x+8,spc.y-6);
+        ctx.fillStyle='#f0c040';ctx.font='11px Consolas';ctx.fillText(angD.toFixed(1)+'°',spc.x+8,spc.y-6);
         ctx.globalAlpha=1;
       } else if(ds&&ds.phase==='pos'&&ds.pts&&ds.pts.length===3){
         var v3=ds.pts[0],pa3=ds.pts[1],pb3=ds.pts[2];
@@ -448,7 +448,7 @@ function drawPreview(ctx){
         ctx.setLineDash([]);ctx.globalAlpha=1;
         ctx.fillStyle='#00e676';ctx.beginPath();ctx.arc(sp1.x,sp1.y,4,0,Math.PI*2);ctx.fill();
         var dd=Math.hypot(hp.x-ds.pts[0].x,hp.y-ds.pts[0].y);
-        ctx.font='bold 10px Consolas';
+        ctx.font='bold 11px Consolas';
         ctx.fillText(dd.toFixed(3)+'mm',spc.x+8,spc.y-6);
       }
       break;
@@ -465,7 +465,7 @@ function drawPreview(ctx){
         if(ds.pts.length>=2){
           var ptsA=ds.pts.concat([{x:hp.x,y:hp.y}]),nA=ptsA.length,aA=0;
           for(var i=0;i<nA;i++){var j=(i+1)%nA;aA+=ptsA[i].x*ptsA[j].y-ptsA[j].x*ptsA[i].y;}
-          ctx.fillStyle='#f5a623';ctx.font='bold 10px Consolas';
+          ctx.fillStyle='#f5a623';ctx.font='bold 11px Consolas';
           ctx.fillText((Math.abs(aA)/2).toFixed(2)+' mm²',w2s(hp.x,hp.y).x+8,w2s(hp.x,hp.y).y-6);
         }
       }
@@ -482,7 +482,7 @@ function drawPreview(ctx){
         ctx.globalAlpha=.55;ctx.strokeStyle='#f5a623';
         for(var i=0;i<S.sel.length;i++){var e=findE(S.sel[i]);if(e){var c=clon(e);transl(c,dx,dy);drawE(ctx,c,false);}}
         // Tooltip distância/ângulo
-        ctx.globalAlpha=1;ctx.fillStyle='#f5a623';ctx.font='10px Consolas';
+        ctx.globalAlpha=1;ctx.fillStyle='#f5a623';ctx.font='11px Consolas';
         var mdist=Math.hypot(dx,dy),mang=((Math.atan2(dy,dx)*180/Math.PI)+360)%360;
         ctx.fillText(mdist.toFixed(2)+'mm  '+mang.toFixed(1)+'°',ep2.x+10,ep2.y-8);
       }
@@ -504,14 +504,14 @@ function drawPreview(ctx){
         ctx.globalAlpha=1;ctx.setLineDash([]);
         var cdist=Math.hypot(dx,dy),cang=((Math.atan2(dy,dx)*180/Math.PI)+360)%360;
         var tx=ep2.x+12,ty=ep2.y-8;
-        ctx.font='bold 10px Consolas';
+        ctx.font='bold 11px Consolas';
         var ct1=cdist.toFixed(2)+'mm', ct2=cang.toFixed(1)+'°';
         var cw=Math.max(ctx.measureText(ct1).width,ctx.measureText(ct2).width)+10;
         ctx.fillStyle='rgba(4,8,20,0.9)';
         if(ctx.roundRect) ctx.roundRect(tx-2,ty-14,cw,28,3); else ctx.rect(tx-2,ty-14,cw,28);
         ctx.fill();
         ctx.fillStyle='#00d4ff';ctx.fillText(ct1,tx+2,ty);
-        ctx.fillStyle='#f5a623';ctx.font='9px Consolas';ctx.fillText(ct2,tx+2,ty+12);
+        ctx.fillStyle='#f5a623';ctx.font='11px Consolas';ctx.fillText(ct2,tx+2,ty+12);
       }
       break;
     case 'mirror':
@@ -542,7 +542,7 @@ function drawPreview(ctx){
           }
           ctx.stroke();
           // Info
-          ctx.setLineDash([]);ctx.globalAlpha=1;ctx.fillStyle='#00d4ff';ctx.font='10px Consolas';
+          ctx.setLineDash([]);ctx.globalAlpha=1;ctx.fillStyle='#00d4ff';ctx.font='11px Consolas';
           var pp2=w2s(hp.x,hp.y);ctx.fillText(ds.sides+' lados  aresta='+el.toFixed(2)+'mm',pp2.x+10,pp2.y-8);
         }
       } else if(ds&&ds.center){
@@ -566,7 +566,7 @@ function drawPreview(ctx){
         ctx.setLineDash([]);ctx.globalAlpha=1;
         // Info
         var mt=ds.method==='ic'?'Inscrito':'Circunscrito';
-        ctx.fillStyle='#00d4ff';ctx.font='10px Consolas';
+        ctx.fillStyle='#00d4ff';ctx.font='11px Consolas';
         var pp4=w2s(hp.x,hp.y);ctx.fillText(ds.sides+' lados  '+mt+'  r='+r3.toFixed(2)+'mm',pp4.x+10,pp4.y-8);
       } else if(ds&&!ds.center&&ds.method!=='edge'){
         // Aguardando centro: mostrar ponto de cursor
@@ -654,7 +654,7 @@ function drawPreview(ctx){
     case 'chamfer':
       if(ds&&ds.phase==='l2'&&ds.e1){
         ctx.globalAlpha=.7;ctx.strokeStyle='#f5a623';ctx.lineWidth=1.5;drawE(ctx,ds.e1,false);
-        ctx.setLineDash([]);ctx.globalAlpha=1;ctx.fillStyle='#f5a623';ctx.font='bold 10px Consolas';
+        ctx.setLineDash([]);ctx.globalAlpha=1;ctx.fillStyle='#f5a623';ctx.font='bold 11px Consolas';
         var sp3=w2s(hp.x,hp.y);ctx.fillText('d1='+ds.d1+' d2='+ds.d2,sp3.x+15,sp3.y-10);
       }
       break;
@@ -665,7 +665,7 @@ function drawPreview(ctx){
         if(hit){
           ctx.globalAlpha=.6;ctx.strokeStyle='#f5a623';ctx.lineWidth=2;ctx.setLineDash([]);drawE(ctx,hit,false);
         }
-        ctx.setLineDash([]);ctx.globalAlpha=.8;ctx.fillStyle='#f5a623';ctx.font='bold 10px Consolas';
+        ctx.setLineDash([]);ctx.globalAlpha=.8;ctx.fillStyle='#f5a623';ctx.font='bold 11px Consolas';
         var sp4=w2s(hp.x,hp.y);ctx.fillText('d='+ds.dist.toFixed(2),sp4.x+15,sp4.y-10);
       } else if(ds&&ds.phase==='side'&&ds.base){
         // Fase side: destacar objeto base + preview dinâmico do offset no lado do cursor
@@ -674,7 +674,7 @@ function drawPreview(ctx){
         var dSigned=offsetSide(ds.base,hp.x,hp.y,ds.dist);
         var ghost=clon(ds.base);offsE(ghost,dSigned);
         ctx.globalAlpha=.85;ctx.strokeStyle='#00d4ff';ctx.lineWidth=1.5;ctx.setLineDash([6,3]);drawE(ctx,ghost,false);
-        ctx.setLineDash([]);ctx.globalAlpha=1;ctx.fillStyle='#00d4ff';ctx.font='bold 10px Consolas';
+        ctx.setLineDash([]);ctx.globalAlpha=1;ctx.fillStyle='#00d4ff';ctx.font='bold 11px Consolas';
         var sp6=w2s(hp.x,hp.y);ctx.fillText('d='+ds.dist.toFixed(2),sp6.x+15,sp6.y-10);
       }
       break;

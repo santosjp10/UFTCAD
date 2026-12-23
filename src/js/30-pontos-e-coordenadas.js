@@ -187,7 +187,7 @@ function ptPreview(P,closed){
   var b=ptsBox(P),sc=Math.min((W-30)/Math.max(b.w,1e-9),(H-30)/Math.max(b.h,1e-9)); if(!isFinite(sc)||b.w===0&&b.h===0) sc=1;
   function m(p){ return {x:15+(p.x-b.x)*sc+((W-30)-b.w*sc)/2,y:H-15-(p.y-b.y)*sc-((H-30)-b.h*sc)/2}; }
   if(document.getElementById('pt-pl').checked&&P.length>1){ ctx.strokeStyle='#4ec87a'; ctx.lineWidth=1.5; ctx.beginPath(); P.forEach(function(p,i){ var q=m(p); if(i) ctx.lineTo(q.x,q.y); else ctx.moveTo(q.x,q.y); }); if(closed) ctx.closePath(); ctx.stroke(); }
-  ctx.fillStyle='#f5c860'; ctx.font='9px Consolas'; var lab=P.length<=60;
+  ctx.fillStyle='#f5c860'; ctx.font='11px Consolas'; var lab=P.length<=60;
   P.forEach(function(p,i){ var q=m(p); ctx.fillRect(q.x-1.5,q.y-1.5,3,3); if(lab) ctx.fillText(PTI.R.pts[i].id,q.x+3,q.y-3); });
 }
 function ptInsert(){

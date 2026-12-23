@@ -1,5 +1,17 @@
 # Changelog
 
+## v8.34 — Aparência: letras maiores, tema claro e faixa compacta
+
+- **Letras:** nenhum texto da interface tem menos de 11 px (antes, a faixa chegava a 7 px). Em **Aparência**, as letras podem ser Normal, Grande (120%) ou Muito grande (140%).
+- **Contraste:** os textos secundários do tema escuro ficaram mais claros. Todos os textos medidos nas janelas têm contraste de 4,5:1 ou mais, nos dois temas.
+- **Tema claro**, indicado para projetor: interface clara e área de desenho branca. As cores claras são escurecidas só na tela, como a cor 7 do AutoCAD; o desenho, o DXF, o SVG, o PNG e o PDF não mudam. Com o mapa base ligado e na folha do layout, as cores do desenho são as de sempre.
+- **Faixa compacta** (automática em janelas com menos de 900 px de altura ou 1520 px de largura): abas na barra de título; Desenhar, Modificar, Cotar e Anotar com o nome; Arquivo, Editar, Navegar, Blocos e ABNT só com o ícone, e o nome na dica. As abas Model/Layout e a barra de status ficam na mesma linha. Em 1366 × 768, a área de desenho passa de 49% para 60% da tela.
+- **Aparência:** botão ◐ na barra superior e comandos `APARENCIA` e `TEMA`. A escolha fica guardada no navegador.
+- A área de desenho se ajusta sozinha quando a altura das barras muda.
+- **Corrigido:** em Tipos de linha, as amostras apareciam no canto da tela, fora da janela.
+- Para desenvolvimento: cores fixas do CSS viraram variáveis (`--c-…`), e os tamanhos usam `calc(…*var(--fs))`. Novo módulo `56-aparencia.js`.
+- Testes: `tests/test_aparencia.py` (31). Total de **1856 testes**.
+
 ## v8.33 — Correções para uso em PC: vírgula, teclado, Aula guiada e normas
 
 - **Círculo:** o raio digitado com vírgula (`12,5`) é lido como 12,5. Antes era lido como o ponto X=12, Y=5 e gerava outro raio, sem aviso. Para indicar um ponto da circunferência pelo teclado, use `@dx,dy`.

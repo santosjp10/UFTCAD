@@ -56,8 +56,8 @@ function educadSobreAtualiza(){
   g.textContent='verificando…'; g.style.color='';
   educadVerificar().then(function(r){
     if(r.dev){ g.textContent='Código carregado dos módulos de src/.'; g.style.color='var(--t2)'; }
-    else if(r.ok){ g.textContent='✔ Código idêntico ao build publicado (SHA-256 confere).'; g.style.color='#4ec87a'; }
-    else { g.textContent='⚠ O código em execução foi modificado em relação a este build. A versão oficial está em '+EDUCAD_AUT.site; g.style.color='#ff6b6b'; }
+    else if(r.ok){ g.textContent='✔ Código idêntico ao build publicado (SHA-256 confere).'; g.style.color='var(--c-4ec87a)'; }
+    else { g.textContent='⚠ O código em execução foi modificado em relação a este build. A versão oficial está em '+EDUCAD_AUT.site; g.style.color='var(--c-ff6b6b)'; }
   });
 }
 
@@ -105,4 +105,4 @@ function educadTextoMarca(content,type,name){
   var sa=showAbout; showAbout=function(){ var r=sa.apply(this,arguments); educadSobreAtualiza(); return r; };
 })();
 // console: assinatura visível para quem inspecionar a página
-try{ console.log('%cEduCAD 2D%c v'+educadVersao()+'\n© '+EDUCAD_AUT.ano+' Jacinto Pereira Santos — '+EDUCAD_AUT.inst+'\nSoftware livre GPL-3.0-or-later, com termos adicionais de preservação de autoria (AUTORIA.md).\nRepositório oficial: '+EDUCAD_AUT.repo+'\nBuild: '+(educadDev()?'dev':EDUCAD_BUILD),'font-weight:bold;font-size:14px;color:#4ea8ff','color:inherit'); }catch(e){}
+try{ console.log('%cEduCAD 2D%c v'+educadVersao()+'\n© '+EDUCAD_AUT.ano+' Jacinto Pereira Santos — '+EDUCAD_AUT.inst+'\nSoftware livre GPL-3.0-or-later, com termos adicionais de preservação de autoria (AUTORIA.md).\nRepositório oficial: '+EDUCAD_AUT.repo+'\nBuild: '+(educadDev()?'dev':EDUCAD_BUILD),'font-weight:bold;font-size:calc(14px*var(--fs));color:#4ea8ff','color:inherit'); }catch(e){}

@@ -212,7 +212,7 @@ window.addEventListener('load',function(){
   var menu=document.createElement('div'); menu.id='dt-menu'; menu.className='dt-menu'; document.body.appendChild(menu);
   document.addEventListener('mousedown',function(ev){ if(!menu.contains(ev.target)) menu.classList.remove('show'); },true);
   var ov=document.createElement('div'); ov.className='ov'; ov.id='ov-fechar';
-  ov.innerHTML='<div class="modal" style="max-width:440px"><h3>Fechar desenho</h3><p id="dt-close-msg" style="font-size:12px;line-height:1.5;margin:8px 0 14px"></p>'+
+  ov.innerHTML='<div class="modal" style="max-width:440px"><h3>Fechar desenho</h3><p id="dt-close-msg" style="font-size:calc(12px*var(--fs));line-height:1.5;margin:8px 0 14px"></p>'+
     '<div class="mact"><button class="btn s" type="button" id="dt-cancel">Cancelar</button><button class="btn s" type="button" id="dt-discard">Não salvar</button><button class="btn p" type="button" id="dt-save">Salvar</button></div></div>';
   document.body.appendChild(ov);
   document.getElementById('dt-save').addEventListener('click',function(){ docCloseAnswer('save'); });

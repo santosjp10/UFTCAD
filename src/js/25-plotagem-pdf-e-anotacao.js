@@ -139,7 +139,7 @@ function pdfAssemble(pages,title){
   objs[fontId+1]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
   objs[fontId+2]='<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman /Encoding /WinAnsiEncoding >>';
   function pstr(s){ return '('+String(s).replace(/[\\()]/g,'\\$&').replace(/[^\x20-\x7e]/g,function(c){var b=cp1252Byte(c.charCodeAt(0));return b===undefined?'?':String.fromCharCode(b);})+')'; }
-  objs[infoId]='<< /Title '+pstr(title||'EduCAD')+' /Creator (EduCAD 2D) /Producer (EduCAD 2D v8.33) /Author (Gerado com EduCAD 2D - software de Jacinto Pereira Santos, UFT)'+(typeof educadCredito==='function'?' /Subject '+pstr(educadCredito())+' /Keywords '+pstr('EduCAD 2D; GPL-3.0-or-later; build '+educadBuildCurto()):'')+' >>';
+  objs[infoId]='<< /Title '+pstr(title||'EduCAD')+' /Creator (EduCAD 2D) /Producer (EduCAD 2D v8.34) /Author (Gerado com EduCAD 2D - software de Jacinto Pereira Santos, UFT)'+(typeof educadCredito==='function'?' /Subject '+pstr(educadCredito())+' /Keywords '+pstr('EduCAD 2D; GPL-3.0-or-later; build '+educadBuildCurto()):'')+' >>';
   var s='%PDF-1.4\n%\xe2\xe3\xcf\xd3\n',off=[];
   for(var i=1;i<objs.length;i++){ off[i]=s.length; s+=i+' 0 obj\n'+objs[i]+'\nendobj\n'; }
   var xref=s.length; s+='xref\n0 '+objs.length+'\n0000000000 65535 f \n';
@@ -199,10 +199,10 @@ window.addEventListener('load',function(){
   // diálogo PAGESETUP
   var ov=document.createElement('div'); ov.className='ov'; ov.id='ov-pagesetup';
   var fmts=['same','A4','A3','A2','A1','A0'].map(function(k){return '<option value="'+k+'">'+(k==='same'?'Mesma do layout':k+' ('+NBR_FMT[k][0]+'×'+NBR_FMT[k][1]+')')+'</option>';}).join('');
-  ov.innerHTML='<div class="modal" style="min-width:420px;max-width:94vw"><h3>Configurar página <span style="font-size:10px;color:var(--t2);font-weight:normal" id="ps-name"></span></h3>'+
+  ov.innerHTML='<div class="modal" style="min-width:420px;max-width:94vw"><h3>Configurar página <span style="font-size:calc(11px*var(--fs));color:var(--t2);font-weight:normal" id="ps-name"></span></h3>'+
     '<div class="ps-grid"><label>Folha de saída</label><select id="ps-out">'+fmts+'</select>'+
     '<label>Área de plotagem</label><span style="display:flex;gap:6px;align-items:center"><select id="ps-area"><option value="paper">Folha inteira</option><option value="margins">Área imprimível (margens)</option><option value="window">Janela</option></select><button class="btn s" id="ps-winbtn" type="button">Escolher janela…</button></span>'+
-    '<label></label><span id="ps-win" style="font-size:9px;color:var(--t2)"></span>'+
+    '<label></label><span id="ps-win" style="font-size:calc(11px*var(--fs));color:var(--t2)"></span>'+
     '<label>Escala de plotagem</label><select id="ps-fit"><option value="1">1:1 (tamanho real)</option><option value="fit">Ajustar à folha de saída</option></select>'+
     '<label>Deslocamento</label><span style="display:flex;gap:6px;align-items:center"><label style="display:flex;gap:4px;align-items:center;margin:0"><input type="checkbox" id="ps-center" style="width:auto;margin:0"> Centralizar</label> X <input id="ps-ox" style="width:60px;margin:0"> Y <input id="ps-oy" style="width:60px;margin:0"> mm</span>'+
     '<label>Estilo de plotagem</label><select id="ps-plot"><option value="mono">Monocromático</option><option value="color">Colorido</option><option value="gray">Tons de cinza</option></select></div>'+

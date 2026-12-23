@@ -17,6 +17,8 @@ Software educacional livre de CAD 2D para a disciplina de **Desenho Técnico** (
 - **Laboratório:** use os atalhos da pasta `atalhos/` para abrir direto em tela cheia, ou em modo quiosque nas avaliações.
 - **Offline, sem instalar:** baixe o `index.html` e abra-o no navegador. A tela cheia funciona; a instalação como aplicativo exige o endereço do GitHub Pages.
 
+**Aparência** (botão ◐ na barra superior ou comando `APARENCIA`): tema escuro ou claro (indicado para projetor), letras Normal, Grande ou Muito grande, e faixa de botões Automática, Completa ou Compacta. `TEMA` alterna claro e escuro. A escolha fica no navegador e não altera o desenho nem os arquivos exportados.
+
 Durante o uso: **⛶** ou `TELACHEIA` alterna a tela cheia; **Ctrl+0** ou `LIMPA` oculta faixa de opções e painéis.
 
 O aplicativo abre com uma área de desenho em branco. Digite os comandos como no AutoCAD (`L`, `C`, `REC`, `M`, `CO`, `RO`, `O`, `TR`...) e confirme com Enter ou Espaço. Passe o mouse sobre um botão para ver o comando equivalente. Digite `HELP` para ver a lista, ou `DEMO` para carregar um desenho de exemplo. Coordenadas: `10,20`, `@5,3`, `@10<45` ou apenas a distância na direção do cursor.
@@ -360,6 +362,7 @@ python tests/test_contorno_alongar.py # 64 testes: BOUNDARY, gradiente, LENGTHEN
 python tests/test_poligono.py      # 27 testes: POLYGON na sequência do AutoCAD, opções clicáveis (v8.31)
 python tests/test_camadas_cmd.py   # 28 testes: LAYMCH e COPYTOLAYER (v8.32)
 python tests/test_v833.py          # 46 testes: raio com vírgula, teclas F e Ctrl+Z na linha de comando, conferência final da Aula guiada, normas (v8.33)
+python tests/test_aparencia.py     # 31 testes: tema claro, letras de 11 px ou mais, contraste nas janelas e faixa compacta (v8.34)
 ```
 
 Os testes rodam num navegador real e cobrem undo/redo, diálogos, geometria, snap, segurança no carregamento de arquivos, estilos de cota e a validade dos arquivos DXF e SVG.

@@ -47,7 +47,7 @@ function ncGhost(ctx,ids,fn){
   ctx.restore();
 }
 function ncRubber(ctx,a,b){ if(!a||!b) return; var p=w2s(a.x,a.y),q=w2s(b.x,b.y); ctx.save(); ctx.setLineDash([4,4]); ctx.strokeStyle='#e85050'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y); ctx.stroke(); ctx.restore(); }
-function ncLabel(ctx,hp,txt,col){ var s=w2s(hp.x,hp.y); ctx.save(); ctx.fillStyle=col||'#e85050'; ctx.font='bold 10px Consolas'; ctx.fillText(txt,s.x+14,s.y+16); ctx.restore(); }
+function ncLabel(ctx,hp,txt,col){ var s=w2s(hp.x,hp.y); ctx.save(); ctx.fillStyle=col||'#e85050'; ctx.font='bold 11px Consolas'; ctx.fillText(txt,s.x+14,s.y+16); ctx.restore(); }
 // Ponto digitado: coordenada (x,y @dx,dy @d<a) ou distância direta na direção do cursor
 function ncPointFrom(v,base){
   if(/,/.test(String(v))){ var c=parseCoord(String(v).trim()); if(c) return c; } // v8.4: "10,10" é coordenada (como no AutoCAD), não a distância 10,1

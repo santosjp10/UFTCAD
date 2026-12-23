@@ -104,7 +104,7 @@ function drawViewport(ctx,v,sel){
   if(S.printing){ if(layerPlots(v.ly)){ ctx.save(); ctx.strokeStyle=plotCol(effCol(v)); ctx.lineWidth=Math.max(0.5,effLw(v)*(S.paperPx||1)); ctx.setLineDash([]); path(); ctx.stroke(); ctx.restore(); } return; }
   ctx.save(); ctx.setLineDash(act?[]:[6,3]); ctx.lineWidth=act?2.5:1; ctx.strokeStyle=sel?'#60b8ff':(act?'#1f6fd6':'#7a8699'); path(); ctx.stroke();
   var tl=P.reduce(function(a,q){ return (q.y<a.y-1e-9||(Math.abs(q.y-a.y)<1e-9&&q.x<a.x))?q:a; },P[0]);
-  ctx.fillStyle=act?'#1f6fd6':'#7a8699'; ctx.font='10px Consolas';
+  ctx.fillStyle=act?'#1f6fd6':'#7a8699'; ctx.font='11px Consolas';
   ctx.fillText((act?'MSPACE  ':'')+ratioLabel(vpRatio(v))+(v.lock?'  🔒':'')+(v.frz&&v.frz.length?'  ❄'+v.frz.length:''),Math.min.apply(null,P.map(function(q){return q.x;}))+4,Math.min.apply(null,P.map(function(q){return q.y;}))+12);
   ctx.restore();
 }

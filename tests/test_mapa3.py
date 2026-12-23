@@ -41,7 +41,7 @@ with sync_playwright() as p:
     box=pg.locator('#cw').bounding_box()
     def dev():
         out=[]
-        for dx in [3,11,17,29]:
+        for dx in range(3,150,7): # v8.34: varre mais de um passo da grade, em qualquer tamanho de janela
             x,y=box['x']+500+dx,box['y']+300+dx/3; pg.mouse.move(x,y); pg.wait_for_timeout(20)
             h=E("S.hover"); w=E(f"(()=>{{var r=document.getElementById('cw').getBoundingClientRect();return s2w({x}-r.left,{y}-r.top);}})()")
             out.append(((h['x']-w['x'])**2+(h['y']-w['y'])**2)**0.5*E("S.vp.sc"))

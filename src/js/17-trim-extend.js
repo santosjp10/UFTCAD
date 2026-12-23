@@ -206,7 +206,7 @@ function drawTrimExtPreview(ctx,hp){
         ctx.globalAlpha=1; ctx.strokeStyle='#4ec87a'; ctx.lineWidth=2;
         res.forEach(function(e){ if(e.id===t.id||!orig[e.id]){ var e2=JSON.parse(JSON.stringify(e)); e2.col='#4ec87a'; e2.lw=2; e2.ld='solid'; drawE(ctx,e2,false); } });
       }
-      var sp=w2s(hp.x,hp.y); ctx.fillStyle=res?'#4ec87a':'#8a94a8'; ctx.font='bold 10px Consolas';
+      var sp=w2s(hp.x,hp.y); ctx.fillStyle=res?'#4ec87a':'#8a94a8'; ctx.font='bold 11px Consolas';
       var kept=res?res.filter(function(e){return e.id===t.id||!orig2[e.id];}).length:0;
       ctx.fillText(res?(op==='trim'?(kept?'aparar':'apagar objeto'):'estender'):(op==='trim'?'sem corte':'sem contorno'),sp.x+14,sp.y-10);
     }

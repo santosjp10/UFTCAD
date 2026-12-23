@@ -588,7 +588,7 @@ function onCmdKey(e){
     'RECUPERAR':'recover','RECOVER':'recover','DRAWINGRECOVERY':'recover','SAVETIME':'savetime','LIMPARRECUPERACAO':'asclear',
     'PDF':'pdf','EXPORTPDF':'pdf','PLOT':'pagesetup','PLOTAR':'pagesetup','PAGESETUP':'pagesetup','PAGINA':'pagesetup',
     'MS':'mspace','MSPACE':'mspace','PS':'pspace','PSPACE':'pspace','MV':'mview','MVIEW':'mview','CARIMBO':'carimbo','TITLEBLOCK':'carimbo','LAYOUT':'newlayout','NOVOLAYOUT':'newlayout','MODEL':'model','MODELO':'model',
-    'TELACHEIA':'fullscreen','FULLSCREEN':'fullscreen','FS':'fullscreen','LIMPA':'cleanscreen','CLEANSCREENON':'cleanscreen','CLEANSCREENOFF':'cleanscreen','INSTALAR':'install',
+    'TELACHEIA':'fullscreen','FULLSCREEN':'fullscreen','FS':'fullscreen','LIMPA':'cleanscreen','CLEANSCREENON':'cleanscreen','CLEANSCREENOFF':'cleanscreen','INSTALAR':'install','APARENCIA':'aparencia','APARÊNCIA':'aparencia','TEMA':'tema',
     'DXFOUT':'dxfout','DWGOUT':'dwgout','EXPORT':'export','EXP':'export',
     'DDIM':'ddim','DIMSTYLE':'ddim','DST':'ddim','DIMSTY':'ddim','DEMO':'demo',
     'UN':'units','UNITS':'units','DDUNITS':'units',
@@ -655,6 +655,8 @@ function onCmdKey(e){
     case 'newlayout':layoutNew();break;
     case 'model':switchSpace('model');break;
     case 'cleanscreen':toggleCleanScreen();break;
+    case 'aparencia':apOpen();break;
+    case 'tema':apSet('tema',AP.tema==='claro'?'escuro':'claro');break;
     case 'install':appInstall();break;
     case 'dwgout':expDWG();break;
     case 'export':showExport();break;
@@ -686,7 +688,7 @@ function onCmdKey(e){
     case 'open':openDoc();break;
     case 'ly':showAddLayer();break;
     case 'help':
-      log('═══ COMANDOS EduCAD v8.33 — digite e confirme com Enter ou Espaço ═══','inf');
+      log('═══ COMANDOS EduCAD v8.34 — digite e confirme com Enter ou Espaço ═══','inf');
       log('DESENHO: L=Linha  PL=Polilinha  REC=Retângulo  C=Círculo  A=Arco  EL=Elipse  POL=Polígono  SPL=Spline  H=Hachura  GD=Gradiente  BO=Contorno (polilinha da área)','inf');
       log('PONTOS: PO=Ponto  PONTOS=Importar tabela de coordenadas (Excel/CSV)  |  durante PL/L/SPL, cole uma lista de coordenadas na linha de comando','inf');
       log('SCRIPTS: SCRIPT=Executar/editar .scr  GRAVARSCRIPT=Gravar  #SET #FOR #REPEAT #IF #END {expressão}  |  sem janela: -LAYER  -TEXT  -POLYGON  ZOOM E  |  variáveis: OSMODE ORTHOMODE CLAYER TEXTSIZE HPNAME HPSCALE HPANG','inf');
@@ -707,7 +709,7 @@ function onCmdKey(e){
       log('  MAPA = mapa base (satélite, ruas, topográfico, WMS) e georreferenciamento SIRGAS 2000/UTM · GeoJSON, KML, PNG+.pgw','inf');
       log('  ABAS: cada Novo/Abrir abre uma aba · Alt+PageDown/PageUp alternam · CLOSE fecha · CLOSEALL fecha todas','inf');
       log('  Ctrl+C = COPYCLIP · Ctrl+Shift+C = COPYBASE (ponto base) · Ctrl+V = PASTECLIP (cola em qualquer aba)','inf');
-      log('CONFIG: UN=Unidades  LT=Tipos de linha  LA=Camadas  LAYMCH=Mudar objetos de camada  COPYTOLAYER=Copiar para outra camada  TELACHEIA  LIMPA (Ctrl+0)  INSTALAR  DEMO=Exemplo','inf');
+      log('CONFIG: UN=Unidades  LT=Tipos de linha  LA=Camadas  LAYMCH=Mudar objetos de camada  COPYTOLAYER=Copiar para outra camada  TELACHEIA  LIMPA (Ctrl+0)  APARENCIA  TEMA=Claro/Escuro  INSTALAR  DEMO=Exemplo','inf');
       log('ENSINO: AULA = exercícios guiados com verificação automática (aba Educacional)','inf');
       log('PRECISÃO: F3=OSNAP  F7=Grade  F8=Ortho  F9=Snap  |  durante um comando: END MID CEN INT QUA PER TAN NEA NON','inf');
       log('COORDENADAS: 10,20  @5,3  @10<45  ou só a distância na direção do cursor','inf');

@@ -1,5 +1,14 @@
 # Changelog
 
+## v8.35 — Grade mais suave e ajustável; linhas do desenho nítidas
+
+- **Linhas do desenho:** na tela, nenhuma linha tem menos de 1 px. Antes, uma linha de 0,35 mm era pintada com 0,35 px e aparecia com cerca de um terço da cor, quase igual à grade. As linhas mais grossas continuam mais grossas, e as cotas ficam mais finas que o contorno.
+- **Grade:** mais suave por padrão, nos dois temas. Os eixos X e Y também foram suavizados.
+- **Intensidade da grade:** controle de 0 a 100% (padrão 30%) no painel **Grade** e em **Aparência**. F7 continua ligando e desligando.
+- **Linhas do desenho na tela** (Aparência): Finas (como antes), Normais ou Fortes (projetor).
+- As opções ficam guardadas no navegador. Só a tela muda: DXF, PDF, SVG, PNG, a folha do layout e o ajuste de linhas sobre o mapa continuam iguais.
+- Testes: `tests/test_aparencia.py` (43). Total de **1868 testes**.
+
 ## v8.34 — Aparência: letras maiores, tema claro e faixa compacta
 
 - **Letras:** nenhum texto da interface tem menos de 11 px (antes, a faixa chegava a 7 px). Em **Aparência**, as letras podem ser Normal, Grande (120%) ou Muito grande (140%).

@@ -1,4 +1,4 @@
-# v8.34: aparência — tema claro, tamanho das letras (mínimo 11 px), contraste e faixa de botões compacta.
+# v8.34 e v8.35: aparência — tema claro, tamanho das letras (mínimo 11 px), contraste e faixa de botões compacta.
 import sys, os, json
 from playwright.sync_api import sync_playwright
 HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(HERE)
@@ -59,6 +59,22 @@ with sync_playwright() as p:
     a.close(); c.close()
     pg=nova({}); pg.evaluate("showLineType()"); pg.wait_for_timeout(100)
     ok('Tipos de linha: amostras dentro da janela',pg.evaluate("(()=>{var m=document.querySelector('.ov.show').firstElementChild.getBoundingClientRect(),c=[...document.querySelectorAll('.ov.show canvas')];return c.length>=7&&c.slice(0,6).every(x=>{var r=x.getBoundingClientRect();return r.left>=m.left&&r.right<=m.right&&r.top>=m.top;});})()")); pg.close()
+    # ── v8.35: grade mais fraca que o desenho, com intensidade ajustável
+    def tinta(q): return q.evaluate("""()=>{S.ents=[];S.modes.didactic=false;S.modes.grid=true;S.vp={x:400.5,y:300.5,sc:3};addE({tp:'line',x1:-52,y1:33.3,x2:52,y2:33.3});S.sel=[];S.hoverId=null;S.tool='select';renderAll();
+      var f=S.gG.getImageData(410,310,1,1).data,L=c=>.299*c[0]+.587*c[1]+.114*c[2],b=L(f);function mx(d){var m=0;for(var i=0;i<d.length;i+=4){var a=d[i+3]/255;m=Math.max(m,Math.abs(L([d[i],d[i+1],d[i+2]])-b)*a);}return m;}
+      return {linha:mx(S.gD.getImageData(380,190,1,20).data),fina:mx(S.gG.getImageData(425,310,12,1).data),forte:mx(S.gG.getImageData(690,310,20,1).data)};}""")
+    for tema in ('escuro','claro'):
+        q=nova({'tema':tema}); t=tinta(q)
+        ok('Tema '+tema+': a linha do desenho se destaca (5 vezes a grade principal, 10 vezes a fina)',t['linha']>5*t['forte'] and t['linha']>10*t['fina'] and t['fina']>0,{k:round(v,1) for k,v in t.items()})
+        q.evaluate("apSet('grade',100)"); u=tinta(q); ok('Tema '+tema+': intensidade 100% deixa a grade mais forte',u['forte']>2*t['forte'] and u['linha']>u['forte'])
+        q.evaluate("apSet('grade',0)"); u=tinta(q); ok('Tema '+tema+': intensidade 0% apaga a grade',u['fina']<1 and u['forte']<1); q.close()
+    q=nova({}); E=q.evaluate
+    q.locator('#rp input.ap-grade').evaluate("r=>{r.focus();r.value=65;r.dispatchEvent(new Event('input'));r.dispatchEvent(new Event('change'));}")
+    ok('Controle no painel Grade: aplica, mostra o valor e devolve o teclado ao desenho',E("AP.grade")==65 and '65%' in q.locator('#rp .ap-gv').text_content() and E("document.activeElement.tagName")=='BODY')
+    ok('A janela Aparência acompanha o painel',E("document.querySelector('#ov-aparencia input.ap-grade').value")=='65' and E("JSON.parse(localStorage.getItem('educad.aparencia')).grade")==65)
+    ok('Espessuras na tela: mínimo de 1 px e hierarquia mantida',E("[.18,.35,.5,.7].map(m=>screenLw(S.gD,m))")==[1,1.2999999999999998,1.6,2] or E("(()=>{var v=[.18,.35,.5,.7].map(m=>screenLw(S.gD,m));return v[0]>=1&&v[0]<v[1]&&v[1]<v[2]&&v[2]<v[3];})()"))
+    E("apSet('linhas','finas')"); ok('Linhas finas: como nas versões anteriores',E("screenLw(S.gD,.35)")==.35); E("apSet('linhas','fortes')"); ok('Linhas fortes',E("screenLw(S.gD,.35)")>2)
+    ok('Exportação e folha não usam a espessura da tela',E("(()=>{var c=document.createElement('canvas').getContext('2d');return screenLw(c,.35)===.35;})()")); q.close()
     # ── tamanho e contraste em todas as janelas, nos dois temas
     for tema in ('escuro','claro'):
         pg=nova({'tema':tema}); E=pg.evaluate; E("()=>{S.dirty=false;loadDemo();updLayerUI();}"); ruins={}; n=0; peq=0

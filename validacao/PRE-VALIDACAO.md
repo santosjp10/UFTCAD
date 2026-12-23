@@ -1,4 +1,4 @@
-# Pré-validação automática — EduCAD 2D v8.34
+# Pré-validação automática — EduCAD 2D v8.35
 
 Feita em 22/12/2026 com leitores de DXF independentes do EduCAD, antes da conferência no AutoCAD e no ZWCAD (que só pode ser feita por uma pessoa, com as licenças da instituição).
 

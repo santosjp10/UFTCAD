@@ -397,7 +397,7 @@ function renderDimPrims(ctx,prims,st,map,pxmm,opt){
   function lwOf(role){ var pm=(S.space!=='model'&&S.paperPx)?S.paperPx:pxmm; return Math.max(opt.minLw||0.6,(role==='ext'?st.extLw:st.lw)*pm); }
   for(var i=0;i<prims.length;i++){
     var p=prims[i],c=colOf(p.role);
-    ctx.strokeStyle=c;ctx.fillStyle=c;ctx.lineWidth=lwOf(p.role)*(p.bold?1.6:1);
+    ctx.strokeStyle=c;ctx.fillStyle=c;ctx.lineWidth=screenThin(ctx,lwOf(p.role))*(p.bold?1.6:1);
     switch(p.k){
       case 'line':{var a=map(p.x1,p.y1),b=map(p.x2,p.y2);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();break;}
       case 'arc':{var cc=map(p.cx,p.cy);ctx.beginPath();ctx.arc(cc.x,cc.y,p.r*pxmm,-p.sa,-p.ea,true);ctx.stroke();break;}

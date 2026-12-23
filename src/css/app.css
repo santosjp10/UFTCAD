@@ -808,3 +808,7 @@ body.light .lydot{box-shadow:0 0 0 1px #5b6b85}
 .ap-ops{display:flex;gap:6px}
 .ap-ops button{flex:1;padding:7px 10px;border:1px solid var(--bdr);border-radius:4px;background:var(--bg3);color:var(--t0);font:calc(12px*var(--fs)) system-ui;cursor:pointer}
 .ap-ops button[aria-pressed=true]{background:var(--acc);color:var(--onacc);border-color:var(--acc);font-weight:700}
+/* v8.35: intensidade da grade */
+input.ap-grade{accent-color:var(--acc);width:calc(105px*var(--fs));height:16px;margin:0;padding:0;cursor:pointer}
+.ap-rg{display:flex;align-items:center;gap:10px;font-size:calc(11px*var(--fs));color:var(--t2)}
+.modal .ap-rg input.ap-grade{flex:1;width:auto;margin:0;padding:0;border:none;background:none}

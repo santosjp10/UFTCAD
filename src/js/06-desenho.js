@@ -10,18 +10,17 @@ function drawGrid(){
   if(!S.modes.grid) return;
   var gs=S.modes.gridSz*S.vp.sc; if(gs<4)return;
   var ox=((S.vp.x%gs)+gs)%gs,oy=((S.vp.y%gs)+gs)%gs;
-  ctx.strokeStyle='#151a2e';ctx.lineWidth=.5;
-  for(var x=ox;x<W;x+=gs){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
-  for(var y=oy;y<H;y+=gs){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
-  var gM=gs*10;if(gM>10){
-    var ox5=((S.vp.x%gM)+gM)%gM,oy5=((S.vp.y%gM)+gM)%gM;
-    ctx.strokeStyle='#1a2545';ctx.lineWidth=1;
-    for(var x=ox5;x<W;x+=gM){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
-    for(var y=oy5;y<H;y+=gM){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
-  }
-  ctx.lineWidth=1.2;ctx.setLineDash([]);
-  ctx.strokeStyle='#cc333360';ctx.beginPath();ctx.moveTo(0,S.vp.y);ctx.lineTo(W,S.vp.y);ctx.stroke();
-  ctx.strokeStyle='#33cc3360';ctx.beginPath();ctx.moveTo(S.vp.x,0);ctx.lineTo(S.vp.x,H);ctx.stroke();
+  // v8.35: linhas de 1 px alinhadas ao pixel, com a transparência dada pela intensidade da grade (gridInk)
+  var K=gridInk(),gM=gs*10,wm=function(v){return Math.round(v)+.5;};
+  function lines(st,ox,oy,a){ if(a<=0) return; ctx.globalAlpha=a; ctx.beginPath();
+    for(var x=ox;x<W;x+=st){ctx.moveTo(wm(x),0);ctx.lineTo(wm(x),H);} for(var y=oy;y<H;y+=st){ctx.moveTo(0,wm(y));ctx.lineTo(W,wm(y));} ctx.stroke(); }
+  ctx.save();ctx.lineWidth=1;ctx.setLineDash([]);ctx.strokeStyle=K.col;
+  lines(gs,ox,oy,K.minor);
+  if(gM>10) lines(gM,((S.vp.x%gM)+gM)%gM,((S.vp.y%gM)+gM)%gM,K.major);
+  if(K.axis>0){ ctx.globalAlpha=K.axis; // eixos X e Y
+    ctx.strokeStyle='#cc3333';ctx.beginPath();ctx.moveTo(0,wm(S.vp.y));ctx.lineTo(W,wm(S.vp.y));ctx.stroke();
+    ctx.strokeStyle='#33cc33';ctx.beginPath();ctx.moveTo(wm(S.vp.x),0);ctx.lineTo(wm(S.vp.x),H);ctx.stroke(); }
+  ctx.restore();
   ctx.setLineDash([]);
 }
 
@@ -53,7 +52,7 @@ function applyStyle(ctx,e,sel){
   var ly=getLy(e.ly);
   ctx.strokeStyle=sel?'#60b8ff':effCol(e);
   ctx.fillStyle=ctx.strokeStyle;
-  ctx.lineWidth=effLw(e);
+  ctx.lineWidth=screenLw(ctx,effLw(e));
   setDash(ctx,effLd(e));
   ctx.shadowBlur=sel?8:0;ctx.shadowColor=sel?'#4d9ef7':'transparent';
 }

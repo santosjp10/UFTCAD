@@ -11,8 +11,9 @@
    • Faixa: em "Automática", fica compacta em janelas com menos de 900 px de
      altura ou 1520 px de largura; em telas estreitas (≤ 900 px) vale a regra antiga.
    ═══════════════════════════════════════════════════════════════════ */
-var AP={tema:'escuro',letras:'1',faixa:'auto'},AP_OPC={tema:['escuro','claro'],letras:['1','1.2','1.4'],faixa:['auto','completa','compacta']};
-(function(){ try{ var o=JSON.parse(localStorage.getItem('educad.aparencia')||'{}')||{}; Object.keys(AP_OPC).forEach(function(k){ if(AP_OPC[k].indexOf(o[k])>=0) AP[k]=o[k]; }); }catch(e){} })();
+var AP={tema:'escuro',letras:'1',faixa:'auto',linhas:'normal',grade:30},AP_OPC={tema:['escuro','claro'],letras:['1','1.2','1.4'],faixa:['auto','completa','compacta'],linhas:['finas','normal','fortes']};
+function apNum(v){ v=Math.round(+v); return isFinite(v)?Math.max(0,Math.min(100,v)):30; }
+(function(){ try{ var o=JSON.parse(localStorage.getItem('educad.aparencia')||'{}')||{}; Object.keys(AP_OPC).forEach(function(k){ if(AP_OPC[k].indexOf(o[k])>=0) AP[k]=o[k]; }); if(typeof o.grade==='number') AP.grade=apNum(o.grade); }catch(e){} })();
 function apLight(){ return AP.tema==='claro'; }
 function apCompact(){ if(window.innerWidth<=900) return false; return AP.faixa==='compacta'||(AP.faixa==='auto'&&(window.innerHeight<900||window.innerWidth<1520)); }
 
@@ -37,17 +38,32 @@ function apHook(ctx){
     Object.defineProperty(ctx,p,{configurable:true,get:function(){ return d.get.call(this); },set:function(v){ d.set.call(this,apMapOn()?apInk(v):(v==='#2b2e36'&&apLight()?AP_FIX[v]:v)); }}); });
 }
 
+// ── v8.35: grade e linhas do desenho ────────────────────────────────────────
+// Intensidade da grade (0 a 100; padrão 30): transparência das linhas finas, das principais (a cada 10) e dos eixos.
+function gridInk(){ var k=AP.grade/100; return {col:apLight()?'#5b6b85':'#6b82c4',minor:.25*k,major:.6*k,axis:k?.2+.5*k:0}; }
+// Espessura na tela, no Model: antes, 0,35 mm virava 0,35 px, que o navegador pinta com um terço da cor. Agora nenhuma
+// linha tem menos de 1 px, e as mais grossas continuam mais grossas. "Finas" = como antes. Só nas telas do aplicativo:
+// PNG, SVG, PDF, DXF, folha do layout e mapa base (que tem ajuste próprio) não mudam.
+function screenOff(ctx){ return AP.linhas==='finas'||S.printing||S.space!=='model'||!AP.ctx||AP.ctx.indexOf(ctx)<0||geoActive(); }
+function screenThin(ctx,px){ return screenOff(ctx)?px:Math.max(1,px); } // cotas: nítidas, mas mais finas que o contorno
+function screenLw(ctx,mm){
+  if(screenOff(ctx)) return mm;
+  var w=Math.max(1,.6+2*mm); return AP.linhas==='fortes'?w*1.6:w;
+}
+
 // ── aplicar e guardar ───────────────────────────────────────────────────────
 function apApply(){
   var b=document.body; b.classList.toggle('light',apLight()); b.classList.toggle('compact',apCompact());
   document.documentElement.style.setProperty('--fs',AP.letras);
   var t=document.querySelector('meta[name=theme-color]'); if(t) t.setAttribute('content',apLight()?'#e3eaf2':'#0a0a1a');
+  document.querySelectorAll('input.ap-grade').forEach(function(r){ r.value=AP.grade; r.title='Intensidade da grade: '+AP.grade+'%'; });
+  document.querySelectorAll('.ap-gv').forEach(function(x){ x.textContent=AP.grade+'%'; });
   document.querySelectorAll('#ov-aparencia .ap-ops').forEach(function(g){ var k=g.getAttribute('data-ap'); g.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed',String(x.value===AP[k])); }); });
 }
 function apSet(k,v){
-  if(!AP_OPC[k]||AP_OPC[k].indexOf(v)<0) return; AP[k]=v;
-  try{ localStorage.setItem('educad.aparencia',JSON.stringify(AP)); }catch(e){}
-  apApply(); resize();
+  if(k==='grade') AP.grade=apNum(v); else if(!AP_OPC[k]||AP_OPC[k].indexOf(v)<0) return; else AP[k]=v;
+  try{ localStorage.setItem('educad.aparencia',JSON.stringify({tema:AP.tema,letras:AP.letras,faixa:AP.faixa,linhas:AP.linhas,grade:AP.grade})); }catch(e){}
+  apApply(); if(k==='grade'||k==='linhas') renderAll(); else resize();
   if(k==='tema') log('Tema '+v+'. Comando TEMA alterna; APARENCIA abre as opções.','inf');
 }
 function apOpen(){ apApply(); document.getElementById('ov-aparencia').classList.add('show'); }
@@ -55,7 +71,9 @@ function apOpen(){ apApply(); document.getElementById('ov-aparencia').classList.
 function apPixel(){ var w=document.getElementById('ws'); if(!w) return; w.style.marginTop=''; var y=w.getBoundingClientRect().top,f=Math.ceil(y-1e-3)-y; if(f>1e-3) w.style.marginTop=f+'px'; }
 (function(){ var rz=resize; resize=function(){ document.body.classList.toggle('compact',apCompact()); apPixel(); return rz.apply(this,arguments); }; })();
 window.addEventListener('load',function(){
-  [S.gG,S.gD,S.gO].forEach(apHook);
+  AP.ctx=[S.gG,S.gD,S.gO]; AP.ctx.forEach(apHook);
+  document.querySelectorAll('input.ap-grade').forEach(function(r){ r.addEventListener('input',function(){ apSet('grade',r.value); });
+    r.addEventListener('change',function(){ if(!r.closest('.ov')) r.blur(); }); }); // devolve o teclado à linha de comando
   document.querySelectorAll('.rg').forEach(function(g){ var l=g.querySelector('.rglbl'),n=l?l.textContent.trim():''; if(!n) return; g.setAttribute('aria-label',n);
     if(/^(Arquivo|Editar|Navegar|Blocos|ABNT)$/.test(n)) g.classList.add('rg-ic'); });
   document.querySelectorAll('#ov-aparencia .ap-ops button').forEach(function(x){ x.addEventListener('click',function(){ apSet(x.parentNode.getAttribute('data-ap'),x.value); }); });

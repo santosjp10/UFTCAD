@@ -14,7 +14,7 @@ var out={},small=0,n=0;document.querySelectorAll('body *').forEach(e=>{if(['SCRI
 var b=bg(e),c=over(P(cs.color),b),a=L(c),d=L(b),k=(Math.max(a,d)+.05)/(Math.min(a,d)+.05);if(k<4.5||fs<11)out[(e.id?'#'+e.id:e.tagName+'.'+e.className)+' "'+t.slice(0,28)+'" '+fs]=+k.toFixed(2)});return{n:n,small:small,ruins:out}}"""
 JANELAS={'aula guiada':"aulaOpen()",'exportar':"showExport()",'estilos de cota':"showDimStyle()",'unidades':"showUnits()",'tipos de linha':"showLineType()",'hachura':"showHatchDlg()",'modelos':"tplOpen()",'sobre':"showAbout()",'pontos':"ptOpen()",'poligonal':"poOpen()",
  'script':"scrOpen()",'planta':"plOpen()",'memorial':"mdOpen()",'gradiente':"showGradDlg()",'array':"showArrayDlg()",'fontes':"styleOpen()",'recuperar':"asShowAll()",'aparência':"apOpen()",'biblioteca':"bibOpen()",'mapa':"geoOpen()",'abertura':"showStartScreen(true)",
- 'seleção':"S.sel=[S.ents[0].id];updSelInfo();updPropsPanel()",'layout':"switchSpace('layout');titleBlockInsert()",'página':"pageSetupOpen()"}
+ 'seleção':"S.sel=[S.ents[0].id];updSelInfo();updPropsPanel()",'layout':"switchSpace('layout');titleBlockInsert()",'página':"pageSetupOpen()",'carimbo':"cbeOpen();CBE.sel=[CBE.d.cells[0].id];cbeDraw()"}
 with sync_playwright() as p:
     b=p.chromium.launch(); errs=[]
     def nova(ap,w=1366,h=768,ctx=None):

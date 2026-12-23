@@ -47,7 +47,7 @@ function cbFind(ents){
   if(!W){ var m=/_(\d+(?:\.\d+)?)$/.exec(ins.name); W=m?parseFloat(m[1]):CB_STD; }
   var fields={},frame=ents.filter(function(e){ return e.cbf==='frame'; })[0];
   ents.forEach(function(e){ if(e.cbf&&e.cbf!=='frame') fields[e.cbf]=e; });
-  if(!Object.keys(fields).length){ // carimbo antigo: campos = textos dentro da legenda, pelo campo mais próximo
+  if(!Object.keys(fields).length&&!ins.cbd){ // carimbo antigo: campos = textos dentro da legenda, pelo campo mais próximo
     var sl=cbSlots(W).f;
     ents.forEach(function(e){ if(e.tp!=='mtext'||e===ins) return; var lx=e.x-ins.x,ly=e.y-ins.y; if(lx<-0.5||ly<-0.5||lx>W+0.5||ly>CB_H+0.5) return;
       var best=null,bd=1e9; sl.forEach(function(s){ var d=Math.hypot(lx-s[1],ly-s[2]); if(d<bd&&!fields[s[0]]){ bd=d; best=s[0]; } }); if(best&&bd<6) fields[best]=e; });

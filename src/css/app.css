@@ -812,3 +812,55 @@ body.light .lydot{box-shadow:0 0 0 1px #5b6b85}
 input.ap-grade{accent-color:var(--acc);width:calc(105px*var(--fs));height:16px;margin:0;padding:0;cursor:pointer}
 .ap-rg{display:flex;align-items:center;gap:10px;font-size:calc(11px*var(--fs));color:var(--t2)}
 .modal .ap-rg input.ap-grade{flex:1;width:auto;margin:0;padding:0;border:none;background:none}
+/* v8.36: modelos e editor do carimbo */
+.modal.cbe{width:min(1120px,97vw);max-height:96vh;overflow:auto;padding:12px 16px;box-sizing:border-box}
+.cbe h3{margin-bottom:8px;padding-bottom:7px}
+.cbe-main{display:flex;gap:12px}
+#cbe-gal{width:calc(172px*var(--fs));flex-shrink:0;max-height:min(520px,66vh);overflow-y:auto;padding-right:4px}
+.cbe-gh{font-size:calc(11px*var(--fs));color:var(--t2);margin:2px 0 5px}
+.cbe-iw{position:relative;margin-bottom:6px}
+.cbe-it{display:block;width:100%;padding:6px;background:var(--bg3);border:1px solid var(--bdr);border-radius:4px;color:var(--t0);font:calc(11px*var(--fs)) system-ui;cursor:pointer;text-align:left}
+.cbe-it:hover,.cbe-it[aria-pressed=true]{border-color:var(--acc)}
+.cbe-it[aria-pressed=true]{box-shadow:0 0 0 1px var(--acc)}
+.cbe-it svg{display:block;max-width:100%;height:auto;margin-bottom:4px}
+.cbe-x{position:absolute;right:4px;bottom:4px;width:20px;height:20px;border:none;background:none;color:var(--t1);font-size:calc(14px*var(--fs));cursor:pointer}
+.cbe-none{font-size:calc(11px*var(--fs));color:var(--t2);line-height:1.4}
+.cbe-ed{flex:1;min-width:0}
+.cbe-bar{display:flex;flex-wrap:wrap;gap:5px 10px;align-items:center;margin-bottom:7px;font-size:calc(11px*var(--fs));color:var(--t2)}
+.cbe-ops{gap:4px}
+.cbe-ops i{width:1px;height:18px;background:var(--bdr);margin:0 2px}
+.cbe .cbe-bar label{display:flex;align-items:center;gap:5px;margin:0}
+.cbe .cbe-bar input,.cbe .cbe-bar select{width:auto;margin:0;padding:3px 6px}
+.cbe .cbe-bar input[type=number]{width:calc(48px*var(--fs))}
+.cbe .cbe-bar #cbe-w{width:calc(56px*var(--fs))}
+.cbe .btn{padding:4px 8px}
+.cbe .btn:disabled,.cbe input:disabled,.cbe select:disabled,.cbe textarea:disabled{opacity:.45;cursor:default}
+#cbe-size{margin-left:auto}
+#cbe-stage{position:relative;display:grid;grid-template-columns:calc(46px*var(--fs)) auto;grid-template-rows:calc(24px*var(--fs)) auto;justify-content:start;overflow:auto;max-height:44vh;padding:4px;border:1px solid var(--bdr);border-radius:4px;background:var(--bg1);outline:none;touch-action:none}
+#cbe-stage:focus-visible{border-color:var(--acc)}
+.cbe-top{grid-column:2;display:flex}
+.cbe-left{grid-column:1;grid-row:2}
+.cbe-top>div,.cbe-left>div{box-sizing:border-box;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}
+.cbe-top>div{border-left:1px solid var(--bdr)}
+.cbe-left>div{border-top:1px solid var(--bdr)}
+.cbe .cbe-top input,.cbe .cbe-left input{width:96%;max-width:calc(44px*var(--fs));margin:0;padding:0 1px;text-align:center;height:calc(16px*var(--fs));max-height:100%;box-sizing:border-box}
+.cbe-box{grid-column:2;grid-row:2;position:relative;cursor:cell;user-select:none}
+.cbe-box svg{display:block}
+.cbe-edge{position:absolute}
+.cbe-edge.x{width:7px;cursor:col-resize}
+.cbe-edge.y{height:7px;cursor:row-resize}
+.cbe-edge:hover{background:var(--acc);opacity:.6}
+#cbe-over{min-height:calc(15px*var(--fs));font-size:calc(11px*var(--fs));color:var(--acc2);margin:3px 0}
+#cbe-which{font-size:calc(11px*var(--fs));color:var(--t1);margin-bottom:5px}
+.cbe-row{display:flex;gap:10px;margin-bottom:6px}
+.cbe .cbe-row label{flex:1;min-width:0;margin:0}
+.cbe .cbe-row .g2{flex:2}
+.cbe .cbe-row .g3{flex:3}
+.cbe .cbe-row input,.cbe .cbe-row select{margin:2px 0 0;box-sizing:border-box}
+.cbe textarea{width:100%;box-sizing:border-box;margin-top:2px;padding:4px 8px;background:var(--bg3);border:1px solid var(--bdr);border-radius:3px;color:var(--t0);font:calc(12px*var(--fs)) system-ui;resize:vertical;outline:none}
+.cbe textarea:focus{border-color:var(--acc)}
+#cbe-msg{min-height:calc(16px*var(--fs));font-size:calc(11px*var(--fs));color:var(--t1)}
+#cbe-msg.er{color:var(--red)}
+.cbe-act{align-items:center}
+.cbe .cbe-act label{display:flex;align-items:center;gap:6px;margin:0}
+.cbe .cbe-act input{margin:0;width:calc(170px*var(--fs))}

@@ -241,7 +241,7 @@ Na aba **Educacional**, o botão **🎓 Aula guiada** (ou o comando `AULA`) abre
 Desenhe no **Model** em verdadeira grandeza e monte a prancha num **Layout**:
 
 1. A viewport já vem na escala da ISO 5455 que cabe na folha. Para mudar, use **Escala da viewport** na barra inferior.
-2. Use **🗂 Carimbo ABNT** para inserir a margem e a legenda. Os campos são editados com duplo clique.
+2. Use **🗂 Carimbo ABNT** para inserir a margem e a legenda. Os campos são editados com duplo clique. Em **▦ Modelos** (`CARIMBOEDIT`) há sete modelos prontos e um editor: quantidade, largura e altura de linhas e colunas; mesclar, dividir, excluir e redimensionar células; rótulo, texto, altura e alinhamento; e campos automáticos (escala, folha, formato, data, arquivo, unidade). Os modelos próprios ficam no navegador e podem ser exportados em arquivo para a turma.
 3. Textos, cotas e notas podem ser feitos direto na folha, em mm.
 4. Para ajustar o enquadramento, dê duplo clique na viewport (**MSPACE**); use a roda do mouse para zoom e arraste para mover a vista.
 5. Para detalhes ampliados, use `MV` (MVIEW): Poligonal, Objeto (um círculo vira o recorte do detalhe) ou 2/3/4 viewports. Use ❄ nas camadas para congelá-las só na viewport atual e 🔒 para travar a escala.
@@ -362,6 +362,7 @@ python tests/test_contorno_alongar.py # 64 testes: BOUNDARY, gradiente, LENGTHEN
 python tests/test_poligono.py      # 27 testes: POLYGON na sequência do AutoCAD, opções clicáveis (v8.31)
 python tests/test_camadas_cmd.py   # 28 testes: LAYMCH e COPYTOLAYER (v8.32)
 python tests/test_v833.py          # 46 testes: raio com vírgula, teclas F e Ctrl+Z na linha de comando, conferência final da Aula guiada, normas (v8.33)
+python tests/test_carimbo_modelos.py # 55 testes: modelos de carimbo e editor de células (v8.36)
 python tests/test_aparencia.py     # 43 testes: tema claro, letras de 11 px ou mais, contraste, faixa compacta, grade e linhas na tela (v8.35)
 ```
 

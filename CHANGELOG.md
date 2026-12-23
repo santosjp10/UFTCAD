@@ -1,5 +1,16 @@
 # Changelog
 
+## v8.36 — Modelos de carimbo e editor de células
+
+- **▦ Modelos**, na barra do layout (comando `CARIMBOEDIT`): modelos ABNT padrão, Compacto, Acadêmico, Topográfico, Construção rural, Peças e máquinas e Em branco. Ao trocar de modelo, os textos dos campos em comum são mantidos.
+- **Editor do carimbo:** quantidade de linhas e colunas; largura de cada coluna e altura de cada linha; inserir e excluir linhas, colunas e células; mesclar e dividir; redimensionar uma célula sozinha, por valor ou arrastando a borda; desfazer e refazer.
+- **Textos:** rótulo, texto (várias linhas), altura e alinhamento de cada célula. Aviso quando o texto não cabe. Os textos continuam editáveis direto na folha, e duplo clique numa célula vazia abre o editor nela.
+- **Campos automáticos:** `{escala}`, `{folha}`, `{formato}`, `{data}`, `{arquivo}` e `{unidade}`. Escala, folha e formato acompanham o layout; o que for escrito à mão no lugar é respeitado.
+- **Largura** automática (178 mm ou a folha), toda a largura útil ou fixa, no canto direito ou esquerdo.
+- **Meus modelos:** guardados no navegador, com exportação e importação em arquivo `.json`.
+- A definição segue no desenho (salvar, desfazer, duplicar layout) e sai no PDF e no DXF como bloco e textos. O botão **Carimbo ABNT** e os desenhos antigos não mudam.
+- Novos módulos `57-carimbo-modelos.js` e `58-carimbo-editor.js`. Testes: `tests/test_carimbo_modelos.py` (55). Total de **1923 testes**.
+
 ## v8.35 — Grade mais suave e ajustável; linhas do desenho nítidas
 
 - **Linhas do desenho:** na tela, nenhuma linha tem menos de 1 px. Antes, uma linha de 0,35 mm era pintada com 0,35 px e aparecia com cerca de um terço da cor, quase igual à grade. As linhas mais grossas continuam mais grossas, e as cotas ficam mais finas que o contorno.

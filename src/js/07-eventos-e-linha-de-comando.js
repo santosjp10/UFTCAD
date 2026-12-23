@@ -587,7 +587,7 @@ function onCmdKey(e){
     'X':'explode','EXPLODE':'explode','EXPLODIR':'explode',
     'RECUPERAR':'recover','RECOVER':'recover','DRAWINGRECOVERY':'recover','SAVETIME':'savetime','LIMPARRECUPERACAO':'asclear',
     'PDF':'pdf','EXPORTPDF':'pdf','PLOT':'pagesetup','PLOTAR':'pagesetup','PAGESETUP':'pagesetup','PAGINA':'pagesetup',
-    'MS':'mspace','MSPACE':'mspace','PS':'pspace','PSPACE':'pspace','MV':'mview','MVIEW':'mview','CARIMBO':'carimbo','TITLEBLOCK':'carimbo','LAYOUT':'newlayout','NOVOLAYOUT':'newlayout','MODEL':'model','MODELO':'model',
+    'MS':'mspace','MSPACE':'mspace','PS':'pspace','PSPACE':'pspace','MV':'mview','MVIEW':'mview','CARIMBO':'carimbo','TITLEBLOCK':'carimbo','CARIMBOEDIT':'carimboedit','CARIMBOS':'carimboedit','CARIMBOMODELO':'carimboedit','LAYOUT':'newlayout','NOVOLAYOUT':'newlayout','MODEL':'model','MODELO':'model',
     'TELACHEIA':'fullscreen','FULLSCREEN':'fullscreen','FS':'fullscreen','LIMPA':'cleanscreen','CLEANSCREENON':'cleanscreen','CLEANSCREENOFF':'cleanscreen','INSTALAR':'install','APARENCIA':'aparencia','APARÊNCIA':'aparencia','TEMA':'tema',
     'DXFOUT':'dxfout','DWGOUT':'dwgout','EXPORT':'export','EXP':'export',
     'DDIM':'ddim','DIMSTYLE':'ddim','DST':'ddim','DIMSTY':'ddim','DEMO':'demo',
@@ -652,6 +652,7 @@ function onCmdKey(e){
     case 'pspace':mspaceExit();break;
     case 'mview':setTool('mview');break;
     case 'carimbo':titleBlockInsert();break;
+    case 'carimboedit':cbeOpen();break;
     case 'newlayout':layoutNew();break;
     case 'model':switchSpace('model');break;
     case 'cleanscreen':toggleCleanScreen();break;
@@ -688,7 +689,7 @@ function onCmdKey(e){
     case 'open':openDoc();break;
     case 'ly':showAddLayer();break;
     case 'help':
-      log('═══ COMANDOS EduCAD v8.35 — digite e confirme com Enter ou Espaço ═══','inf');
+      log('═══ COMANDOS EduCAD v8.36 — digite e confirme com Enter ou Espaço ═══','inf');
       log('DESENHO: L=Linha  PL=Polilinha  REC=Retângulo  C=Círculo  A=Arco  EL=Elipse  POL=Polígono  SPL=Spline  H=Hachura  GD=Gradiente  BO=Contorno (polilinha da área)','inf');
       log('PONTOS: PO=Ponto  PONTOS=Importar tabela de coordenadas (Excel/CSV)  |  durante PL/L/SPL, cole uma lista de coordenadas na linha de comando','inf');
       log('SCRIPTS: SCRIPT=Executar/editar .scr  GRAVARSCRIPT=Gravar  #SET #FOR #REPEAT #IF #END {expressão}  |  sem janela: -LAYER  -TEXT  -POLYGON  ZOOM E  |  variáveis: OSMODE ORTHOMODE CLAYER TEXTSIZE HPNAME HPSCALE HPANG','inf');
@@ -702,7 +703,7 @@ function onCmdKey(e){
       log('BLOCOS: B=Criar bloco  I=Inserir bloco','inf');
       log('MEDIR: DI=Distância  AA=Área  |  NAVEGAR: P=Pan  R ou RE=Redesenhar','inf');
       log('ZOOM: Z=Zoom [Tudo/Centro/Extensão/Anterior/Escala/Janela/Objeto, nX, 1/50XP]  ZE=Extensão  ZJ=Janela  ZP=Anterior  ZA=Tudo  ZO=Objeto  ZC=Centro  ZS=Escala  |  duplo clique no botão do meio = Extensão','inf');
-      log('LAYOUT: MV=Viewports  MS/PS=Entrar/sair da viewport  CARIMBO  LAYOUT=Novo layout  PAGESETUP ou PLOT  PDF','inf');
+      log('LAYOUT: MV=Viewports  MS/PS=Entrar/sair da viewport  CARIMBO  CARIMBOEDIT=Modelos e edição do carimbo  LAYOUT=Novo layout  PAGESETUP ou PLOT  PDF','inf');
       log('ARQUIVO: NEW  OPEN  SAVE (nome, formato e pasta)  QSAVE/Ctrl+S (regrava)  EXPORT  DXFIN  IMPORTDXF  RECUPERAR  SAVETIME  LIMPARRECUPERACAO','inf');
       log('  NEW/Ctrl+N = Novo com modelo: Padrão, Mecânico, Arquitetônico ou Topográfico (e Meus modelos)','inf');
       log('  BIBLIOTECA/Ctrl+3 = Biblioteca de blocos (portas, janelas, louças, móveis, marcos, postes, drenagem, vegetação…)','inf');

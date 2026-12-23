@@ -3,7 +3,7 @@
    Ver LICENSE e AUTORIA.md — https://github.com/santosjp10/UFTCAD */
 
 /* ═══════════════════════════════════════════════════════════
-   EduCAD 2D v8.32 — Software Educacional Livre (GPL-3.0-or-later)
+   EduCAD 2D v8.33 — Software Educacional Livre (GPL-3.0-or-later)
    Estado 100% global em objeto S (state)
    ═══════════════════════════════════════════════════════════ */
 
@@ -11,7 +11,7 @@
 var S = {
   ents: [],
   layers: [
-    {id:0,nm:'0',         col:'#dce4f5',vis:true,lock:false,ld:'solid', lw:.35}, // v8.10: espessuras compatíveis com o AutoCAD/NBR 8403 (antes .7/.35/.5/.35)
+    {id:0,nm:'0',         col:'#dce4f5',vis:true,lock:false,ld:'solid', lw:.35}, // v8.10: espessuras compatíveis com o AutoCAD/NBR 16861 (antes .7/.35/.5/.35)
     {id:1,nm:'Construção',col:'#556688',vis:true,lock:false,ld:'center',lw:.18},
     {id:2,nm:'Dimensão',  col:'#f0c040',vis:true,lock:false,ld:'solid', lw:.18},
     {id:3,nm:'Hachura',   col:'#6080a0',vis:true,lock:false,ld:'solid', lw:.18},
@@ -77,7 +77,7 @@ window.addEventListener('load', function() {
   }
   updLTSel();
   updDimStyleSel();
-  log('EduCAD 2D v8.32 — © 2026 Jacinto Pereira Santos (UFT) — Software Livre GPL-3.0-or-later','inf');
+  log('EduCAD 2D v8.33 — © 2026 Jacinto Pereira Santos (UFT) — Software Livre GPL-3.0-or-later','inf');
   log('Uso educacional | Não afiliado ao AutoCAD® ou qualquer software comercial','inf');
   log('Modo SELECT ativo. Clique para selecionar. HELP = lista de comandos.','inf');
   log('Novo desenho em branco. DDIM = estilos de cota  |  DEMO = desenho de exemplo','inf');

@@ -59,11 +59,39 @@ function exHatchAt(p){ return exModel().some(function(e){ if(e.tp!=='hatch') ret
 function exCandidates(S2,axis,pred){ var v={}; S2.forEach(function(s){ [s[axis+'1'],s[axis+'2']].forEach(function(q){ if(pred(q)) v[Math.round(q*1000)/1000]=q; }); }); return Object.keys(v).map(function(k){return v[k];}); }
 function exLayouts(){ return (S.layouts||[]).map(function(L){ return {L:L,ents:L.id===S.space?S.ents:L.ents}; }); }
 
+// ── v8.33: conferência final (o que está sobrando ou repetido) ──────────────
+// Não contam como sobra: textos, cotas, hachuras, pontos e blocos; linhas de construção (XLINE/RAY), objetos na camada
+// Construção e linhas de centro. Assim o aluno pode manter linhas auxiliares, desde que na camada ou no tipo certo.
+function exAux(e){ return e.tp==='xline'||e.tp==='ray'||/^constru/i.test(exLayerName(e))||/^(center|dashdot)$/.test(exLd(e)); }
+function exEdges(P){ return P.map(function(a,i){ var b=P[(i+1)%P.length]; return {x1:a.x,y1:a.y,x2:b.x,y2:b.y}; }); }
+function exAt(s){ return exFmt({x:s.x1,y:s.y1})+' a '+exFmt({x:s.x2,y:s.y2}); }
+function exOverlap(a,b){ // trecho comum de dois segmentos colineares
+  var L=Math.hypot(a.x2-a.x1,a.y2-a.y1),ux=(a.x2-a.x1)/L,uy=(a.y2-a.y1)/L;
+  function off(x,y){ return Math.abs((x-a.x1)*uy-(y-a.y1)*ux); } function pos(x,y){ return (x-a.x1)*ux+(y-a.y1)*uy; }
+  if(off(b.x1,b.y1)>EX_TOL||off(b.x2,b.y2)>EX_TOL) return 0;
+  var p=pos(b.x1,b.y1),q=pos(b.x2,b.y2); return Math.min(L,Math.max(p,q))-Math.max(0,Math.min(p,q));
+}
+// segs: segmentos esperados; circs: [[cx,cy,r]…]
+function exClean(segs,circs){
+  var M=exModel().filter(function(e){ var l=getLy(e.ly); return (!l||l.vis)&&!exAux(e); }),D=exSegs().filter(function(s){ return !exAux(s.e); }),i,j;
+  function bad(e,msg){ return {ok:false,msg:msg+' Apague o que sobrou ou, se for linha auxiliar, passe-a para a camada Construção.',ids:[e.id]}; }
+  for(i=0;i<D.length;i++) if(!exCovered(segs,exP(D[i].x1,D[i].y1),exP(D[i].x2,D[i].y2))) return bad(D[i].e,'Há uma linha que não faz parte do desenho: de '+exAt(D[i])+'.');
+  for(i=0;i<D.length;i++) for(j=i+1;j<D.length;j++) if(exOverlap(D[i],D[j])>EX_TOL) return bad(D[j].e,'Há linhas repetidas, uma sobre a outra: de '+exAt(D[j])+'.');
+  var C=M.filter(function(e){ return e.tp==='circ'; });
+  for(i=0;i<C.length;i++){ var c=C[i],at='centro '+exFmt({x:c.cx,y:c.cy})+', raio '+gNum(c.r);
+    if(!(circs||[]).some(function(q){ return Math.abs(q[0]-c.cx)<=EX_TOL&&Math.abs(q[1]-c.cy)<=EX_TOL&&Math.abs(q[2]-c.r)<=EX_TOL; })) return bad(c,'Há um círculo que não faz parte do desenho: '+at+'.');
+    for(j=0;j<i;j++) if(Math.hypot(C[j].cx-c.cx,C[j].cy-c.cy)<=EX_TOL&&Math.abs(C[j].r-c.r)<=EX_TOL) return bad(c,'Há círculos repetidos, um sobre o outro: '+at+'.'); }
+  for(i=0;i<M.length;i++){ var e=M[i]; if(e.tp==='arc'||e.tp==='ell'||e.tp==='spline'||(e.tp==='pl'&&plHasArc(e))) return bad(e,'Há uma curva que não faz parte do desenho.'); }
+  return {ok:true};
+}
+function exCleanStep(fn){ return {t:'Conferência final',fim:true,i:'O desenho deve ter só o que foi pedido: sem linhas ou círculos sobrando nem repetidos.',
+  h:'Clique em <b>Verificar</b>: o objeto a corrigir fica selecionado. Use <code>E</code> (Apagar) ou mude-o para a camada <b>Construção</b>. Linhas de centro e cotas não contam como sobra.',c:fn}; }
+
 // ── exercícios ──────────────────────────────────────────────────────────────
 var EX_LIST=[
  {id:'placa',title:'1. Placa de identificação de parcela',level:'Iniciante · 15 min',
   goal:'Coordenadas absolutas e relativas, círculos, cópia e cotagem com o estilo ABNT.',
-  norm:'NBR 10126 (cotagem)',view:{x:-20,y:-30,w:170,h:130},
+  norm:'NBR 17068 (cotagem)',view:{x:-20,y:-30,w:170,h:130},
   intro:'Uma placa de 120 × 80 mm com quatro furos de fixação de Ø8, a 10 mm das bordas, identifica cada parcela do experimento.',
   steps:[
    {t:'Contorno da placa',i:'Desenhe um retângulo de 120 × 80 mm com o canto inferior esquerdo em <b>0,0</b>.',
@@ -80,11 +108,12 @@ var EX_LIST=[
     c:function(){ return exAll([function(){return exHasDim(120,'dim','ABNT');},function(){return exHasDim(80,'dim','ABNT');}]); }},
    {t:'Cota do furo',i:'Cote o diâmetro de um dos furos (<b>Ø8</b>) com <code>DDI</code>.',
     h:'<code>DDI</code>: clique no centro do furo (OSNAP Centro), num ponto da circunferência e no lugar do texto.',
-    c:function(){ return exHasDim(8,'dimd','ABNT'); }}
+    c:function(){ return exHasDim(8,'dimd','ABNT'); }},
+   exCleanStep(function(){ return exClean(exEdges(exRectPts(0,0,120,80)),[[10,10,4],[110,10,4],[10,70,4],[110,70,4]]); })
   ]},
  {id:'vistas',title:'2. Vistas ortográficas — bloco com degrau',level:'Intermediário · 30 min',
   goal:'Projeção no 1º diedro: vista frontal, superior e lateral esquerda alinhadas, aresta oculta e cotagem.',
-  norm:'NBR 10067 (vistas) · NBR 8403 (linhas) · NBR 10126 (cotagem)',view:{x:-30,y:-110,w:220,h:170},
+  norm:'NBR 17006 (vistas) · NBR 16861 (linhas) · NBR 17068 (cotagem)',view:{x:-30,y:-110,w:220,h:170},
   intro:'Peça de 60 (largura) × 40 (altura) × 30 (profundidade), com um degrau de 30 × 20 no lado direito, em toda a profundidade. No 1º diedro, a vista superior fica <b>abaixo</b> da frontal e a vista lateral esquerda fica <b>à direita</b> dela.',
   steps:[
    {t:'Vista frontal',i:'Desenhe o contorno da vista frontal pelos vértices <b>0,0 → 60,0 → 60,20 → 30,20 → 30,40 → 0,40</b> e feche.',
@@ -105,15 +134,18 @@ var EX_LIST=[
     c:function(){ var S2=exSegs(),x0=EXA.sideX; if(x0===undefined){ var r=EX_LIST[1].steps[2].c(); if(!r.ok) return {ok:false,msg:'Faça antes a vista lateral esquerda.'}; x0=EXA.sideX; }
       var a=exP(x0,20),b=exP(x0+30,20);
       if(exCovered(S2,a,b,function(e){ var ld=exLd(e); return ld==='dashed'||ld==='hidden'; })) return {ok:true};
-      if(exCovered(S2,a,b)) return {ok:false,msg:'A linha em y = 20 existe, mas está contínua. Aresta oculta usa linha tracejada (NBR 8403).'};
+      if(exCovered(S2,a,b)) return {ok:false,msg:'A linha em y = 20 existe, mas está contínua. Aresta oculta usa linha tracejada (NBR 16861).'};
       return {ok:false,msg:'Falta a aresta oculta de '+exFmt(a)+' a '+exFmt(b)+', tracejada.'}; }},
    {t:'Cotagem',i:'Com o estilo <b>ABNT</b>, cote a largura <b>60</b>, a altura <b>40</b> e a profundidade <b>30</b> (cada medida uma única vez, na vista que melhor a mostra).',
     h:'Largura e altura na vista frontal; a profundidade na vista superior ou na lateral. Use <code>DLI</code> e o OSNAP Extremidade.',
-    c:function(){ return exAll([function(){return exHasDim(60,'dim','ABNT');},function(){return exHasDim(40,'dim','ABNT');},function(){return exHasDim(30,'dim','ABNT');}]); }}
+    c:function(){ return exAll([function(){return exHasDim(60,'dim','ABNT');},function(){return exHasDim(40,'dim','ABNT');},function(){return exHasDim(30,'dim','ABNT');}]); }},
+   exCleanStep(function(){ var S2=exSegs(),x0=EXA.sideX,y0=null; exCandidates(S2,'y',function(y){return y<-EX_TOL;}).forEach(function(y){ if(exPoly(S2,exRectPts(0,y-30,60,30)).ok&&exCovered(S2,exP(30,y),exP(30,y-30))) y0=y; });
+     if(x0===undefined||y0===null) return {ok:false,msg:'Conclua antes as três vistas.'};
+     return exClean([].concat(exEdges([exP(0,0),exP(60,0),exP(60,20),exP(30,20),exP(30,40),exP(0,40)]),exEdges(exRectPts(0,y0-30,60,30)),[{x1:30,y1:y0,x2:30,y2:y0-30}],exEdges(exRectPts(x0,0,30,40)),[{x1:x0,y1:20,x2:x0+30,y2:20}])); })
   ]},
  {id:'horta',title:'3. Planta de canteiros de uma horta',level:'Intermediário · 40 min',
   goal:'Camadas, cópia com espaçamento, hachura, cotas em série e prancha em escala com carimbo.',
-  norm:'NBR 8196 (escalas) · NBR 16752 (folhas) · NBR 10582 (legenda)',view:{x:-800,y:-1500,w:9600,h:8300},
+  norm:'ISO 5455 (escalas) · NBR 16752 (folhas e legenda)',view:{x:-800,y:-1500,w:9600,h:8300},
   intro:'Terreno de 8 m × 6 m com quatro canteiros de 1,20 m × 5,00 m e corredores de 0,60 m. Desenhe em milímetros, em verdadeira grandeza: 8 m = 8000.',
   steps:[
    {t:'Camada do terreno',i:'Crie a camada <b>Terreno</b> e torne-a atual.',
@@ -145,15 +177,18 @@ var EX_LIST=[
         var cb=E.some(function(e){return e.tp==='insert'&&/^CARIMBO/.test(e.name);}),tit=E.some(function(e){return e.tp==='mtext'&&e.txt==='TÍTULO DO DESENHO';});
         if(vp.length&&cb&&!tit) return {ok:true};
         if(i===LS.length-1){ if(!vp.length) return {ok:false,msg:'A viewport do layout não está em 1:50.'}; if(!cb) return {ok:false,msg:'Falta inserir o Carimbo ABNT no layout.'}; return {ok:false,msg:'Preencha o título do desenho no carimbo (duplo clique em "TÍTULO DO DESENHO").'}; } }
-      return {ok:false,msg:''}; }}
+      return {ok:false,msg:''}; }},
+   exCleanStep(function(){ var g=exEdges(exRectPts(0,0,8000,6000)); for(var i=0;i<4;i++) g=g.concat(exEdges(exRectPts(700+1800*i,500,1200,5000))); return exClean(g); })
   ]}
 ];
 
 // ── verificação ─────────────────────────────────────────────────────────────
 function exState(){ var X=EX_LIST[EXA.cur],res=X.steps.map(function(s){ try{ return s.c(); }catch(err){ return {ok:false,msg:'Erro na verificação: '+err.message}; } });
+  X.steps.forEach(function(s,i){ if(s.fim&&res[i].ok&&res.slice(0,i).some(function(r){ return !r.ok; })) res[i]={ok:false,msg:'Conclua antes os outros passos.'}; }); // só aparece como feita no fim
   var first=-1; for(var i=0;i<res.length;i++) if(!res[i].ok){ first=i; break; } return {X:X,res:res,cur:first}; }
 function exCheck(manual){
   if(!EXA.open) return; var st=exState(),X=st.X,key=X.id;
+  if(manual&&st.cur>=0&&st.res[st.cur].ids&&S.space==='model'&&S.tool==='select'&&!S.grip){ S.sel=st.res[st.cur].ids.slice(); renderAll(); updSelInfo(); }
   st.res.forEach(function(r,i){ var k=key+':'+i; if(r.ok&&!EXA.last[k]&&EXA.started){ log('✓ Aula guiada — passo '+(i+1)+' concluído: '+X.steps[i].t+'.','ok'); } EXA.last[k]=r.ok; });
   if(st.cur<0&&EXA.started&&!EXA.finished){ EXA.finished=Date.now(); var sec=Math.round((EXA.finished-EXA.started)/1000); var prev=EXA.done[key];
     EXA.done[key]={t:sec,best:prev&&prev.best?Math.min(prev.best,sec):sec,date:new Date().toISOString()}; try{ localStorage.setItem('educad-aula',JSON.stringify(EXA.done)); }catch(e){}
@@ -190,6 +225,7 @@ function exRender(st,manual){
     fin.textContent='🏁 Exercício concluído em '+exTime(sec)+'. Salve o desenho (Ctrl+S) ou gere o PDF da prancha.'; body.appendChild(fin);
     if(EXA.cur<EX_LIST.length-1){ var nx=exEl('button','btn p aula-next','Próximo exercício →'); nx.type='button'; nx.addEventListener('click',function(){ exSelect(EXA.cur+1); }); body.appendChild(nx); } }
   var rs=exEl('button','btn s aula-restart','↺ Recomeçar'); rs.type='button'; rs.addEventListener('click',exStart); body.appendChild(rs);
+  if(manual){ var fbv=body.querySelector('.aula-fb'); if(fbv) fbv.scrollIntoView({block:'nearest'}); } // v8.33: a mensagem fica à vista em telas baixas
 }
 function exZoom(v){ var pw=EXA.open?330:0,W=cvW()-pw,H=cvH(),sc=Math.min(W/v.w,H/v.h)*0.9; S.vp={x:pw+W/2-(v.x+v.w/2)*sc,y:H/2+(v.y+v.h/2)*sc,sc:sc}; renderAll(); updStatus(); } // a vista fica à direita do painel
 function exStart(){

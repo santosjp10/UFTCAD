@@ -1,6 +1,6 @@
-# Pré-validação automática — EduCAD 2D v8.32
+# Pré-validação automática — EduCAD 2D v8.33
 
-Feita em 15/12/2026 com leitores de DXF independentes do EduCAD, antes da conferência no AutoCAD e no ZWCAD (que só pode ser feita por uma pessoa, com as licenças da instituição).
+Feita em 22/12/2026 com leitores de DXF independentes do EduCAD, antes da conferência no AutoCAD e no ZWCAD (que só pode ser feita por uma pessoa, com as licenças da instituição).
 
 Leitores: **ezdxf** 1.4.5 (auditoria completa, igual em espírito ao AUDIT do AutoCAD), **dxf-parser** e **dxf** (Node.js, usados por visualizadores web; o segundo também desenha o arquivo).
 

@@ -32,7 +32,7 @@ function tplLy(id,nm,col,ld,lw,plot){ return {id:id,nm:nm,col:col,vis:true,lock:
 function tplDim(base,over){ var s=JSON.parse(JSON.stringify(DS_DEFAULT)); if(base==='ABNT'){ s.decSep=','; s.zTrail=true; s.txtAlign='aligned'; s.txtPos='above'; s.baseInc=7; } Object.keys(over).forEach(function(k){ s[k]=over[k]; }); return s; }
 var TEMPLATES=[
  {id:'padrao',nome:'Padrão',icone:'□',desc:'O desenho inicial de sempre do EduCAD: milímetros, camadas 0, Construção, Dimensão e Hachura, folha A4 paisagem.',padrao:true},
- {id:'mecanico',nome:'Desenho Mecânico',icone:'⚙',norma:'NBR 8403 (linhas) · NBR 10067 (vistas) · NBR 10126 (cotagem) · NBR 12298 (hachuras)',
+ {id:'mecanico',nome:'Desenho Mecânico',icone:'⚙',norma:'NBR 16861 (linhas) · NBR 17006 (vistas) · NBR 17068 (cotagem) · NBR 17067 (cortes e hachuras)',
   desc:'Peças e componentes: vistas ortográficas, cortes, cotagem ABNT e escalas de ampliação ou redução.',
   units:{insertScale:'mm',lenPrec:2,angType:'decimal_deg',angPrec:1},fmt:'A4',land:true,vp:1,anno:1,font:'ISOCPEUR',grid:[10,1],ltscale:0.5,txtPaper:3.5,hatch:'ANSI31',
   layers:[tplLy(0,'0','#ffffff','solid',.25),tplLy(10,'CONTORNO','#ffffff','solid',.5),tplLy(11,'OCULTA','#ffff00','hidden',.35),tplLy(12,'CENTRO','#ff4040','center',.18),
@@ -42,7 +42,7 @@ var TEMPLATES=[
   blocks:['RUGOSIDADE','CORTE_SETA'],
   campos:{titulo:'PEÇA — VISTAS ORTOGRÁFICAS',disc:'Desenho Técnico Mecânico'},
   dicas:'Desenhe as arestas visíveis na camada CONTORNO, as ocultas em OCULTA e os eixos em CENTRO; cortes: plano em CORTE-PLANO e hachura ANSI31 na camada HACHURA. Símbolos (rugosidade, seta de corte, marca de centro, solda): Biblioteca de blocos (Ctrl+3).'},
- {id:'arquitetonico',nome:'Desenho Arquitetônico',icone:'⌂',norma:'NBR 6492 (representação de projetos de arquitetura) · NBR 8403',
+ {id:'arquitetonico',nome:'Desenho Arquitetônico',icone:'⌂',norma:'NBR 6492 (representação de projetos de arquitetura) · NBR 16861',
   desc:'Plantas baixas, cortes e fachadas em metros (cotas 3,50), escala 1:50, cotas com traço oblíquo.',
   units:{insertScale:'m',lenPrec:2,angType:'decimal_deg',angPrec:0},fmt:'A3',land:true,vp:1/50,anno:1/50,font:'Arial',grid:[1,0.05],ltscale:null,txtPaper:2.5,hatch:'ANSI31',offset:0.15,
   layers:[tplLy(0,'0','#ffffff','solid',.25),tplLy(10,'ARQ-PAREDE','#ffffff','solid',.5),tplLy(11,'ARQ-PAREDE-HACH','#808080','solid',.09),tplLy(12,'ARQ-PORTA','#ffff00','solid',.25),

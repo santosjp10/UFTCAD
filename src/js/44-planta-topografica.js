@@ -10,10 +10,10 @@
      coordenadas nas quatro bordas), polígono preenchido, vértices,
      rótulos sem sobreposição (com chamadas), cotas dos lados, NQ, escala
      gráfica e numérica, quadro de coordenadas/distâncias/azimutes,
-     totais, convenções, notas e carimbo ABNT NBR 10582.
+     totais, convenções, notas e carimbo ABNT NBR 16752.
    • Sistema: UTM / SIRGAS 2000; fuso e hemisfério pela longitude média
      (dois fusos → fuso do centroide e nota).
-   • Escala e folha automáticas (NBR 10068), escala exata, sem "ajustar à
+   • Escala e folha automáticas (NBR 16752), escala exata, sem "ajustar à
      página": folha fixa → maior escala que cabe; escala fixa → menor folha
      que cabe; nada fixo → menor folha com escala ≥ 1:5.000 em que o quadro
      também cabe. Se nada couber: várias folhas + folha de articulação.
@@ -513,7 +513,7 @@ window.addEventListener('load',function(){
    '<label>Escala <select id="pl-den"><option value="">Automática</option>'+PL_SCALES.map(function(s){ return '<option value="'+s+'">'+plDen(s)+'</option>'; }).join('')+'</select></label>'+
    '<label>Folha <select id="pl-fmt"><option value="">Automática</option>'+PL_SHEETS.map(function(f){ return '<option>'+f+'</option>'; }).join('')+'</select></label>'+
    '<label>Orientação <select id="pl-or">'+opt([['','Automática'],['p','Paisagem'],['r','Retrato']])+'</select></label></fieldset>'+
-   '<fieldset class="pl-fs"><legend>Carimbo (NBR 10582)</legend>'+
+   '<fieldset class="pl-fs"><legend>Carimbo (NBR 16752)</legend>'+
    inp('pl-c-inst','Instituição','UNIVERSIDADE FEDERAL DO TOCANTINS – CÂMPUS DE GURUPI')+inp('pl-c-curso','Curso / projeto','Agronomia')+inp('pl-c-disc','Disciplina','Desenho Técnico')+
    inp('pl-c-titulo','Título','PLANTA TOPOGRÁFICA')+inp('pl-c-resp','Responsáveis','')+inp('pl-c-data','Data',dt,86)+inp('pl-c-unidade','Unidade','metro',70)+'</fieldset>'+
    '<div id="pl-sum" class="po-sum pl-sum"></div></div></div>'+

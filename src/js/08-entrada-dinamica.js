@@ -48,7 +48,8 @@ function diKey(e){
   // Se o usuário digita ',' ou '<' dentro do DI, significa que está tentando
   // inserir uma coordenada no formato AutoCAD (x,y ou dist<ang).
   // Transferir o conteúdo atual do campo para o cmdinput e continuar lá.
-  if(e.key===','||e.key==='<'){
+  // v8.33: no campo de ângulo, a vírgula é decimal (22,5°)
+  if((e.key===','&&this!==DI.inpA)||e.key==='<'){
     e.preventDefault();
     var ci=document.getElementById('cmdinput');
     var currentVal=document.activeElement?document.activeElement.value.trim():'';
@@ -105,7 +106,7 @@ function diConfirm(){
   var useXY=(DI.mode==='xy')||(xv!==''||yv!='');
 
   if(useDA){
-    var dn=parseFloat(dv), an=parseFloat(av);
+    var dn=parseFloat(dv), an=parseFloat(av.replace(',','.'));
     var base=DI.base;
     if(isNaN(dn)||dn===0){
       // sem distância — usar XY como fallback

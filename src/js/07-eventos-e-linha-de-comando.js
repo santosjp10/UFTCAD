@@ -164,6 +164,29 @@ function finishLine(){
 function isTypingTarget(el){
   return !!el && (el.tagName==='INPUT'||el.tagName==='TEXTAREA'||el.tagName==='SELECT'||el.isContentEditable);
 }
+// v8.33: teclas de modo e desfazer/refazer valem também com o foco na linha de comando (é onde ele fica depois de
+// digitar uma coordenada). preventDefault evita a busca (F3) e a navegação por cursor (F7) do navegador.
+var MODE_KEYS={F3:'osnap',F7:'grid',F8:'ortho',F9:'snap'};
+function modeKey(e){
+  var m=MODE_KEYS[e.key]; if(!m||e.ctrlKey||e.altKey||e.metaKey) return false;
+  e.preventDefault(); if(!e.repeat) toggleMode(m); return true;
+}
+function undoKey(e){
+  if(!(e.ctrlKey||e.metaKey)||e.altKey) return false; var k=String(e.key).toLowerCase();
+  if(k==='y'||(k==='z'&&e.shiftKey)){ e.preventDefault(); redo(); return true; }
+  if(k!=='z') return false;
+  e.preventDefault();
+  if(S.tool==='line'&&S.ds&&S.ds.segs>=1) lineUndo();             // no meio da Linha: só o último segmento, como U
+  else if(S.tool==='polyline'&&S.ds&&S.ds.pts&&S.ds.pts.length>1) plineOption('U');
+  else undo();
+  return true;
+}
+function lineUndo(){
+  undo();
+  var h=S.ds.hist||[],fp=S.ds.firstPt,last=h.length?h.pop():fp;
+  S.ds={pts:[last],segs:(S.ds.segs||1)-1,firstPt:fp,hist:h};
+  log('LINE: último segmento desfeito.','inf'); logp('Próximo ponto ('+S.ds.segs+' seg):'); renderAll();
+}
 function onKey(e){
   var ci=document.getElementById('cmdinput');
   var activeEl=document.activeElement;
@@ -234,6 +257,7 @@ function onKey(e){
   }
 
   if(activeEl===ci) return;
+  if(modeKey(e)) return;
   var k=e.key;
   if(k==='Escape'){
     if(S.grip){ gripEnd(); return; }
@@ -274,16 +298,11 @@ function onKey(e){
     return;
   }
   if(k==='Delete'||k==='Backspace'){delSel();return;}
-  if(e.ctrlKey&&k==='z'){e.preventDefault();undo();return;}
-  if(e.ctrlKey&&(k==='y'||k==='Y')){e.preventDefault();redo();return;}
+  if(undoKey(e)) return;
   if(e.ctrlKey&&k==='a'){e.preventDefault();selAll();return;}
   if(e.ctrlKey&&k==='s'){e.preventDefault();if(e.shiftKey)saveCmd();else qsaveCmd();return;} // v8.9: Ctrl+S regrava; Ctrl+Shift+S = Salvar como
   if(e.ctrlKey&&k==='n'){e.preventDefault();tplOpen();return;} // v8.12: biblioteca de modelos
-  if(k==='F3'){e.preventDefault();toggleMode('osnap');return;}
   if(e.ctrlKey&&(k==='0'||e.code==='Digit0'||e.code==='Numpad0')){e.preventDefault();toggleCleanScreen();return;}
-  if(k==='F7'){toggleMode('grid');return;}
-  if(k==='F8'){toggleMode('ortho');return;}
-  if(k==='F9'){toggleMode('snap');return;}
   if(k==='Enter'&&S.grip){ e.preventDefault(); gripCycle(); return; }
   if(k==='Enter'&&S.tool==='fillet'&&S.ds){ e.preventDefault(); filletInput(''); return; }
   if(k==='Enter'&&(S.tool==='trim'||S.tool==='extend')&&S.ds){ e.preventDefault(); teInput(''); return; }
@@ -397,6 +416,9 @@ function onKey(e){
 
 function onCmdKey(e){
   e.stopPropagation();
+  if(modeKey(e)) return;
+  // com texto digitado, Ctrl+Z corrige o texto (comportamento normal do campo); vazia, desfaz no desenho
+  if(document.getElementById('cmdinput').value===''&&undoKey(e)) return;
   // v7.0: Espaço = Enter na linha de comando (exceto para digitar "ZOOM E" etc.)
   if(e.key===' '){ var _ci=document.getElementById('cmdinput'),_v=_ci.value.trim().toUpperCase();
     if(S.ds||_v===''||(!/\s/.test(_v)&&_v!=='ZOOM'&&_v!=='Z')){ e.preventDefault(); return onCmdKey({key:'Enter',stopPropagation:function(){},preventDefault:function(){}}); } }
@@ -488,14 +510,15 @@ function onCmdKey(e){
   }
 
   // Tentar como coordenada primeiro (10,20 ou @5,3 ou @10<45)
+  // v8.1: CIRCLE — número digitado depois do centro é o raio (como no AutoCAD), sem depender da posição do cursor
+  // v8.33: vem antes da leitura de coordenada — "12,5" aqui é o raio 12,5, e não o ponto X=12, Y=5 (ponto da circunferência: @dx,dy)
+  if(S.tool==='circle'&&S.ds&&S.ds.pts&&S.ds.pts.length===1&&/^\s*\d+([.,]\d+)?\s*$/.test(v)){
+    var _r=parseFloat(v.replace(',','.')); if(_r>0){ handleClick({x:S.ds.pts[0].x+_r,y:S.ds.pts[0].y}); ci.focus(); return; } }
   var pt=parseCoord(v);
-  if(pt){handleClick(pt);ci.focus();return;}
+  if(pt){ commaHint(v); handleClick(pt);ci.focus();return;}
 
   // Tentar como número sozinho: distância na direção do cursor
   // Suportado para LINE e demais ferramentas que têm pts
-  // v8.1: CIRCLE — número digitado depois do centro é o raio (como no AutoCAD), sem depender da posição do cursor
-  if(S.tool==='circle'&&S.ds&&S.ds.pts&&S.ds.pts.length===1&&/^\s*\d+([.,]\d+)?\s*$/.test(v)){
-    var _r=parseFloat(v.replace(',','.')); if(_r>0){ handleClick({x:S.ds.pts[0].x+_r,y:S.ds.pts[0].y}); ci.focus(); return; } }
   if(S.tool!=='offset' && cmdRefPt()){
     var num=parseFloat(v);
     if(!isNaN(num) && num>0 && v.match(/^[\d]+\.?\d*$/)){
@@ -663,7 +686,7 @@ function onCmdKey(e){
     case 'open':openDoc();break;
     case 'ly':showAddLayer();break;
     case 'help':
-      log('═══ COMANDOS EduCAD v8.32 — digite e confirme com Enter ou Espaço ═══','inf');
+      log('═══ COMANDOS EduCAD v8.33 — digite e confirme com Enter ou Espaço ═══','inf');
       log('DESENHO: L=Linha  PL=Polilinha  REC=Retângulo  C=Círculo  A=Arco  EL=Elipse  POL=Polígono  SPL=Spline  H=Hachura  GD=Gradiente  BO=Contorno (polilinha da área)','inf');
       log('PONTOS: PO=Ponto  PONTOS=Importar tabela de coordenadas (Excel/CSV)  |  durante PL/L/SPL, cole uma lista de coordenadas na linha de comando','inf');
       log('SCRIPTS: SCRIPT=Executar/editar .scr  GRAVARSCRIPT=Gravar  #SET #FOR #REPEAT #IF #END {expressão}  |  sem janela: -LAYER  -TEXT  -POLYGON  ZOOM E  |  variáveis: OSMODE ORTHOMODE CLAYER TEXTSIZE HPNAME HPSCALE HPANG','inf');
@@ -704,6 +727,14 @@ function cmdRefPt(){
   if(S.ds.center) return S.ds.center;
   if(S.ds.p1) return S.ds.p1;
   return null;
+}
+// v8.33: na Linha e na Polilinha, "12,5" depois do 1º ponto continua sendo o ponto X=12, Y=5 (como no AutoCAD),
+// mas quem queria a distância 12,5 é avisado. Um aviso por comando; não aparece em scripts nem em colagens.
+function commaHint(v){
+  var m=/^(\d+),(\d+)$/.exec(v),p0=S.ds&&(S.ds.firstPt||(S.ds.pts&&S.ds.pts[0])); if(!m||!p0||commaHint.last===p0||(S.tool!=='line'&&S.tool!=='polyline')||!cmdRefPt()) return;
+  if(typeof SCR!=='undefined'&&SCR.running) return;
+  commaHint.last=p0; // identifica o comando em andamento pelo 1º ponto
+  log('"'+v+'" foi lido como o ponto X='+m[1]+', Y='+m[2]+'. Para a distância '+v+', use ponto: '+m[1]+'.'+m[2],'inf');
 }
 function parseCoord(raw){
   var base=cmdRefPt()||S.hover||{x:0,y:0};

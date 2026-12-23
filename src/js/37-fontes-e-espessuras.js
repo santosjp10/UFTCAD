@@ -20,7 +20,7 @@ var LW_OLD={'0':0.7,'1':0.35,'2':0.5,'3':0.35},LW_NEW={'0':0.35,'1':0.18,'2':0.1
     S.textFont=(d&&d.textFont&&FONT_BY[String(d.textFont).toLowerCase()])?FONT_BY[String(d.textFont).toLowerCase()].key:FONT_DEFAULT;
     var L=S.layers,old=['0','1','2','3'].every(function(id){ var l=L.filter(function(x){return String(x.id)===id;})[0]; return l&&Math.abs((+l.lw||0)-LW_OLD[id])<1e-9; });
     if(old){ L.forEach(function(l){ if(LW_NEW[String(l.id)]!==undefined) l.lw=LW_NEW[String(l.id)]; }); updLayerUI(); renderAll();
-      setTimeout(function(){ log('Espessuras das camadas padrão atualizadas (0: 0,35 mm; Construção, Dimensão e Hachura: 0,18 mm), mais próximas do AutoCAD e da NBR 8403.','inf'); },0); }
+      setTimeout(function(){ log('Espessuras das camadas padrão atualizadas (0: 0,35 mm; Construção, Dimensão e Hachura: 0,18 mm), mais próximas do AutoCAD e da NBR 16861.','inf'); },0); }
     return r; };
   var nd=newDoc; newDoc=function(){ var n0=S.ents.length,r=nd.apply(this,arguments); if(!S.ents.length&&(n0||!S.dirty)) S.textFont=FONT_DEFAULT; return r; };
 })();

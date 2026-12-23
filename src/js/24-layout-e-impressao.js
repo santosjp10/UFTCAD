@@ -10,7 +10,7 @@
      movidas e redimensionadas por grips; duplo clique entra no MSPACE (zoom/pan da vista).
    • Estilos de plotagem (Monocromático / Colorido / Tons de cinza) e espessuras
      reais em mm, na tela e na impressão.
-   • Carimbo ABNT (NBR 16752 / NBR 10582) inserido no papel como bloco + campos editáveis.
+   • Carimbo ABNT (NBR 16752) inserido no papel como bloco + campos editáveis.
    • Impressão em alta resolução (até 300 dpi).
    ═══════════════════════════════════════════════════════════════════ */
 var LY={active:'model'}; // compatibilidade com módulos anteriores
@@ -351,7 +351,7 @@ window.addEventListener('load',function(){
   var lbl=document.querySelector('#layoutControls .lc-grp:nth-child(3) .lc-lbl'); if(lbl) lbl.textContent='ESCALA DA VIEWPORT';
   var leg=Array.prototype.filter.call(document.querySelectorAll('#layoutControls .lc-btn'),function(b){return /Legenda/.test(b.textContent);})[0];
   if(leg){ leg.textContent='📋 Tabela';
-    var cb=document.createElement('button'); cb.className='lc-btn'; cb.textContent='🗂 Carimbo ABNT'; cb.title='Margem + legenda (NBR 16752 / NBR 10582) no papel — CARIMBO'; cb.setAttribute('data-cmd','CARIMBO'); cb.onclick=function(){ titleBlockInsert(); }; leg.parentNode.insertBefore(cb,leg);
+    var cb=document.createElement('button'); cb.className='lc-btn'; cb.textContent='🗂 Carimbo ABNT'; cb.title='Margem + legenda (NBR 16752) no papel — CARIMBO'; cb.setAttribute('data-cmd','CARIMBO'); cb.onclick=function(){ titleBlockInsert(); }; leg.parentNode.insertBefore(cb,leg);
     var g=document.createElement('div'); g.className='lc-grp'; g.innerHTML='<span class="lc-lbl">PLOTAGEM</span>';
     var s2=document.createElement('select'); s2.className='lc-sel'; s2.id='lc-plot'; [['mono','Monocromático'],['color','Colorido'],['gray','Tons de cinza']].forEach(function(o){ var op=document.createElement('option'); op.value=o[0]; op.textContent=o[1]; s2.appendChild(op); });
     s2.onchange=layoutApply; g.appendChild(s2); cb.parentNode.insertBefore(g,cb); var sep=document.createElement('div'); sep.className='lc-sep'; cb.parentNode.insertBefore(sep,cb); }

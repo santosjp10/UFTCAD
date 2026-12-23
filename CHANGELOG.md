@@ -1,5 +1,16 @@
 # Changelog
 
+## v8.33 — Correções para uso em PC: vírgula, teclado, Aula guiada e normas
+
+- **Círculo:** o raio digitado com vírgula (`12,5`) é lido como 12,5. Antes era lido como o ponto X=12, Y=5 e gerava outro raio, sem aviso. Para indicar um ponto da circunferência pelo teclado, use `@dx,dy`.
+- **Linha e Polilinha:** `12,5` continua sendo um ponto, como no AutoCAD, mas aparece um aviso (um por comando) que mostra como digitar a distância: `12.5`.
+- **Entrada dinâmica:** o campo de ângulo aceita vírgula (`22,5`).
+- **F3, F7, F8 e F9** funcionam com o foco na linha de comando, e o navegador não recebe mais essas teclas.
+- **Ctrl+Z e Ctrl+Y** funcionam com a linha de comando vazia. Com texto digitado, corrigem o texto. No meio da Linha ou da Polilinha, Ctrl+Z desfaz só o último trecho. Ctrl+Shift+Z também refaz.
+- **Aula guiada:** os exercícios 1 a 3 ganharam o passo **Conferência final**, que aponta linhas, círculos e curvas sobrando ou repetidos. **Verificar** seleciona o objeto a corrigir. Não contam como sobra: textos, cotas, hachuras, linhas de centro, XLINE/RAY e a camada Construção.
+- **Normas citadas:** NBR 8403 → 16861; 10067 → 17006; 10126 → 17068; 10582 e 10068 → 16752; 12298 → 17067. A NBR 8196 (escalas), cancelada, deu lugar à menção à ISO 5455. Só as citações mudaram; o conteúdo dos exercícios não foi revisto pelo texto das normas.
+- Testes: `tests/test_v833.py` (46). Total de **1825 testes**.
+
 ## v8.32 — LAYMCH e COPYTOLAYER
 
 - **LAYMCH** (também `MUDARCAMADA`) muda objetos de camada pela linha de comando, como no AutoCAD:
